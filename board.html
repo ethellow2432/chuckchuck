@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://firestore.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://firestore.googleapis.com https://securetoken.googleapis.com; base-uri 'none'; form-action 'none'">
 <title>척척 공지 게시판</title>
 <meta name="description" content="척척의 공지사항을 모아 둔 게시판입니다.">
 <style>
@@ -55,8 +55,8 @@
   const URL_ = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/chukchuk_public/notice`;
   const LANGS = [['ko', '한국어'], ['en', 'English'], ['ja', '日本語'], ['zh', '简体中文'], ['zh-TW', '繁體中文'], ['vi', 'Tiếng Việt'], ['es', 'Español'], ['fr', 'Français'], ['de', 'Deutsch'], ['id', 'Bahasa Indonesia'], ['th', 'ไทย'], ['ru', 'Русский']];
   const UI = {
-    ko: { title: '공지 게시판', open: '척척 열기', search: '검색', auto: '자동', empty: '아직 올라온 공지가 없어요.', none: '찾는 공지가 없어요.', fail: '공지를 불러오지 못했어요.', retry: '다시 시도', pin: '공지', copy: '주소 복사', copied: '복사했어요', original: '원문 보기', translated: '번역 보기', about: '척척 소개', privacy: '개인정보처리방침' },
-    en: { title: 'Announcements', open: 'Open 척척', search: 'Search', auto: 'Auto', empty: 'No announcements yet.', none: 'No matching announcements.', fail: 'Could not load announcements.', retry: 'Try again', pin: 'Pinned', copy: 'Copy link', copied: 'Copied', original: 'Show original', translated: 'Show translation', about: 'About', privacy: 'Privacy Policy' },
+    ko: { title: '공지 게시판', open: '척척 열기', search: '검색', auto: '자동', empty: '아직 올라온 공지가 없어요.', none: '찾는 공지가 없어요.', fail: '공지를 불러오지 못했어요.', login: '지금은 척척에 로그인한 사람만 공지를 볼 수 있어요. 척척에 로그인한 뒤 다시 열어 주세요.', retry: '다시 시도', pin: '공지', copy: '주소 복사', copied: '복사했어요', original: '원문 보기', translated: '번역 보기', about: '척척 소개', privacy: '개인정보처리방침' },
+    en: { title: 'Announcements', open: 'Open 척척', search: 'Search', auto: 'Auto', empty: 'No announcements yet.', none: 'No matching announcements.', fail: 'Could not load announcements.', login: 'Announcements are currently visible to signed-in users only. Please sign in to 척척 and open this page again.', retry: 'Try again', pin: 'Pinned', copy: 'Copy link', copied: 'Copied', original: 'Show original', translated: 'Show translation', about: 'About', privacy: 'Privacy Policy' },
   };
   const $ = (id) => document.getElementById(id);
   let posts = null;
@@ -79,12 +79,18 @@
   }
   const lang = () => choice || auto();
   const ui = () => UI[lang() === 'ko' ? 'ko' : 'en'];
+  // 글 하나의 제목과 본문을 보는 사람의 언어로 고른다
   function textOf(p) {
     const l = lang();
-    if (l === 'ko' || showOriginal.has(p.id)) return p.text;
-    return p.tr?.[l] || (l === 'zh-TW' && p.tr?.zh) || (l === 'zh' && p.tr?.['zh-TW']) || p.tr?.en || p.text;
+    if (l === 'ko' || showOriginal.has(p.id)) return p;
+    return p.tr[l] || (l === 'zh-TW' && p.tr.zh) || (l === 'zh' && p.tr['zh-TW']) || p.tr.en || p;
   }
+  // 제목과 본문을 한 덩어리로 적던 예전 글: 첫 줄이 제목
   const split = (text) => { const lines = String(text).trim().split('\n'); return { title: lines[0].trim(), body: lines.slice(1).join('\n').trim() }; };
+  const pair = (v) => {
+    const o = typeof v === 'string' ? split(v) : v && typeof v.title === 'string' ? { title: v.title.trim(), body: typeof v.body === 'string' ? v.body.trim() : '' } : null;
+    return o && o.title ? o : null;
+  };
   const date = (at) => new Date(at).toLocaleDateString(lang(), { year: 'numeric', month: 'short', day: 'numeric' });
 
   function el(tag, props = {}, ...kids) {
@@ -119,14 +125,15 @@
     $('q').setAttribute('aria-label', t.search);
     const box = $('list');
     box.replaceChildren();
-    if (failed) return box.append(el('p', { class: 'msg' }, t.fail, el('br'), el('button', { onclick: load }, t.retry)));
+    if (failed) return box.append(el('p', { class: 'msg' }, failed === 'login' ? t.login : t.fail, el('br'), el('button', { onclick: load }, t.retry)));
     if (!posts) return box.append(el('p', { class: 'msg' }, '…'));
     const q = $('q').value.trim().toLowerCase();
-    const shown = posts.filter((p) => !q || textOf(p).toLowerCase().includes(q) || p.text.toLowerCase().includes(q));
+    const has = (t) => `${t.title}\n${t.body}`.toLowerCase().includes(q);
+    const shown = posts.filter((p) => !q || has(textOf(p)) || has(p));
     if (!shown.length) return box.append(el('p', { class: 'msg' }, posts.length ? t.none : t.empty));
     const list = el('ul');
     for (const p of shown) {
-      const { title, body } = split(textOf(p));
+      const { title, body } = textOf(p);
       const open = openId === p.id;
       const head = el('button', { class: 'head', 'aria-expanded': String(open), onclick: () => { openId = open ? '' : p.id; history.replaceState(null, '', openId ? `#${openId}` : location.pathname); render(); } });
       if (p.banner) head.append(el('span', { class: 'pin' }, t.pin));
@@ -137,7 +144,7 @@
         const foot = el('div', { class: 'foot' });
         const copy = el('button', { onclick: async () => { try { await navigator.clipboard.writeText(`${location.origin}${location.pathname}#${p.id}`); copy.textContent = t.copied; } catch {} } }, t.copy);
         foot.append(copy);
-        if (lang() !== 'ko' && textOf({ ...p, id: '' }) !== p.text) foot.append(el('button', { onclick: () => { showOriginal.has(p.id) ? showOriginal.delete(p.id) : showOriginal.add(p.id); render(); } }, showOriginal.has(p.id) ? t.translated : t.original));
+        if (lang() !== 'ko' && textOf({ ...p, id: '' }).title !== p.title) foot.append(el('button', { onclick: () => { showOriginal.has(p.id) ? showOriginal.delete(p.id) : showOriginal.add(p.id); render(); } }, showOriginal.has(p.id) ? t.translated : t.original));
         li.append(foot);
       }
       list.append(li);
@@ -151,21 +158,50 @@
     s.value = choice;
   }
 
+  // 이 브라우저에서 척척에 로그인해 두었으면 그 접속 허가 표를 쓴다 (게시판이 로그인한 사람에게만 열려 있을 때를 위해)
+  async function ticket() {
+    try {
+      const sess = JSON.parse(localStorage.getItem('chukchuk.pref.access') || 'null');
+      if (!sess || sess.projectId !== PROJECT || !sess.refresh) return '';
+      if (sess.token && sess.exp - Date.now() > 60_000) return sess.token;
+      const res = await fetch(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(sess.apiKey)}`, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(sess.refresh)}` });
+      return res.ok ? (await res.json()).id_token || '' : '';
+    } catch {
+      return '';
+    }
+  }
+
   async function load() {
     failed = false;
     posts = null;
     render();
     try {
-      const res = await fetch(URL_, { cache: 'no-store' });
+      let res = await fetch(URL_, { cache: 'no-store' });
+      if (res.status === 401 || res.status === 403) {
+        // 누구나 읽게 열려 있지 않으면, 로그인해 둔 사람은 그 허가로 읽는다
+        const token = await ticket();
+        if (!token) throw new Error('login');
+        res = await fetch(URL_, { cache: 'no-store', headers: { authorization: `Bearer ${token}` } });
+        if (res.status === 401 || res.status === 403) throw new Error('login');
+      }
       if (res.status === 404) posts = [];
       else if (!res.ok) throw new Error(String(res.status));
       else {
         const o = JSON.parse((await res.json()).fields?.data?.stringValue || '{}');
         const raw = Array.isArray(o.posts) ? o.posts : o.text ? [{ ...o, banner: true }] : [];
-        posts = raw.filter((p) => p && typeof p.text === 'string' && p.text.trim()).map((p) => ({ id: String(p.id || `n${p.at}`), text: p.text, tr: p.tr && typeof p.tr === 'object' ? p.tr : {}, at: Number(p.at) || 0, banner: !!p.banner })).sort((a, b) => b.banner - a.banner || b.at - a.at);
+        posts = raw
+          .map((p) => {
+            const main = pair(p && typeof p.title === 'string' ? p : p?.text);
+            if (!main) return null;
+            const tr = {};
+            for (const [id] of LANGS) { const t = pair(p.tr?.[id]); if (t) tr[id] = t; }
+            return { id: String(p.id || `n${p.at}`), title: main.title, body: main.body, tr, at: Number(p.at) || 0, banner: !!p.banner };
+          })
+          .filter(Boolean)
+          .sort((a, b) => b.banner - a.banner || b.at - a.at);
       }
-    } catch {
-      failed = true;
+    } catch (e) {
+      failed = e.message === 'login' ? 'login' : true;
     }
     render();
     if (openId) document.getElementById(`post-${openId}`)?.scrollIntoView({ block: 'start' });
