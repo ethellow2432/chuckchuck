@@ -1,1 +1,1 @@
-{"version":1796696159584,"name":"3.1.0","notes":"영어로도 쓸 수 있어요 (설정 → 언어). 앱에서 말로 입력할 때 마지막 말이 빠지던 문제를 고쳤어요","notes_en":"Now available in English (Settings → Language). Fixed voice input dropping the last words in the app"}
+{"version":1796697831670,"name":"3.1.1","notes":"영어 화면에서 채팅 위쪽의 앱 이름이 AI 표시와 겹치던 것을 고쳤어요","notes_en":"Fixed the app name overlapping the AI badge at the top of the chat on narrow screens"}
