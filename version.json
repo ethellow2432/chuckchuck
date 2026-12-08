@@ -1,1 +1,1 @@
-{"version":1796697831670,"name":"3.1.1","notes":"영어 화면에서 채팅 위쪽의 앱 이름이 AI 표시와 겹치던 것을 고쳤어요","notes_en":"Fixed the app name overlapping the AI badge at the top of the chat on narrow screens"}
+{"version":1796717319681,"name":"3.1.2","notes":"안드로이드 앱의 내부 이름을 플레이 스토어에 맞춰 바꿨어요. 시험판 앱을 쓰던 분은 예전 앱을 지우고 새로 설치해 주세요","notes_en":"Renamed the Android app's internal ID to match Google Play. If you used the test build, uninstall the old app and install the new one"}
