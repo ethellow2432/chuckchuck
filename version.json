@@ -1,1 +1,1 @@
-{"version":1796717319681,"name":"3.1.2","notes":"안드로이드 앱의 내부 이름을 플레이 스토어에 맞춰 바꿨어요. 시험판 앱을 쓰던 분은 예전 앱을 지우고 새로 설치해 주세요","notes_en":"Renamed the Android app's internal ID to match Google Play. If you used the test build, uninstall the old app and install the new one"}
+{"version":1796776587072,"name":"3.1.3","notes":"앱에서 구글 로그인이 안 될 때 까닭을 화면에 함께 보여 줘요. 이미 가입한 이메일로 가입하려 할 때의 안내도 다듬었어요","notes_en":"When Google sign-in fails in the app, the reason is now shown on screen. Also clarified the message for an email that is already signed up"}
