@@ -1,1 +1,1 @@
-{"version":1796778005090,"name":"3.1.4","notes":"설정을 항목별 메뉴로 나눴어요. 항목을 눌러 들어가고, 뒤로 가기로 메뉴로 돌아와요","notes_en":"Settings are now a menu of sections. Tap a section to open it, and go back to return to the menu"}
+{"version":1796805380902,"name":"3.1.5","notes":"앱에서 구글 로그인이 안 되던 기기에서는 브라우저에서 로그인한 뒤 앱으로 돌아오게 했어요","notes_en":"On devices where Google sign-in failed in the app, you now sign in through the browser and return to the app"}
