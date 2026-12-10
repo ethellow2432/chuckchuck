@@ -1,1 +1,1 @@
-{"version":1796805380902,"name":"3.1.5","notes":"앱에서 구글 로그인이 안 되던 기기에서는 브라우저에서 로그인한 뒤 앱으로 돌아오게 했어요","notes_en":"On devices where Google sign-in failed in the app, you now sign in through the browser and return to the app"}
+{"version":1796867595841,"name":"3.1.6","notes":"채팅으로 공유 카드에 있는 일정의 시각·날짜를 고치고, 그룹 이름을 바꿀 수 있어요. 이미 있는 일정 이야기를 하면 새로 만들지 않고 그 일정을 고쳐요","notes_en":"You can now change the time or date of items in a shared card and rename groups from chat. When you mention an existing item, it is updated instead of duplicated"}
