@@ -1,1 +1,1 @@
-{"version":1796881006064,"name":"3.1.7","notes":"앱에서 구글 로그인을 누르면 바로 브라우저에서 로그인해요. 달력에서 끝낸 일은 체크 표시로 구별돼요. 공지는 제목 글자를 눌러야만 열려요","notes_en":"Google sign-in in the app now opens the browser right away. Completed items on the calendar are marked with a check. The notice opens only when you tap its title"}
+{"version":1796882782002,"name":"3.1.8","notes":"좁은 화면의 달력에서 끝낸 일을 빗금 무늬로 표시해요","notes_en":"On narrow screens, completed items on the calendar are now shown with a striped pattern"}
