@@ -27,7 +27,7 @@
 <main>
 <h1>ChuckChuck Privacy Policy</h1>
 <p class="date">This is an English translation provided for convenience. If it differs from the Korean version, the Korean version prevails. <a href="privacy.html" lang="ko">한국어</a></p>
-<p class="date">Effective date: December 7, 2026</p>
+<p class="date">Effective date: December 11, 2026</p>
 
 <p>ChuckChuck (척척; the "App") is a web and Android app for writing down and organizing to-dos. This document explains what information the App stores, where it stores it, and how it uses it.</p>
 
@@ -37,15 +37,20 @@
 <tr><td>Email address, sign-in password (in encrypted form)</td><td>Sign-in, email verification, password reset</td><td>Google Firebase Authentication</td></tr>
 <tr><td>When signing in with Google: the Google account's email address, name, profile picture address, and account identifier</td><td>Sign-in</td><td>Google Firebase Authentication</td></tr>
 <tr><td>To-dos, notes, history, and settings written by the user</td><td>Providing the App's features, syncing between devices</td><td>The user's browser, Google Firestore (in encrypted form)</td></tr>
+<tr><td>When using ChuckChuck AI: account identifier, daily and monthly request counts, AI usage (token counts and estimated cost)</td><td>Daily request limits, cost control</td><td>Cloudflare (the operator's server)</td></tr>
+<tr><td>When subscribing to a paid plan: account identifier, plan type, subscription expiry date, Google Play purchase confirmation value (purchase token)</td><td>Confirming the subscription</td><td>Cloudflare (the operator's server)</td></tr>
 </table>
+<p>ChuckChuck AI and paid plans are in preparation, and the start date will be announced in advance. The last two rows of the table apply from that date, and only to users who use those features. Payments are handled by Google Play, and the operator does not receive payment method information such as card numbers.</p>
 <p>The App does not use advertising or usage analytics tools, and does not collect any other information, such as contacts or location, beyond the information above. Information received through Google sign-in is used only to confirm the sign-in, and the App does not access other Google data (mail, calendar, Drive, etc.).</p>
 
 <h2>2. Content is stored encrypted</h2>
 <p>What the user writes is encrypted on the device with a "secondary security code" set by the user and only then uploaded to storage. The secondary security code is not sent to the server. For that reason, even the operator cannot read the stored content, and if both the secondary security code and the recovery code are lost, even the operator cannot restore the content.</p>
+<p>However, while the user chooses to use ChuckChuck AI, the content needed for organizing passes through the operator's server to the AI company (Section 3). Even then, the server does not store that content. If the user connects their own AI key, the content does not pass through the operator's server.</p>
 
 <h2>3. Information that leaves the App only when the user turns a feature on</h2>
 <ul>
-<li><b>AI organizing feature</b>: If the user registers their own AI key (for an AI company chosen by the user, such as Google Gemini or Anthropic Claude), the text written in the chat box and the list of to-dos needed for organizing are sent directly from the user's device to that AI company. The AI key is stored only inside the user's encrypted data.</li>
+<li><b>AI organizing feature (your own AI key)</b>: If the user registers their own AI key (for an AI company chosen by the user, such as Google Gemini or Anthropic Claude), the text written in the chat box, attached files, and the list of to-dos needed for organizing are sent directly from the user's device to that AI company. They do not pass through the operator's server. The AI key is stored only inside the user's encrypted data.</li>
+<li><b>AI organizing feature (ChuckChuck AI)</b>: If the user chooses to use ChuckChuck AI (the AI provided by the operator), the text written in the chat box, attached files and images, part of the groups, to-dos, and history needed for organizing, and work report drafts are sent through the operator's server (Cloudflare) to the AI company (Anthropic). The server checks that the account is signed in and how many requests remain, and then only forwards the content; it does not store or log the content sent or the AI's answer. All that remains on the server is the request counts and usage described in Section 1. Anthropic may keep the content it receives for a certain period under its own policies. ChuckChuck AI is used only after the user selects it in the App, and the user can switch to their own AI key at any time in the AI connection window.</li>
 <li><b>Shared cards</b>: Content written on a shared card is stored encrypted, and people who have received the invitation address can read and write it.</li>
 <li><b>Voice input</b>: The microphone is used only while the microphone button is pressed. Speech is converted to text by the speech recognition feature of the device (Android app) or of the browser, and in the process it may be sent to the speech recognition service of the company that made the device or browser (for example, Google). The App does not store speech or send it to the operator.</li>
 <li><b>Fingerprint unlock and to-do notifications (Android app)</b>: Fingerprint and face information is checked by the device, and the App does not receive it. The secondary security code is kept only in the device's secure storage, and notifications are scheduled only within the device. None of these is sent to the server.</li>
@@ -56,12 +61,15 @@
 <ul>
 <li>Google (Firebase Authentication, Firestore): keeping sign-in information and encrypted data</li>
 <li>GitHub (GitHub Pages): serving the App's files. When the App is accessed, GitHub may keep access records such as IP addresses.</li>
-<li>Cloudflare: keeping schedules when "Export my schedule" is turned on, and forwarding inquiry emails. The operator does not record who has read a schedule. Cloudflare may keep access records on its own.</li>
+<li>Cloudflare: keeping schedules when "Export my schedule" is turned on, forwarding inquiry emails, forwarding ChuckChuck AI requests, and keeping request counts and subscription status. The operator does not record who has read a schedule. Cloudflare may keep access records on its own.</li>
+<li>Anthropic: organizing and report writing (AI processing) when ChuckChuck AI is used</li>
+<li>Google (Google Play): payment and subscription management for paid plans</li>
 </ul>
 <p>The servers of these companies may be located overseas. The operator does not sell or hand over information to third parties for any purpose other than those above.</p>
 
 <h2>5. Retention period and deletion</h2>
 <p>Information is kept while the account is in use. The user can delete the account and the stored data personally at any time in the App under <b>Settings → Delete account</b>, and the deletion is carried out immediately. If you cannot sign in, please send a request to the contact address below. It will be deleted without delay after confirmation. The detailed steps and the scope of what is deleted are in the <a href="delete-account.html">Deleting your account and data</a> guide. Data stored in the browser can also be erased by clearing the browser's site data.</p>
+<p>ChuckChuck AI usage records (request counts, usage, subscription status) are deleted together with the account. The Google Play purchase confirmation value is kept only in a converted form that does not reveal whose it is, so that the same purchase cannot be reused on another account. Deleting the account does not automatically cancel a Google Play subscription, so if you are subscribed, please cancel it in Google Play first.</p>
 
 <h2>6. User rights</h2>
 <p>The user can check and correct their own information at any time, and can request that it be deleted or that its use be stopped. The user can take away their own data with the App's "Download backup."</p>
