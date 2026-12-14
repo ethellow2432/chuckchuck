@@ -3,64 +3,156 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://firestore.googleapis.com https://securetoken.googleapis.com; base-uri 'none'; form-action 'none'">
-<title>척척 공지 게시판</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://firestore.googleapis.com https://securetoken.googleapis.com; base-uri 'none'; form-action 'none'">
+<title>척척 공지사항</title>
 <meta name="description" content="척척의 공지사항을 모아 둔 게시판입니다.">
+<link rel="icon" href="favicon.ico">
 <style>
-  :root { color-scheme: light dark; --bg: #f6f7f9; --card: #fff; --ink: #151922; --ink2: #5a6272; --line: #e1e4ea; --accent: #3355e0; --soft: #e9eeff; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #14171c; --card: #1c2027; --ink: #eceff5; --ink2: #a3abba; --line: #2a303a; --accent: #7f97ff; --soft: #232b45; } }
+  :root { color-scheme: light dark; --bg: #f4f6fb; --card: #fff; --ink: #121622; --ink2: #4b5365; --ink3: #7a8294; --line: #e2e6ef; --accent: #3355e0; --soft: #e8edff; --bad: #c0392b; --bad-soft: #fdecea; --ok: #12825a; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0e1014; --card: #191d25; --ink: #eceff5; --ink2: #aab2c2; --ink3: #7c8496; --line: #272c37; --accent: #7f97ff; --soft: #1e2644; --bad: #ff8d80; --bad-soft: #3a1f1c; --ok: #5fd0a2; } }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; line-height: 1.65; background: var(--bg); color: var(--ink); }
-  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 80px; }
-  header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
-  h1 { flex: 1; min-width: 200px; margin: 0; font-size: 26px; }
-  h1 small { display: block; font-size: 14px; font-weight: 400; color: var(--ink2); }
-  .open { padding: 9px 16px; border-radius: 10px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; }
-  .tools { display: flex; gap: 8px; margin-bottom: 14px; }
-  input, select { font: inherit; font-size: 15px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); }
-  input { flex: 1; min-width: 0; }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
-  li.is-open { border-color: var(--accent); }
-  .head { display: flex; align-items: baseline; gap: 10px; width: 100%; padding: 14px 16px; border: 0; background: none; color: inherit; font: inherit; font-size: 16px; text-align: left; cursor: pointer; }
-  .head b { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-  .head time { flex: none; color: var(--ink2); font-size: 13px; }
-  .pin { flex: none; padding: 1px 8px; border-radius: 999px; background: var(--soft); color: var(--accent); font-size: 12px; font-weight: 600; }
-  .body { margin: 0; padding: 0 16px 16px; font-size: 15.5px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; line-height: 1.65; background: var(--bg); color: var(--ink); overflow-wrap: anywhere; }
+  .wrap { width: 100%; max-width: 860px; margin: 0 auto; padding: 0 16px; }
+  .nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; align-items: center; gap: 4px; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 9px; margin-right: auto; color: inherit; font-size: 18px; font-weight: 800; letter-spacing: -.02em; text-decoration: none; }
+  .brand svg { width: 28px; height: 28px; }
+  .nav a.link { padding: 7px 10px; border-radius: 9px; color: var(--ink2); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .nav a.link:hover, .nav a.link.is-on { background: var(--soft); color: var(--accent); }
+  .open { margin-left: 4px; padding: 9px 15px; border-radius: 10px; background: linear-gradient(135deg, #5b7bff, #2742c8); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; white-space: nowrap; }
+  @media (max-width: 520px) { .nav a.link.opt { display: none; } }
+  main { padding: 36px 0 80px; }
+  .top { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+  h1 { flex: 1; min-width: 180px; margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.03em; }
+  h1 small { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--ink2); }
+  .tools { display: flex; gap: 8px; margin-bottom: 12px; }
+  input, select, textarea { font: inherit; font-size: 15px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .tools input { flex: 1; min-width: 0; }
+  .btn { padding: 9px 15px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { border-color: transparent; background: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .btn.primary { color: #0e1014; } }
+  .btn.primary:hover { color: #fff; filter: brightness(1.08); }
+  .btn:disabled { opacity: .5; cursor: default; }
+
+  /* 글쓰기·고치기 (관리자) */
+  .editor { display: grid; gap: 10px; margin-bottom: 16px; padding: 18px; border: 1px solid var(--accent); border-radius: 14px; background: var(--card); }
+  .editor h2 { margin: 0; font-size: 17px; }
+  .editor label { display: grid; gap: 4px; color: var(--ink2); font-size: 13px; font-weight: 700; }
+  .editor textarea { min-height: 180px; resize: vertical; line-height: 1.6; }
+  .editor .check { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+  .editor .check input { width: 17px; height: 17px; padding: 0; }
+  .editor .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .editor .note { margin: 0; color: var(--ink3); font-size: 13px; }
+  .state { margin: 0 0 12px; padding: 9px 13px; border-radius: 10px; background: var(--soft); color: var(--accent); font-size: 14px; font-weight: 600; }
+  .state.bad { background: var(--bad-soft); color: var(--bad); }
+
+  /* 글 목록 */
+  .board { border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; }
+  .cols { display: flex; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--bg); color: var(--ink3); font-size: 12.5px; font-weight: 700; }
+  .cols span:nth-child(1), .num { flex: none; width: 46px; text-align: center; }
+  .cols span:nth-child(2) { flex: 1; }
+  .cols span:nth-child(3), .head time { flex: none; width: 132px; text-align: right; white-space: nowrap; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li + li { border-top: 1px solid var(--line); }
+  li.is-open { background: color-mix(in srgb, var(--soft) 45%, var(--card)); }
+  .head { display: flex; align-items: baseline; gap: 10px; width: 100%; padding: 14px 16px; border: 0; background: none; color: inherit; font: inherit; font-size: 15.5px; text-align: left; cursor: pointer; }
+  .head:hover b { color: var(--accent); }
+  .head b { flex: 1; min-width: 0; font-weight: 600; }
+  li.is-open .head b { font-weight: 800; }
+  .head time { color: var(--ink3); font-size: 13px; }
+  .num { color: var(--ink3); font-size: 13px; }
+  .pin { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11.5px; font-weight: 800; }
+  @media (prefers-color-scheme: dark) { .pin { color: #0e1014; } }
+  .body { margin: 0; padding: 4px 16px 18px 72px; font-size: 15.5px; white-space: pre-wrap; }
   .body a { color: var(--accent); }
-  .foot { display: flex; gap: 12px; padding: 0 16px 14px; font-size: 13px; }
-  .foot button { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; }
-  .msg { padding: 28px 16px; text-align: center; color: var(--ink2); }
+  .foot { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 0 16px 14px 72px; font-size: 13px; }
+  .foot button { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+  .foot button.danger { color: var(--bad); }
+  .foot .gap { flex: 1; }
+  .msg { margin: 0; padding: 40px 16px; text-align: center; color: var(--ink2); }
   .msg button { margin-top: 10px; font: inherit; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
-  footer { margin-top: 28px; font-size: 13px; color: var(--ink2); }
-  footer a { color: var(--accent); }
+  .pager { display: flex; justify-content: center; gap: 4px; margin-top: 16px; }
+  .pager button { min-width: 36px; height: 36px; padding: 0 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); color: var(--ink2); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .pager button.is-on { border-color: var(--accent); background: var(--accent); color: #fff; }
+  .pager button:disabled { opacity: .4; cursor: default; }
+  footer { margin-top: 32px; font-size: 13px; color: var(--ink3); text-align: center; }
+  footer a { color: var(--ink2); }
+  @media (max-width: 520px) { .cols span:nth-child(1), .num { width: 34px; } .cols span:nth-child(3), .head time { width: auto; } .body, .foot { padding-left: 16px; } h1 { font-size: 26px; } }
 </style>
 </head>
 <body>
-<main>
-<header>
-  <h1><span id="t-title">공지 게시판</span><small>척척</small></h1>
-  <a class="open" id="t-open" href="./">척척 열기</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="home.html" aria-label="척척 ChuckChuck">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b7bff"/><stop offset="1" stop-color="#2742c8"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#lg)"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="46"><path d="M96 268l66 66 122-146" stroke="#c9d4ff" stroke-opacity=".75"/><path d="M212 268l66 66 138-164" stroke="#fff"/></g></svg>
+      <span>척척</span>
+    </a>
+    <a class="link opt" href="home.html" id="t-home">홈</a>
+    <a class="link opt" href="about.html" id="t-about">척척 소개</a>
+    <a class="link is-on" href="board.html" id="t-nav">공지사항</a>
+    <a class="open" id="t-open" href="./">척척 열기</a>
+  </div>
 </header>
-<div class="tools">
-  <input id="q" type="search" placeholder="검색" aria-label="검색">
-  <select id="lang" aria-label="언어"></select>
+<main>
+<div class="wrap">
+  <div class="top">
+    <h1><span id="t-title">공지사항</span><small id="t-sub">척척의 새 소식과 안내</small></h1>
+    <button type="button" class="btn primary" id="write" hidden>글쓰기</button>
+  </div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="검색" aria-label="검색">
+    <select id="lang" aria-label="언어"></select>
+  </div>
+  <div id="state" aria-live="polite"></div>
+  <div id="editor"></div>
+  <div id="list" aria-live="polite"><p class="msg">…</p></div>
+  <div class="pager" id="pager"></div>
+  <footer><a href="home.html" id="t-home2">홈</a> · <a href="terms.html" id="t-terms">이용약관</a> · <a href="privacy.html" id="t-privacy">개인정보처리방침</a> · <a href="mailto:help@chucknote.org">help@chucknote.org</a></footer>
 </div>
-<div id="list" aria-live="polite"><p class="msg">…</p></div>
-<footer><a href="about.html" id="t-about">척척 소개</a> · <a href="terms.html">이용약관</a> · <a href="privacy.html" id="t-privacy">개인정보처리방침</a> · <a href="mailto:help@chucknote.org">help@chucknote.org</a></footer>
 </main>
 <script>
 (() => {
   const PROJECT = 'chuckchuckproject';
-  const URL_ = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/chukchuk_public/notice`;
+  const DOCS = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/`;
+  const URL_ = `${DOCS}chukchuk_public/notice`;
+  const ADMIN_URL = `${DOCS}chukchuk_admin/me`; // 관리자만 읽을 수 있는 자리
+  const PER_PAGE = 10;
+  const TITLE_MAX = 80;
+  const BODY_MAX = 2000;
+  const MAX_POSTS = 50;
+  const MAX_BYTES = 700000;
   const LANGS = [['ko', '한국어'], ['en', 'English'], ['ja', '日本語'], ['zh', '简体中文'], ['zh-TW', '繁體中文'], ['vi', 'Tiếng Việt'], ['es', 'Español'], ['fr', 'Français'], ['de', 'Deutsch'], ['id', 'Bahasa Indonesia'], ['th', 'ไทย'], ['ru', 'Русский']];
   const UI = {
-    ko: { title: '공지 게시판', open: '척척 열기', search: '검색', auto: '자동', empty: '아직 올라온 공지가 없어요.', none: '찾는 공지가 없어요.', fail: '공지를 불러오지 못했어요.', login: '지금은 척척에 로그인한 사람만 공지를 볼 수 있어요. 척척에 로그인한 뒤 다시 열어 주세요.', retry: '다시 시도', pin: '공지', copy: '주소 복사', copied: '복사했어요', original: '원문 보기', translated: '번역 보기', about: '척척 소개', privacy: '개인정보처리방침' },
-    en: { title: 'Announcements', open: 'Open 척척', search: 'Search', auto: 'Auto', empty: 'No announcements yet.', none: 'No matching announcements.', fail: 'Could not load announcements.', login: 'Announcements are currently visible to signed-in users only. Please sign in to 척척 and open this page again.', retry: 'Try again', pin: 'Pinned', copy: 'Copy link', copied: 'Copied', original: 'Show original', translated: 'Show translation', about: 'About', privacy: 'Privacy Policy' },
+    ko: {
+      title: '공지사항', sub: '척척의 새 소식과 안내', open: '척척 열기', home: '홈', search: '검색', auto: '자동', empty: '아직 올라온 공지가 없어요.', none: '찾는 공지가 없어요.', fail: '공지를 불러오지 못했어요.', login: '지금은 척척에 로그인한 사람만 공지를 볼 수 있어요. 척척에 로그인한 뒤 다시 열어 주세요.', retry: '다시 시도', pin: '공지', copy: '주소 복사', copied: '복사했어요', original: '원문 보기', translated: '번역 보기', about: '척척 소개', privacy: '개인정보처리방침', terms: '이용약관',
+      colNo: '번호', colTitle: '제목', colDate: '날짜', prev: '이전', next: '다음',
+      write: '글쓰기', newPost: '새 글 쓰기', editPost: '글 고치기', fTitle: '제목', fBody: '내용', fBanner: '앱 화면 맨 위에 띄우기', save: '올리기', saveEdit: '고쳐서 올리기', cancel: '취소', saving: '올리는 중…',
+      edit: '고치기', del: '지우기', pinOn: '맨 위에 띄우기', pinOff: '맨 위에서 내리기', askDel: '이 글을 지울까요? 지우면 되돌릴 수 없어요.',
+      note: '누구나 볼 수 있는 글이에요. 여기서 쓴 글은 다른 언어로 자동 번역되지 않아요. 번역이 필요하면 척척 앱의 관리자 설정에서 올리세요.',
+      saved: '글을 올렸어요.', edited: '글을 고쳤어요.', deleted: '글을 지웠어요.', pinned: '맨 위에 띄웠어요.', unpinned: '맨 위에서 내렸어요.',
+      denied: '권한이 없어요. 관리자 계정으로 척척에 로그인했는지 확인해 주세요.', conflict: '방금 다른 곳에서 게시판이 바뀌었어요. 다시 불러왔으니 한 번 더 해 주세요.', saveFail: '하지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.', needTitle: '제목을 적어 주세요.',
+    },
+    en: {
+      title: 'Announcements', sub: 'News and notices from ChuckChuck', open: 'Open 척척', home: 'Home', search: 'Search', auto: 'Auto', empty: 'No announcements yet.', none: 'No matching announcements.', fail: 'Could not load announcements.', login: 'Announcements are currently visible to signed-in users only. Please sign in to 척척 and open this page again.', retry: 'Try again', pin: 'Pinned', copy: 'Copy link', copied: 'Copied', original: 'Show original', translated: 'Show translation', about: 'About', privacy: 'Privacy Policy', terms: 'Terms',
+      colNo: 'No.', colTitle: 'Title', colDate: 'Date', prev: 'Prev', next: 'Next',
+      write: 'New post', newPost: 'New post', editPost: 'Edit post', fTitle: 'Title', fBody: 'Body', fBanner: 'Show at the top of the app', save: 'Publish', saveEdit: 'Save changes', cancel: 'Cancel', saving: 'Publishing…',
+      edit: 'Edit', del: 'Delete', pinOn: 'Pin to the top of the app', pinOff: 'Unpin', askDel: 'Delete this post? This cannot be undone.',
+      note: 'Posts are public. Posts written here are not translated automatically. To publish with translations, use the admin settings in the app.',
+      saved: 'Post published.', edited: 'Post updated.', deleted: 'Post deleted.', pinned: 'Pinned to the top.', unpinned: 'Unpinned.',
+      denied: 'Not allowed. Check that you are signed in to ChuckChuck with the admin account.', conflict: 'The board was just changed elsewhere. It has been reloaded, so please try once more.', saveFail: 'That did not work. Check your connection and try again.', needTitle: 'Please enter a title.',
+    },
   };
   const $ = (id) => document.getElementById(id);
   let posts = null;
+  let stamp = ''; // 읽어 온 판의 시각(다른 곳에서 먼저 바뀌었는지 가린다). 글이 아직 없으면 ''
   let failed = false;
+  let admin = false;
+  let editing = null; // null: 닫힘 · '': 새 글 · 글 id: 그 글 고치기
+  let busy = false;
+  let note = null; // { text, bad }
+  let page = 1;
   let openId = decodeURIComponent(location.hash.slice(1));
   let choice = '';
   try { choice = localStorage.getItem('chukchuk.board.lang') || ''; } catch {}
@@ -92,6 +184,7 @@
     return o && o.title ? o : null;
   };
   const date = (at) => new Date(at).toLocaleDateString(lang(), { year: 'numeric', month: 'short', day: 'numeric' });
+  const byShow = (a, b) => b.banner - a.banner || b.at - a.at; // 띄운 글이 맨 위, 나머지는 새 글부터
 
   function el(tag, props = {}, ...kids) {
     const n = document.createElement(tag);
@@ -113,30 +206,75 @@
     return p;
   }
 
+  // ── 관리자: 글쓰기·고치기 칸 ──
+  function renderEditor() {
+    const t = ui();
+    const box = $('editor');
+    $('write').hidden = !admin || editing !== null || !posts;
+    $('write').textContent = t.write;
+    if (editing === null || !admin) return box.replaceChildren();
+    if (box.dataset.for === editing && box.firstChild) return; // 적던 내용을 지우지 않는다
+    const post = editing ? posts.find((p) => p.id === editing) : null;
+    const title = el('input', { id: 'e-title', type: 'text', maxlength: String(TITLE_MAX) });
+    const body = el('textarea', { id: 'e-body', maxlength: String(BODY_MAX) });
+    const banner = el('input', { id: 'e-banner', type: 'checkbox' });
+    title.value = post?.title || '';
+    body.value = post?.body || '';
+    banner.checked = !!post?.banner;
+    box.dataset.for = editing;
+    box.replaceChildren(
+      el('div', { class: 'editor' },
+        el('h2', {}, post ? t.editPost : t.newPost),
+        el('label', {}, t.fTitle, title),
+        el('label', {}, t.fBody, body),
+        el('label', { class: 'check' }, banner, t.fBanner),
+        el('p', { class: 'note' }, t.note),
+        el('div', { class: 'row' },
+          el('button', { type: 'button', class: 'btn primary', id: 'e-save', onclick: () => submit(title.value, body.value, banner.checked) }, post ? t.saveEdit : t.save),
+          el('button', { type: 'button', class: 'btn', id: 'e-cancel', onclick: () => { editing = null; render(); } }, t.cancel))));
+    title.focus();
+  }
+
   function render() {
     const t = ui();
     document.documentElement.lang = lang();
     document.title = `척척 ${t.title}`;
     $('t-title').textContent = t.title;
+    $('t-sub').textContent = t.sub;
+    $('t-nav').textContent = t.title;
     $('t-open').textContent = t.open;
     $('t-about').textContent = t.about;
+    $('t-home').textContent = t.home;
+    $('t-home2').textContent = t.home;
+    $('t-terms').textContent = t.terms;
     $('t-privacy').textContent = t.privacy;
+    $('t-terms').setAttribute('href', lang() === 'ko' ? 'terms.html' : 'terms-en.html');
+    $('t-privacy').setAttribute('href', lang() === 'ko' ? 'privacy.html' : 'privacy-en.html');
     $('q').placeholder = t.search;
     $('q').setAttribute('aria-label', t.search);
+    $('state').replaceChildren(...(note ? [el('p', { class: note.bad ? 'state bad' : 'state', id: 'state-text' }, note.text)] : []));
+    renderEditor();
     const box = $('list');
+    const pager = $('pager');
     box.replaceChildren();
+    pager.replaceChildren();
     if (failed) return box.append(el('p', { class: 'msg' }, failed === 'login' ? t.login : t.fail, el('br'), el('button', { onclick: load }, t.retry)));
     if (!posts) return box.append(el('p', { class: 'msg' }, '…'));
     const q = $('q').value.trim().toLowerCase();
-    const has = (t) => `${t.title}\n${t.body}`.toLowerCase().includes(q);
+    const has = (x) => `${x.title}\n${x.body}`.toLowerCase().includes(q);
     const shown = posts.filter((p) => !q || has(textOf(p)) || has(p));
-    if (!shown.length) return box.append(el('p', { class: 'msg' }, posts.length ? t.none : t.empty));
+    if (!shown.length) return box.append(el('div', { class: 'board' }, el('p', { class: 'msg' }, posts.length ? t.none : t.empty)));
+    // 번호: 오래된 글이 1번
+    const order = [...posts].sort((a, b) => a.at - b.at);
+    const numOf = new Map(order.map((p, i) => [p.id, i + 1]));
+    const pages = Math.max(1, Math.ceil(shown.length / PER_PAGE));
+    page = Math.min(Math.max(1, page), pages);
     const list = el('ul');
-    for (const p of shown) {
+    for (const p of shown.slice((page - 1) * PER_PAGE, page * PER_PAGE)) {
       const { title, body } = textOf(p);
       const open = openId === p.id;
       const head = el('button', { class: 'head', 'aria-expanded': String(open), onclick: () => { openId = open ? '' : p.id; history.replaceState(null, '', openId ? `#${openId}` : location.pathname); render(); } });
-      if (p.banner) head.append(el('span', { class: 'pin' }, t.pin));
+      head.append(el('span', { class: 'num' }, p.banner ? el('span', { class: 'pin' }, t.pin) : String(numOf.get(p.id))));
       head.append(el('b', {}, title), el('time', { datetime: new Date(p.at).toISOString() }, date(p.at)));
       const li = el('li', { id: `post-${p.id}`, class: open ? 'is-open' : '' }, head);
       if (open) {
@@ -145,11 +283,24 @@
         const copy = el('button', { onclick: async () => { try { await navigator.clipboard.writeText(`${location.origin}${location.pathname}#${p.id}`); copy.textContent = t.copied; } catch {} } }, t.copy);
         foot.append(copy);
         if (lang() !== 'ko' && textOf({ ...p, id: '' }).title !== p.title) foot.append(el('button', { onclick: () => { showOriginal.has(p.id) ? showOriginal.delete(p.id) : showOriginal.add(p.id); render(); } }, showOriginal.has(p.id) ? t.translated : t.original));
+        if (admin) {
+          foot.append(
+            el('span', { class: 'gap' }),
+            el('button', { class: 'a-edit', onclick: () => { editing = p.id; note = null; render(); scrollTo({ top: 0 }); } }, t.edit),
+            el('button', { class: 'a-pin', onclick: () => change((list_) => list_.map((x) => ({ ...x, banner: !p.banner && x.id === p.id })), p.banner ? t.unpinned : t.pinned) }, p.banner ? t.pinOff : t.pinOn),
+            el('button', { class: 'a-del danger', onclick: () => { if (confirm(t.askDel)) change((list_) => list_.filter((x) => x.id !== p.id), t.deleted); } }, t.del));
+        }
         li.append(foot);
       }
       list.append(li);
     }
-    box.append(list);
+    box.append(el('div', { class: 'board' }, el('div', { class: 'cols' }, el('span', {}, t.colNo), el('span', {}, t.colTitle), el('span', {}, t.colDate)), list));
+    if (pages > 1) {
+      const go = (n) => () => { page = n; render(); scrollTo({ top: 0 }); };
+      pager.append(el('button', { 'aria-label': t.prev, onclick: go(page - 1), ...(page === 1 ? { disabled: '' } : {}) }, '‹'));
+      for (let n = 1; n <= pages; n += 1) pager.append(el('button', { class: n === page ? 'is-on' : '', onclick: go(n) }, String(n)));
+      pager.append(el('button', { 'aria-label': t.next, onclick: go(page + 1), ...(page === pages ? { disabled: '' } : {}) }, '›'));
+    }
   }
 
   function fillLangs() {
@@ -158,17 +309,55 @@
     s.value = choice;
   }
 
-  // 이 브라우저에서 척척에 로그인해 두었으면 그 접속 허가 표를 쓴다 (게시판이 로그인한 사람에게만 열려 있을 때를 위해)
+  // 이 브라우저에서 척척에 로그인해 두었으면 그 접속 허가 표를 쓴다 (게시판이 로그인한 사람에게만 열려 있을 때와, 관리자가 글을 쓸 때)
+  let fresh = null; // 새로 받은 허가 표 { token, exp }
   async function ticket() {
     try {
       const sess = JSON.parse(localStorage.getItem('chukchuk.pref.access') || 'null');
       if (!sess || sess.projectId !== PROJECT || !sess.refresh) return '';
       if (sess.token && sess.exp - Date.now() > 60_000) return sess.token;
+      if (fresh && fresh.exp - Date.now() > 60_000) return fresh.token;
       const res = await fetch(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(sess.apiKey)}`, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(sess.refresh)}` });
-      return res.ok ? (await res.json()).id_token || '' : '';
+      if (!res.ok) return '';
+      const data = await res.json();
+      if (data.id_token) fresh = { token: data.id_token, exp: Date.now() + (Number(data.expires_in) || 3600) * 1000 };
+      return data.id_token || '';
     } catch {
       return '';
     }
+  }
+
+  // 저장된 글 묶음을 목록으로 읽는다 (글 하나만 두던 예전 모양도 받는다)
+  function parse(text) {
+    let o = {};
+    try { o = JSON.parse(text || '{}'); } catch {}
+    const raw = Array.isArray(o.posts) ? o.posts : o.text ? [{ ...o, banner: true }] : [];
+    return raw
+      .map((p) => {
+        const main = pair(p && typeof p.title === 'string' ? p : p?.text);
+        if (!main) return null;
+        const tr = {};
+        for (const [id] of LANGS) { const t = pair(p.tr?.[id]); if (t) tr[id] = t; }
+        return { id: String(p.id || `n${p.at}`), title: main.title, body: main.body, tr, at: Number(p.at) || 0, banner: !!p.banner };
+      })
+      .filter(Boolean)
+      .sort(byShow);
+  }
+
+  // 게시판을 읽는다. { status: 'ok' | 'none' | 'login' | 'fail', list, stamp }
+  async function fetchBoard() {
+    let res = await fetch(URL_, { cache: 'no-store' });
+    if (res.status === 401 || res.status === 403) {
+      // 누구나 읽게 열려 있지 않으면, 로그인해 둔 사람은 그 허가로 읽는다
+      const token = await ticket();
+      if (!token) return { status: 'login' };
+      res = await fetch(URL_, { cache: 'no-store', headers: { authorization: `Bearer ${token}` } });
+      if (res.status === 401 || res.status === 403) return { status: 'login' };
+    }
+    if (res.status === 404) return { status: 'none', list: [], stamp: '' };
+    if (!res.ok) return { status: 'fail' };
+    const data = await res.json();
+    return { status: 'ok', list: parse(data.fields?.data?.stringValue), stamp: data.updateTime || '' };
   }
 
   async function load() {
@@ -176,42 +365,92 @@
     posts = null;
     render();
     try {
-      let res = await fetch(URL_, { cache: 'no-store' });
-      if (res.status === 401 || res.status === 403) {
-        // 누구나 읽게 열려 있지 않으면, 로그인해 둔 사람은 그 허가로 읽는다
-        const token = await ticket();
-        if (!token) throw new Error('login');
-        res = await fetch(URL_, { cache: 'no-store', headers: { authorization: `Bearer ${token}` } });
-        if (res.status === 401 || res.status === 403) throw new Error('login');
-      }
-      if (res.status === 404) posts = [];
-      else if (!res.ok) throw new Error(String(res.status));
-      else {
-        const o = JSON.parse((await res.json()).fields?.data?.stringValue || '{}');
-        const raw = Array.isArray(o.posts) ? o.posts : o.text ? [{ ...o, banner: true }] : [];
-        posts = raw
-          .map((p) => {
-            const main = pair(p && typeof p.title === 'string' ? p : p?.text);
-            if (!main) return null;
-            const tr = {};
-            for (const [id] of LANGS) { const t = pair(p.tr?.[id]); if (t) tr[id] = t; }
-            return { id: String(p.id || `n${p.at}`), title: main.title, body: main.body, tr, at: Number(p.at) || 0, banner: !!p.banner };
-          })
-          .filter(Boolean)
-          .sort((a, b) => b.banner - a.banner || b.at - a.at);
-      }
-    } catch (e) {
-      failed = e.message === 'login' ? 'login' : true;
+      const r = await fetchBoard();
+      if (r.status === 'login') failed = 'login';
+      else if (r.status === 'fail') failed = true;
+      else { posts = r.list; stamp = r.stamp; }
+    } catch {
+      failed = true;
+    }
+    if (posts && openId) {
+      const at = posts.findIndex((p) => p.id === openId);
+      if (at >= 0) page = Math.floor(at / PER_PAGE) + 1;
     }
     render();
     if (openId) document.getElementById(`post-${openId}`)?.scrollIntoView({ block: 'start' });
   }
 
-  $('q').addEventListener('input', render);
-  $('lang').addEventListener('change', (e) => { choice = e.target.value; try { localStorage.setItem('chukchuk.board.lang', choice); } catch {} showOriginal.clear(); fillLangs(); render(); });
+  // 관리자인지: 척척에 로그인해 둔 브라우저에서, 관리자만 읽을 수 있는 자리를 읽어 본다
+  async function checkAdmin() {
+    try {
+      const token = await ticket();
+      if (!token) return;
+      const res = await fetch(ADMIN_URL, { cache: 'no-store', headers: { authorization: `Bearer ${token}` } });
+      admin = res.status === 200 || res.status === 404; // 읽기가 허락되면(자리가 비어 있어도) 관리자다
+      if (admin) render();
+    } catch {}
+  }
+
+  // 게시판을 고쳐서 통째로 올린다(관리자만 성공한다). 그 사이 다른 곳에서 바뀌었으면 올리지 않는다.
+  async function change(fn, done) {
+    if (busy || !posts) return;
+    busy = true;
+    note = { text: ui().saving };
+    render();
+    let ok = false;
+    try {
+      const token = await ticket();
+      if (!token) throw new Error('denied');
+      const next = fn(posts.map((p) => ({ ...p }))).sort((a, b) => b.at - a.at).slice(0, MAX_POSTS);
+      while (next.length > 1 && new TextEncoder().encode(JSON.stringify({ posts: next })).length > MAX_BYTES) next.pop(); // 넘치면 가장 오래된 글부터 뺀다
+      const guard = stamp ? `?currentDocument.updateTime=${encodeURIComponent(stamp)}` : '?currentDocument.exists=false';
+      const res = await fetch(URL_ + guard, { method: 'PATCH', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: JSON.stringify({ fields: { data: { stringValue: JSON.stringify({ posts: next }) }, v: { integerValue: '1' } } }) });
+      if (res.status === 401 || res.status === 403) throw new Error('denied');
+      if (res.status === 400 || res.status === 409 || res.status === 412) throw new Error('conflict');
+      if (!res.ok) throw new Error('fail');
+      stamp = (await res.json()).updateTime || '';
+      posts = next.sort(byShow);
+      note = { text: done };
+      ok = true;
+    } catch (e) {
+      note = { text: e.message === 'denied' ? ui().denied : e.message === 'conflict' ? ui().conflict : ui().saveFail, bad: true };
+      if (e.message === 'conflict') {
+        try { const r = await fetchBoard(); if (r.list) { posts = r.list; stamp = r.stamp; } } catch {}
+      }
+    }
+    busy = false;
+    render();
+    return ok;
+  }
+
+  async function submit(title, body, banner) {
+    const t = ui();
+    title = title.trim().slice(0, TITLE_MAX);
+    body = body.trim().slice(0, BODY_MAX);
+    if (!title) { note = { text: t.needTitle, bad: true }; return render(); }
+    const id = editing;
+    const newId = `b${Date.now().toString(36)}${[...crypto.getRandomValues(new Uint8Array(6))].map((b) => (b % 36).toString(36)).join('')}`;
+    const ok = await change((list) => {
+      const out = id
+        ? list.map((p) => (p.id === id ? { ...p, title, body, tr: p.title === title && p.body === body ? p.tr : {}, banner } : p)) // 글이 바뀌면 예전 번역은 뺀다
+        : [{ id: newId, title, body, tr: {}, at: Date.now(), banner }, ...list];
+      const shownId = id || newId;
+      return banner ? out.map((p) => ({ ...p, banner: p.id === shownId })) : out; // 띄우는 글은 하나뿐이다
+    }, id ? t.edited : t.saved);
+    if (!ok) return;
+    editing = null;
+    openId = id || newId;
+    history.replaceState(null, '', `#${openId}`);
+    page = Math.floor(Math.max(0, posts.findIndex((p) => p.id === openId)) / PER_PAGE) + 1;
+    render();
+  }
+
+  $('write').addEventListener('click', () => { editing = ''; note = null; render(); });
+  $('q').addEventListener('input', () => { page = 1; render(); });
+  $('lang').addEventListener('change', (e) => { choice = e.target.value; try { localStorage.setItem('chukchuk.board.lang', choice); } catch {} showOriginal.clear(); fillLangs(); $('editor').dataset.for = '~'; render(); });
   addEventListener('hashchange', () => { openId = decodeURIComponent(location.hash.slice(1)); render(); });
   fillLangs();
-  load();
+  load().then(checkAdmin);
 })();
 </script>
 </body>
