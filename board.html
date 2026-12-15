@@ -109,7 +109,7 @@
   <div id="editor"></div>
   <div id="list" aria-live="polite"><p class="msg">…</p></div>
   <div class="pager" id="pager"></div>
-  <footer><a href="home.html" id="t-home2">홈</a> · <a href="terms.html" id="t-terms">이용약관</a> · <a href="privacy.html" id="t-privacy">개인정보처리방침</a> · <a href="mailto:help@chucknote.org">help@chucknote.org</a></footer>
+  <footer><a href="home.html" id="t-home2">홈</a> · <a href="changelog.html" id="t-changes">업데이트 내역</a> · <a href="terms.html" id="t-terms">이용약관</a> · <a href="privacy.html" id="t-privacy">개인정보처리방침</a> · <a href="mailto:help@chucknote.org">help@chucknote.org</a></footer>
 </div>
 </main>
 <script>
@@ -126,7 +126,7 @@
   const LANGS = [['ko', '한국어'], ['en', 'English'], ['ja', '日本語'], ['zh', '简体中文'], ['zh-TW', '繁體中文'], ['vi', 'Tiếng Việt'], ['es', 'Español'], ['fr', 'Français'], ['de', 'Deutsch'], ['id', 'Bahasa Indonesia'], ['th', 'ไทย'], ['ru', 'Русский']];
   const UI = {
     ko: {
-      title: '공지사항', sub: '척척의 새 소식과 안내', open: '척척 열기', home: '홈', search: '검색', auto: '자동', empty: '아직 올라온 공지가 없어요.', none: '찾는 공지가 없어요.', fail: '공지를 불러오지 못했어요.', login: '지금은 척척에 로그인한 사람만 공지를 볼 수 있어요. 척척에 로그인한 뒤 다시 열어 주세요.', retry: '다시 시도', pin: '공지', copy: '주소 복사', copied: '복사했어요', original: '원문 보기', translated: '번역 보기', about: '척척 소개', privacy: '개인정보처리방침', terms: '이용약관',
+      title: '공지사항', sub: '척척의 새 소식과 안내', open: '척척 열기', home: '홈', search: '검색', auto: '자동', empty: '아직 올라온 공지가 없어요.', none: '찾는 공지가 없어요.', fail: '공지를 불러오지 못했어요.', login: '지금은 척척에 로그인한 사람만 공지를 볼 수 있어요. 척척에 로그인한 뒤 다시 열어 주세요.', retry: '다시 시도', pin: '공지', copy: '주소 복사', copied: '복사했어요', original: '원문 보기', translated: '번역 보기', about: '척척 소개', privacy: '개인정보처리방침', terms: '이용약관', changes: '업데이트 내역',
       colNo: '번호', colTitle: '제목', colDate: '날짜', prev: '이전', next: '다음',
       write: '글쓰기', newPost: '새 글 쓰기', editPost: '글 고치기', fTitle: '제목', fBody: '내용', fBanner: '앱 화면 맨 위에 띄우기', save: '올리기', saveEdit: '고쳐서 올리기', cancel: '취소', saving: '올리는 중…',
       edit: '고치기', del: '지우기', pinOn: '맨 위에 띄우기', pinOff: '맨 위에서 내리기', askDel: '이 글을 지울까요? 지우면 되돌릴 수 없어요.',
@@ -135,7 +135,7 @@
       denied: '권한이 없어요. 관리자 계정으로 척척에 로그인했는지 확인해 주세요.', conflict: '방금 다른 곳에서 게시판이 바뀌었어요. 다시 불러왔으니 한 번 더 해 주세요.', saveFail: '하지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.', needTitle: '제목을 적어 주세요.',
     },
     en: {
-      title: 'Announcements', sub: 'News and notices from ChuckChuck', open: 'Open 척척', home: 'Home', search: 'Search', auto: 'Auto', empty: 'No announcements yet.', none: 'No matching announcements.', fail: 'Could not load announcements.', login: 'Announcements are currently visible to signed-in users only. Please sign in to 척척 and open this page again.', retry: 'Try again', pin: 'Pinned', copy: 'Copy link', copied: 'Copied', original: 'Show original', translated: 'Show translation', about: 'About', privacy: 'Privacy Policy', terms: 'Terms',
+      title: 'Announcements', sub: 'News and notices from ChuckChuck', open: 'Open 척척', home: 'Home', search: 'Search', auto: 'Auto', empty: 'No announcements yet.', none: 'No matching announcements.', fail: 'Could not load announcements.', login: 'Announcements are currently visible to signed-in users only. Please sign in to 척척 and open this page again.', retry: 'Try again', pin: 'Pinned', copy: 'Copy link', copied: 'Copied', original: 'Show original', translated: 'Show translation', about: 'About', privacy: 'Privacy Policy', terms: 'Terms', changes: 'Updates',
       colNo: 'No.', colTitle: 'Title', colDate: 'Date', prev: 'Prev', next: 'Next',
       write: 'New post', newPost: 'New post', editPost: 'Edit post', fTitle: 'Title', fBody: 'Body', fBanner: 'Show at the top of the app', save: 'Publish', saveEdit: 'Save changes', cancel: 'Cancel', saving: 'Publishing…',
       edit: 'Edit', del: 'Delete', pinOn: 'Pin to the top of the app', pinOff: 'Unpin', askDel: 'Delete this post? This cannot be undone.',
@@ -246,6 +246,7 @@
     $('t-about').textContent = t.about;
     $('t-home').textContent = t.home;
     $('t-home2').textContent = t.home;
+    $('t-changes').textContent = t.changes;
     $('t-terms').textContent = t.terms;
     $('t-privacy').textContent = t.privacy;
     $('t-terms').setAttribute('href', lang() === 'ko' ? 'terms.html' : 'terms-en.html');

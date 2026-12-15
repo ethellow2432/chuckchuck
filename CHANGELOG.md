@@ -1,0 +1,286 @@
+# 척척 업데이트 내역 (Changelog)
+
+판마다 바뀐 점을 새 판부터 적습니다. 이 파일은 `changelog.json`에서 자동으로 만들어집니다(직접 고치지 않습니다).
+홈페이지에서 보기: https://chucknote.org/changelog.html
+
+## 3.7.1 — 2026-12-15
+
+업데이트 내역 페이지(chucknote.org/changelog.html)가 생겼어요. 지금까지 판마다 바뀐 점을 모아 볼 수 있고, 설정 → 정보에서 열 수 있어요.
+
+*There is a new updates page (chucknote.org/changelog.html) listing what changed in every version. You can open it from Settings → About.*
+
+## 3.7.0 — 2026-12-14
+
+홈페이지(chucknote.org/home.html)가 생겼고, 공지사항 게시판을 새로 꾸몄어요. 앱을 켜면 로고가 있는 시작 화면이 잠깐 보여요. 설정 → 정보에서 홈페이지로 갈 수 있어요.
+
+*There is a new website (chucknote.org/home.html) and a redesigned notice board. The app now shows a brief start screen with the logo. You can reach the website from Settings → About.*
+
+## 3.6.4 — 2026-12-14
+
+채팅 입력창 바로 위에 '업무 보고 초안' 버튼이 생겼어요. 척척 AI는 이제 긴 요청이나 보고서 쓰기도 한 번에 1회로만 세요. 설정 → 요금제에 이용권 코드를 넣는 칸이 생겼어요.
+
+*There is now a 'Work report draft' button right above the chat box. ChuckChuck AI now counts every request as one, including long requests and report writing. Settings → Plans has a field for an access code.*
+
+## 3.6.3 — 2026-12-14
+
+요금제를 무료·Plus·Max 세 가지로 정리했어요. 설정 → 요금제에서 요금제마다 하루 횟수와 쓸 수 있는 기능을 볼 수 있어요. (유료 요금제는 아직 준비 중이에요.)
+
+*Plans are now Free, Plus and Max. Settings → Plans shows each plan's daily requests and features. (Paid plans are still in preparation.)*
+
+## 3.6.2 — 2026-12-14
+
+"전주 토요일", "다음 주 수요일"처럼 주와 요일로 말한 날짜를 AI가 틀리지 않도록, 앱이 계산한 날짜표를 함께 건네요. AI가 옮겼다고 했지만 날짜가 그대로인 경우에는 바뀌지 않았다고 알려 줘요.
+
+*The app now hands the AI a week-by-week date table so phrases like "last Saturday" or "next Wednesday" land on the right day. If the AI says it moved something but the date is unchanged, the app tells you so.*
+
+## 3.6.1 — 2026-12-14
+
+공유 카드의 일정을 "12/12 일정 전부 다음 주로"처럼 날짜로 묶어 말해도 모두 옮겨져요. 확실하지 않아 바꾸지 않은 공유 메모는 말없이 넘기지 않고, 어느 메모인지 보여 주고 확인 버튼을 달아요.
+
+*Shared card items now all move when you point at them by date, as in "move everything on 12/12 to next week". When a shared note is not changed because it is unclear which one you mean, the app no longer skips it silently: it shows the notes and a confirm button.*
+
+## 3.6.0 — 2026-12-11
+
+키 없이 쓰는 "척척 AI"와 요금제 화면을 준비했어요(서버가 열리면 AI 연결 창과 설정에 나타나요). 개인정보처리방침에 척척 AI와 결제 관련 내용을 넣었어요.
+
+*Prepared "ChuckChuck AI", which works without an API key, and a Plans screen (they appear in the AI connection window and Settings once the server opens). Added ChuckChuck AI and payment details to the Privacy Policy.*
+
+## 3.5.1 — 2026-12-11
+
+기록을 물었을 때 여러 건이면 어떤 AI 모델에서도 한 줄에 한 건씩 나눠서 답하도록 다듬었어요
+
+*When you ask about your records, answers with several items are now split one per line on every AI model*
+
+## 3.5.0 — 2026-12-11
+
+채팅에 PDF(5쪽까지)를 붙일 수 있어요. 업무 보고 초안은 이제 AI가 보고서 글로 써 줘요. 파일 붙이기와 업무 보고 초안은 유료 요금제가 시작되면 유료 기능이 되고, 그 전까지는 누구나 쓸 수 있어요
+
+*You can now attach PDFs (up to 5 pages) in chat. Work report drafts are now written by AI. Attachments and work reports will become paid features when paid plans start; until then everyone can use them*
+
+## 3.4.0 — 2026-12-11
+
+이력에서 주간·월간 업무 보고 초안을 만들 수 있어요. 채팅에 "이번 주 업무 보고 써 줘"라고 해도 돼요. 되돌린 내용을 AI가 다시 말하던 것과, 그룹 색이 확인을 누르기 전에 바뀌던 것도 고쳤어요
+
+*You can now draft a weekly or monthly work report from History, or just ask in chat. Also fixed the AI mentioning things you had undone, and group colors changing before you pressed OK*
+
+## 3.3.2 — 2026-12-11
+
+앱에서 말로 입력하기가 안 될 때 아무 말 없이 꺼지던 것을 고쳤어요. 이제 안 되는 이유를 알려 줘요
+
+*Fixed voice input in the app turning off silently when it failed. It now tells you why*
+
+## 3.3.1 — 2026-12-10
+
+기타 그룹도 색을 바꿀 수 있어요. 그룹 색이 더 다양해졌고, 막대에서 원하는 색을 직접 고를 수 있어요
+
+*You can now change the color of the Other group. There are more group colors, and you can pick any color with the slider*
+
+## 3.3.0 — 2026-12-10
+
+채팅에 파일·그림을 붙일 수 있어요(+ 버튼, 끌어다 놓기, 붙여넣기). 지난 기록을 채팅으로 물어볼 수 있어요. 넓은 화면에서는 달력이 화면 폭을 다 쓰고, 할 일이 많은 날은 여러 열로 보여요. '데이터 보안 코드'의 이름을 '2차 보안코드'로 바꿨어요
+
+*Attach files and images in chat (+ button, drag and drop, or paste). Ask the chat about your past records. On wide screens the calendar uses the full width and shows busy days in several columns. "Data security code" is now called "secondary security code"*
+
+## 3.2.0 — 2026-12-10
+
+안드로이드 앱의 설치 파일을 더 작고 가볍게 만들었어요
+
+*The Android app is now smaller and lighter*
+
+## 3.1.9 — 2026-12-10
+
+달력의 끝낸 일 빗금을 더 얇고 연하게, 어느 화면에서나 같은 굵기로 보이게 했어요
+
+*Stripes on completed calendar items are now thinner, lighter, and the same width on every screen*
+
+## 3.1.8 — 2026-12-10
+
+좁은 화면의 달력에서 끝낸 일을 빗금 무늬로 표시해요
+
+*On narrow screens, completed items on the calendar are now shown with a striped pattern*
+
+## 3.1.7 — 2026-12-10
+
+앱에서 구글 로그인을 누르면 바로 브라우저에서 로그인해요. 달력에서 끝낸 일은 체크 표시로 구별돼요. 공지는 제목 글자를 눌러야만 열려요
+
+*Google sign-in in the app now opens the browser right away. Completed items on the calendar are marked with a check. The notice opens only when you tap its title*
+
+## 3.1.6 — 2026-12-10
+
+채팅으로 공유 카드에 있는 일정의 시각·날짜를 고치고, 그룹 이름을 바꿀 수 있어요. 이미 있는 일정 이야기를 하면 새로 만들지 않고 그 일정을 고쳐요
+
+*You can now change the time or date of items in a shared card and rename groups from chat. When you mention an existing item, it is updated instead of duplicated*
+
+## 3.1.5 — 2026-12-09
+
+앱에서 구글 로그인이 안 되던 기기에서는 브라우저에서 로그인한 뒤 앱으로 돌아오게 했어요
+
+*On devices where Google sign-in failed in the app, you now sign in through the browser and return to the app*
+
+## 3.1.4 — 2026-12-09
+
+설정을 항목별 메뉴로 나눴어요. 항목을 눌러 들어가고, 뒤로 가기로 메뉴로 돌아와요
+
+*Settings are now a menu of sections. Tap a section to open it, and go back to return to the menu*
+
+## 3.1.3 — 2026-12-09
+
+앱에서 구글 로그인이 안 될 때 까닭을 화면에 함께 보여 줘요. 이미 가입한 이메일로 가입하려 할 때의 안내도 다듬었어요
+
+*When Google sign-in fails in the app, the reason is now shown on screen. Also clarified the message for an email that is already signed up*
+
+## 3.1.2 — 2026-12-08
+
+안드로이드 앱의 내부 이름을 플레이 스토어에 맞춰 바꿨어요. 시험판 앱을 쓰던 분은 예전 앱을 지우고 새로 설치해 주세요
+
+*Renamed the Android app's internal ID to match Google Play. If you used the test build, uninstall the old app and install the new one*
+
+## 3.1.1 — 2026-12-08
+
+영어 화면에서 채팅 위쪽의 앱 이름이 AI 표시와 겹치던 것을 고쳤어요
+
+*Fixed the app name overlapping the AI badge at the top of the chat on narrow screens*
+
+## 3.1.0 — 2026-12-08
+
+영어로도 쓸 수 있어요 (설정 → 언어). 앱에서 말로 입력할 때 마지막 말이 빠지던 문제를 고쳤어요
+
+*Now available in English (Settings → Language). Fixed voice input dropping the last words in the app*
+
+## 3.0.0 — 2026-12-08
+
+일정을 고치고 앱을 바로 닫아도 캘린더 구독에 올라가요
+
+*Calendar subscriptions are updated even if you edit an event and close the app right away.*
+
+## 2.14.0 — 2026-12-07
+
+설정 화면을 간단하게 정리했어요
+
+*Tidied up and simplified the Settings screen.*
+
+## 2.13.0 — 2026-12-07
+
+앱을 열 때 새 버전이 있으면 알려 드려요
+
+*The app tells you when a new version is available as you open it.*
+
+## 2.12.0 — 2026-12-07
+
+사용법이 연습 화면으로 바뀌었어요. 가짜 할 일로 쓰는 법을 직접 보여 드려요
+
+*The how-to guide is now a practice screen that shows you how to use the app with sample tasks.*
+
+## 2.11.0 — 2026-12-07
+
+앱에서 말로 입력하기·지문으로 잠금 풀기·할 일 알림을 쓸 수 있어요
+
+*In the app you can now use voice input, fingerprint unlock and task reminders.*
+
+## 2.10.0 — 2026-12-07
+
+서버를 훨씬 덜 쓰도록 고쳤어요. 저장 공간 표시(무료 2MB)와 새 아이콘
+
+*Uses the server far less. Added a storage indicator (2 MB free) and a new icon.*
+
+## 2.9.0 — 2026-12-07
+
+안드로이드 앱에서도 구글 계정으로 로그인할 수 있어요
+
+*You can now sign in with a Google account in the Android app too.*
+
+## 2.8.3 — 2026-12-07
+
+처음 설정 화면에서 예전 계정 가져오기를 없앴어요
+
+*Removed "import an old account" from the first-time setup screen.*
+
+## 2.8.2 — 2026-12-07
+
+계정을 지우면 예전 방식으로 올려 두었던 사본도 함께 지워요
+
+*Deleting your account now also deletes copies uploaded the old way.*
+
+## 2.8.1 — 2026-12-04
+
+안드로이드 앱: 뒤로 가기로 나갈 때 종료할지 물어봐요
+
+*Android app: asks before quitting when you leave with the back button.*
+
+## 2.8.0 — 2026-12-03
+
+안드로이드 앱 준비: 뒤로 가기 버튼, 화면 위아래 여백
+
+*Getting ready for the Android app: back button and top and bottom screen margins.*
+
+## 2.7.2 — 2026-12-03
+
+이용약관을 추가했어요. 로그인 화면 아래에서 볼 수 있어요
+
+*Added the Terms of Service. You can read them at the bottom of the sign-in screen.*
+
+## 2.7.1 — 2026-12-03
+
+계정 삭제를 고쳤어요: 지운 데이터가 다른 탭이나 기기에서 되살아나지 않아요
+
+*Fixed account deletion: deleted data no longer comes back from another tab or device.*
+
+## 2.7.0 — 2026-12-03
+
+설정에서 계정과 내 데이터를 직접 삭제할 수 있어요
+
+*You can delete your account and your data yourself in Settings.*
+
+## 2.6.3 — 2026-12-03
+
+내 일정 내보내기 주소가 feed.chucknote.org로 바뀌어 네이버 캘린더에서도 구독할 수 있어요
+
+*The calendar export address is now feed.chucknote.org, so you can also subscribe from Naver Calendar.*
+
+## 2.6.2 — 2026-12-03
+
+로그인 화면: 구글 로그인 버튼에 구글 로고를 붙이고, 이메일 로그인과 구분선을 넣었어요
+
+*Sign-in screen: the Google button now has the Google logo, with a divider between it and email sign-in.*
+
+## 2.6.1 — 2026-12-03
+
+주소가 chucknote.org로 바뀌었어요. 보안 연결이 아니면 자동으로 보안 연결로 다시 열어요
+
+*The address has changed to chucknote.org. If the connection is not secure, the app reopens over a secure connection.*
+
+## 2.6.0 — 2026-12-03
+
+주소가 chucknote.org로 바뀌었어요
+
+*The address has changed to chucknote.org.*
+
+## 2.5.3 — 2026-12-02
+
+공지를 제목과 본문으로 나눠 올려요. 화면 위에는 제목이, 게시판에서는 본문이 보여요
+
+*Notices now have a title and a body. The title shows at the top of the screen and the body on the notice board.*
+
+## 2.5.2 — 2026-12-02
+
+휴대폰: 적기 버튼을 누르면 그 자리에서 입력창이 올라오고, 키보드가 창을 가리지 않아요
+
+*Phone: tapping the write button brings up the input box right there, and the keyboard no longer covers it.*
+
+## 2.5.1 — 2026-12-02
+
+휴대폰 화면: 할 일 탭에 떠 있는 적기 버튼, 누르기 좋은 크기. 사용법 설명을 조금 짧게
+
+*Phone layout: a floating write button on the Tasks tab and easier-to-tap sizes. The how-to guide is a little shorter.*
+
+## 2.5.0 — 2026-12-02
+
+휴대폰 화면: 아래쪽 탭(할 일·달력·채팅·이력·더보기)으로 나누고, 창이 아래에서 올라와요
+
+*Phone layout: the screen is split into bottom tabs (Tasks, Calendar, Chat, History, More), and dialogs slide up from the bottom.*
+
+## 2.4.0 — 2026-12-02
+
+말로 입력하기: 보내기 버튼 옆의 마이크를 누르면 말한 내용이 입력창에 적혀요
+
+*Voice input: tap the microphone next to the send button and what you say is typed into the input box.*
