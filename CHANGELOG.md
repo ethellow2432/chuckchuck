@@ -3,6 +3,12 @@
 판마다 바뀐 점을 새 판부터 적습니다. 이 파일은 `changelog.json`에서 자동으로 만들어집니다(직접 고치지 않습니다).
 홈페이지에서 보기: https://chucknote.org/changelog.html
 
+## 3.7.2 — 2026-12-16
+
+앱을 켤 때 보이는 시작 화면을 1초에서 2초로 늘렸어요.
+
+*The start screen shown when the app opens now stays for 2 seconds instead of 1.*
+
 ## 3.7.1 — 2026-12-15
 
 업데이트 내역 페이지(chucknote.org/changelog.html)가 생겼어요. 지금까지 판마다 바뀐 점을 모아 볼 수 있고, 설정 → 정보에서 열 수 있어요.
