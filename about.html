@@ -6,28 +6,26 @@
 <meta name="google-site-verification" content="Y5_m6fiAYnutKVfQ2YbWpbaw5SNDjxTSPPgga0chRcs" />
 <title>척척 (ChuckChuck) – 던지면 정리되는 할 일</title>
 <meta name="description" content="척척은 할 일을 한 줄로 적으면 AI가 알맞은 그룹에 넣고 제목을 다듬어 주는 할 일 관리 앱입니다.">
-<style>
-  :root { color-scheme: light dark; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; line-height: 1.7; background: #faf9f6; color: #222; }
-  main { max-width: 720px; margin: 0 auto; padding: 56px 20px 80px; }
-  h1 { font-size: 34px; margin: 0 0 6px; }
-  .lead { font-size: 19px; margin: 0 0 24px; }
-  h2 { font-size: 19px; margin: 36px 0 8px; }
-  p, li { font-size: 16px; }
-  .start { display: inline-block; padding: 12px 22px; border-radius: 10px; background: #3355e0; color: #fff; text-decoration: none; font-weight: 600; }
-  a { color: #2a6fdb; }
-  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #ddd; font-size: 14px; }
-  @media (prefers-color-scheme: dark) {
-    body { background: #1b1b1d; color: #e6e6e6; }
-    a { color: #7fb0ff; } footer { border-color: #3a3a3d; }
-  }
-</style>
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<main>
-<h1>척척 <small style="font-size:18px;font-weight:400">ChuckChuck</small></h1>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="home.html" aria-label="척척 ChuckChuck"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b7bff"/><stop offset="1" stop-color="#2742c8"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#lg)"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="46"><path d="M96 268l66 66 122-146" stroke="#c9d4ff" stroke-opacity=".75"/><path d="M212 268l66 66 138-164" stroke="#fff"/></g></svg><span>척척</span></a>
+    <a class="link opt" href="home.html">홈</a>
+    <a class="link opt" href="board.html">공지사항</a>
+    <a class="link opt" href="changelog.html">업데이트 내역</a>
+    <a class="cta" href="./">척척 열기</a>
+  </div>
+</header>
+<main class="doc">
+<article>
+<h1>척척 <small>ChuckChuck</small></h1>
 <p class="lead">할 일을 한 줄로 던지면 알아서 정리되는 할 일 관리 앱</p>
-<p><a class="start" href="./">척척 시작하기</a></p>
+<p><a class="cta big" href="./">척척 시작하기</a></p>
 
 <h2>무엇을 하는 앱인가요</h2>
 <ul>
@@ -44,10 +42,22 @@
 <h2 lang="en">About (English)</h2>
 <p lang="en">ChuckChuck (척척) is a to-do app. You type a task in one line, and an AI assistant files it into the right group and tidies up the title. Tasks are shown as group cards and on a calendar, can be shared with others through shared cards, and are kept in a history when finished. Your content is encrypted on your device before it is stored.</p>
 <p lang="en">When you sign in with Google, the app receives only your email address and account identifier, and uses them solely to sign you in. It does not access any other Google data. See the <a href="privacy.html">Privacy Policy</a>.</p>
-
-<footer>
-<a href="./">척척 시작하기</a> · <a href="home.html">홈페이지</a> · <a href="board.html">공지사항</a> · <a href="changelog.html">업데이트 내역</a> · <a href="terms.html">이용약관 (Terms)</a> · <a href="privacy.html">개인정보처리방침 (Privacy Policy)</a> · 문의 (Contact): <a href="mailto:help@chucknote.org">help@chucknote.org</a>
-</footer>
+</article>
 </main>
+<footer class="site-foot">
+  <div class="wrap">
+    <nav>
+      <a href="home.html">홈</a>
+      <a href="board.html">공지사항</a>
+      <a href="changelog.html">업데이트 내역</a>
+      <a href="about.html">척척 소개</a>
+      <a href="terms.html">이용약관</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="delete-account.html">계정·데이터 삭제</a>
+      <a href="mailto:help@chucknote.org">help@chucknote.org</a>
+    </nav>
+    <p>© 2026 척척 ChuckChuck</p>
+  </div>
+</footer>
 </body>
 </html>

@@ -3,6 +3,30 @@
 판마다 바뀐 점을 새 판부터 적습니다. 이 파일은 `changelog.json`에서 자동으로 만들어집니다(직접 고치지 않습니다).
 홈페이지에서 보기: https://chucknote.org/changelog.html
 
+## 3.7.8 — 2026-12-16
+
+홈페이지에 실제 앱 화면을 넣었어요. 첫 화면과 쓰는 법 단계마다 예시 할 일을 넣은 척척 화면이 보이고, 화면 하나씩 넘어가던 긴 스크롤을 줄였어요.
+
+*The home page now shows real app screens. The first view and each how-it-works step show ChuckChuck filled with sample to-dos, and the long one-screen-per-section scroll is shorter.*
+
+## 3.7.7 — 2026-12-16
+
+PC 화면의 위쪽 막대를 정리했어요. 오늘 할 일이 있으면 검색창 아랫줄에 따로 길게 놓여 제목이 다 보이고, 막대가 세 줄로 넘어가지 않아요. 창이 좁으면 일부 단추는 아이콘만 남고, 이름은 마우스를 올리면 보여요.
+
+*Tidied the top bar on desktop. Today's tasks now sit on their own row under the search box so their titles show in full, and the bar no longer spills onto three lines. In narrower windows some buttons show icons only; hover to see their names.*
+
+## 3.7.6 — 2026-12-16
+
+글자를 조금 키워 읽기 편하게 하고, 글자 크기와 모서리 둥글기를 화면마다 같게 맞췄어요. 로그인 화면에서는 지금 몇 번째 단계인지 알 수 있고, 가입하기 버튼이 눈에 잘 띄어요.
+
+*Text is slightly larger and easier to read, and font sizes and corner rounding are now consistent across screens. The sign-in screen shows which step you're on, and the sign-up button is easier to spot.*
+
+## 3.7.5 — 2026-12-16
+
+홈페이지의 안내 페이지(홈, 공지사항, 업데이트 내역, 소개, 약관, 개인정보처리방침, 계정 삭제)를 한 가지 모양으로 맞췄어요. 색과 글꼴이 앱과 같아졌고, 어느 페이지에서나 위쪽 메뉴와 아래쪽 안내가 같아요.
+
+*The website pages (home, notices, updates, about, terms, privacy and account deletion) now share one look. Colors and the font match the app, and every page has the same top menu and footer.*
+
 ## 3.7.4 — 2026-12-16
 
 안드로이드 앱의 바탕(Capacitor 9)과 빌드 도구를 새 판으로 올렸어요. 화면과 기능은 그대로예요. 안드로이드 앱은 이제 안드로이드 8 이상에서 쓸 수 있어요.

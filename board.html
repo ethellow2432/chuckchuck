@@ -3,102 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://firestore.googleapis.com https://securetoken.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src https://firestore.googleapis.com https://securetoken.googleapis.com; base-uri 'none'; form-action 'none'">
 <title>척척 공지사항</title>
 <meta name="description" content="척척의 공지사항을 모아 둔 게시판입니다.">
 <link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="site.css">
 <style>
-  :root { color-scheme: light dark; --bg: #f4f6fb; --card: #fff; --ink: #121622; --ink2: #4b5365; --ink3: #7a8294; --line: #e2e6ef; --accent: #3355e0; --soft: #e8edff; --bad: #c0392b; --bad-soft: #fdecea; --ok: #12825a; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #0e1014; --card: #191d25; --ink: #eceff5; --ink2: #aab2c2; --ink3: #7c8496; --line: #272c37; --accent: #7f97ff; --soft: #1e2644; --bad: #ff8d80; --bad-soft: #3a1f1c; --ok: #5fd0a2; } }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; line-height: 1.65; background: var(--bg); color: var(--ink); overflow-wrap: anywhere; }
-  .wrap { width: 100%; max-width: 860px; margin: 0 auto; padding: 0 16px; }
-  .nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-  .nav .wrap { display: flex; align-items: center; gap: 4px; height: 60px; }
-  .brand { display: flex; align-items: center; gap: 9px; margin-right: auto; color: inherit; font-size: 18px; font-weight: 800; letter-spacing: -.02em; text-decoration: none; }
-  .brand svg { width: 28px; height: 28px; }
-  .nav a.link { padding: 7px 10px; border-radius: 9px; color: var(--ink2); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-  .nav a.link:hover, .nav a.link.is-on { background: var(--soft); color: var(--accent); }
-  .open { margin-left: 4px; padding: 9px 15px; border-radius: 10px; background: linear-gradient(135deg, #5b7bff, #2742c8); color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; white-space: nowrap; }
-  @media (max-width: 520px) { .nav a.link.opt { display: none; } }
-  main { padding: 36px 0 80px; }
+  main { padding: 36px 0 0; }
+  .page-title { flex: 1; min-width: 180px; }
   .top { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
-  h1 { flex: 1; min-width: 180px; margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.03em; }
-  h1 small { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--ink2); }
   .tools { display: flex; gap: 8px; margin-bottom: 12px; }
-  input, select, textarea { font: inherit; font-size: 15px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); }
-  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
   .tools input { flex: 1; min-width: 0; }
-  .btn { padding: 9px 15px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
-  .btn:hover { border-color: var(--accent); color: var(--accent); }
-  .btn.primary { border-color: transparent; background: var(--accent); color: #fff; }
-  @media (prefers-color-scheme: dark) { .btn.primary { color: #0e1014; } }
-  .btn.primary:hover { color: #fff; filter: brightness(1.08); }
-  .btn:disabled { opacity: .5; cursor: default; }
 
   /* 글쓰기·고치기 (관리자) */
-  .editor { display: grid; gap: 10px; margin-bottom: 16px; padding: 18px; border: 1px solid var(--accent); border-radius: 14px; background: var(--card); }
+  .editor { display: grid; gap: 10px; margin-bottom: 16px; padding: 18px; border: 1px solid var(--accent); border-radius: 14px; background: var(--surface); }
   .editor h2 { margin: 0; font-size: 17px; }
-  .editor label { display: grid; gap: 4px; color: var(--ink2); font-size: 13px; font-weight: 700; }
+  .editor label { display: grid; gap: 4px; color: var(--ink-2); font-size: 13px; font-weight: 700; }
   .editor textarea { min-height: 180px; resize: vertical; line-height: 1.6; }
   .editor .check { display: flex; align-items: center; gap: 8px; font-weight: 600; }
   .editor .check input { width: 17px; height: 17px; padding: 0; }
   .editor .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .editor .note { margin: 0; color: var(--ink3); font-size: 13px; }
-  .state { margin: 0 0 12px; padding: 9px 13px; border-radius: 10px; background: var(--soft); color: var(--accent); font-size: 14px; font-weight: 600; }
-  .state.bad { background: var(--bad-soft); color: var(--bad); }
+  .editor .note { margin: 0; color: var(--muted); font-size: 13px; }
+  .state { margin: 0 0 12px; padding: 9px 13px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-size: 14px; font-weight: 600; }
+  .state.bad { background: var(--danger-soft); color: var(--danger); }
 
   /* 글 목록 */
-  .board { border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; }
-  .cols { display: flex; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--bg); color: var(--ink3); font-size: 12.5px; font-weight: 700; }
+  .board { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; }
+  .cols { display: flex; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--bg); color: var(--muted); font-size: 12.5px; font-weight: 700; }
   .cols span:nth-child(1), .num { flex: none; width: 46px; text-align: center; }
   .cols span:nth-child(2) { flex: 1; }
   .cols span:nth-child(3), .head time { flex: none; width: 132px; text-align: right; white-space: nowrap; }
   ul { list-style: none; margin: 0; padding: 0; }
   li + li { border-top: 1px solid var(--line); }
-  li.is-open { background: color-mix(in srgb, var(--soft) 45%, var(--card)); }
+  li.is-open { background: color-mix(in srgb, var(--accent-soft) 45%, var(--surface)); }
   .head { display: flex; align-items: baseline; gap: 10px; width: 100%; padding: 14px 16px; border: 0; background: none; color: inherit; font: inherit; font-size: 15.5px; text-align: left; cursor: pointer; }
   .head:hover b { color: var(--accent); }
   .head b { flex: 1; min-width: 0; font-weight: 600; }
   li.is-open .head b { font-weight: 800; }
-  .head time { color: var(--ink3); font-size: 13px; }
-  .num { color: var(--ink3); font-size: 13px; }
-  .pin { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11.5px; font-weight: 800; }
-  @media (prefers-color-scheme: dark) { .pin { color: #0e1014; } }
+  .head time { color: var(--muted); font-size: 13px; }
+  .num { color: var(--muted); font-size: 13px; }
+  .pin { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 11.5px; font-weight: 800; }
   .body { margin: 0; padding: 4px 16px 18px 72px; font-size: 15.5px; white-space: pre-wrap; }
   .body a { color: var(--accent); }
   .foot { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 0 16px 14px 72px; font-size: 13px; }
   .foot button { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
-  .foot button.danger { color: var(--bad); }
+  .foot button.danger { color: var(--danger); }
   .foot .gap { flex: 1; }
-  .msg { margin: 0; padding: 40px 16px; text-align: center; color: var(--ink2); }
-  .msg button { margin-top: 10px; font: inherit; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+  .msg { margin: 0; padding: 40px 16px; text-align: center; color: var(--ink-2); }
+  .msg button { margin-top: 10px; font: inherit; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
   .pager { display: flex; justify-content: center; gap: 4px; margin-top: 16px; }
-  .pager button { min-width: 36px; height: 36px; padding: 0 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); color: var(--ink2); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .pager button { min-width: 36px; height: 36px; padding: 0 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--ink-2); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
   .pager button.is-on { border-color: var(--accent); background: var(--accent); color: #fff; }
   .pager button:disabled { opacity: .4; cursor: default; }
-  footer { margin-top: 32px; font-size: 13px; color: var(--ink3); text-align: center; }
-  footer a { color: var(--ink2); }
-  @media (max-width: 520px) { .cols span:nth-child(1), .num { width: 34px; } .cols span:nth-child(3), .head time { width: auto; } .body, .foot { padding-left: 16px; } h1 { font-size: 26px; } }
+  @media (max-width: 520px) { .cols span:nth-child(1), .num { width: 34px; } .cols span:nth-child(3), .head time { width: auto; } .body, .foot { padding-left: 16px; } }
 </style>
 </head>
 <body>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="home.html" aria-label="척척 ChuckChuck">
-      <svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b7bff"/><stop offset="1" stop-color="#2742c8"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#lg)"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="46"><path d="M96 268l66 66 122-146" stroke="#c9d4ff" stroke-opacity=".75"/><path d="M212 268l66 66 138-164" stroke="#fff"/></g></svg>
-      <span>척척</span>
-    </a>
+    <a class="brand" href="home.html" aria-label="척척 ChuckChuck"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b7bff"/><stop offset="1" stop-color="#2742c8"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#lg)"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="46"><path d="M96 268l66 66 122-146" stroke="#c9d4ff" stroke-opacity=".75"/><path d="M212 268l66 66 138-164" stroke="#fff"/></g></svg><span>척척</span></a>
     <a class="link opt" href="home.html" id="t-home">홈</a>
-    <a class="link opt" href="about.html" id="t-about">척척 소개</a>
-    <a class="link is-on" href="board.html" id="t-nav">공지사항</a>
-    <a class="open" id="t-open" href="./">척척 열기</a>
+    <a class="link opt is-on" href="board.html" id="t-nav">공지사항</a>
+    <a class="link opt" href="changelog.html" id="t-log">업데이트 내역</a>
+    <a class="cta" id="t-open" href="./">척척 열기</a>
   </div>
 </header>
 <main>
-<div class="wrap">
+<div class="wrap narrow">
   <div class="top">
-    <h1><span id="t-title">공지사항</span><small id="t-sub">척척의 새 소식과 안내</small></h1>
+    <h1 class="page-title"><span id="t-title">공지사항</span><small id="t-sub">척척의 새 소식과 안내</small></h1>
     <button type="button" class="btn primary" id="write" hidden>글쓰기</button>
   </div>
   <div class="tools">
@@ -109,9 +84,23 @@
   <div id="editor"></div>
   <div id="list" aria-live="polite"><p class="msg">…</p></div>
   <div class="pager" id="pager"></div>
-  <footer><a href="home.html" id="t-home2">홈</a> · <a href="changelog.html" id="t-changes">업데이트 내역</a> · <a href="terms.html" id="t-terms">이용약관</a> · <a href="privacy.html" id="t-privacy">개인정보처리방침</a> · <a href="mailto:help@chucknote.org">help@chucknote.org</a></footer>
 </div>
 </main>
+<footer class="site-foot">
+  <div class="wrap">
+    <nav>
+      <a href="home.html" id="t-home2">홈</a>
+      <a href="board.html" id="t-nav2">공지사항</a>
+      <a href="changelog.html" id="t-changes">업데이트 내역</a>
+      <a href="about.html" id="t-about">척척 소개</a>
+      <a href="terms.html" id="t-terms">이용약관</a>
+      <a href="privacy.html" id="t-privacy">개인정보처리방침</a>
+      <a href="delete-account.html" id="t-delete">계정·데이터 삭제</a>
+      <a href="mailto:help@chucknote.org">help@chucknote.org</a>
+    </nav>
+    <p>© 2026 척척 ChuckChuck</p>
+  </div>
+</footer>
 <script>
 (() => {
   const PROJECT = 'chuckchuckproject';
@@ -126,7 +115,7 @@
   const LANGS = [['ko', '한국어'], ['en', 'English'], ['ja', '日本語'], ['zh', '简体中文'], ['zh-TW', '繁體中文'], ['vi', 'Tiếng Việt'], ['es', 'Español'], ['fr', 'Français'], ['de', 'Deutsch'], ['id', 'Bahasa Indonesia'], ['th', 'ไทย'], ['ru', 'Русский']];
   const UI = {
     ko: {
-      title: '공지사항', sub: '척척의 새 소식과 안내', open: '척척 열기', home: '홈', search: '검색', auto: '자동', empty: '아직 올라온 공지가 없어요.', none: '찾는 공지가 없어요.', fail: '공지를 불러오지 못했어요.', login: '지금은 척척에 로그인한 사람만 공지를 볼 수 있어요. 척척에 로그인한 뒤 다시 열어 주세요.', retry: '다시 시도', pin: '공지', copy: '주소 복사', copied: '복사했어요', original: '원문 보기', translated: '번역 보기', about: '척척 소개', privacy: '개인정보처리방침', terms: '이용약관', changes: '업데이트 내역',
+      title: '공지사항', sub: '척척의 새 소식과 안내', open: '척척 열기', home: '홈', search: '검색', auto: '자동', empty: '아직 올라온 공지가 없어요.', none: '찾는 공지가 없어요.', fail: '공지를 불러오지 못했어요.', login: '지금은 척척에 로그인한 사람만 공지를 볼 수 있어요. 척척에 로그인한 뒤 다시 열어 주세요.', retry: '다시 시도', pin: '공지', copy: '주소 복사', copied: '복사했어요', original: '원문 보기', translated: '번역 보기', about: '척척 소개', account: '계정·데이터 삭제', privacy: '개인정보처리방침', terms: '이용약관', changes: '업데이트 내역',
       colNo: '번호', colTitle: '제목', colDate: '날짜', prev: '이전', next: '다음',
       write: '글쓰기', newPost: '새 글 쓰기', editPost: '글 고치기', fTitle: '제목', fBody: '내용', fBanner: '앱 화면 맨 위에 띄우기', save: '올리기', saveEdit: '고쳐서 올리기', cancel: '취소', saving: '올리는 중…',
       edit: '고치기', del: '지우기', pinOn: '맨 위에 띄우기', pinOff: '맨 위에서 내리기', askDel: '이 글을 지울까요? 지우면 되돌릴 수 없어요.',
@@ -135,7 +124,7 @@
       denied: '권한이 없어요. 관리자 계정으로 척척에 로그인했는지 확인해 주세요.', conflict: '방금 다른 곳에서 게시판이 바뀌었어요. 다시 불러왔으니 한 번 더 해 주세요.', saveFail: '하지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.', needTitle: '제목을 적어 주세요.',
     },
     en: {
-      title: 'Announcements', sub: 'News and notices from ChuckChuck', open: 'Open 척척', home: 'Home', search: 'Search', auto: 'Auto', empty: 'No announcements yet.', none: 'No matching announcements.', fail: 'Could not load announcements.', login: 'Announcements are currently visible to signed-in users only. Please sign in to 척척 and open this page again.', retry: 'Try again', pin: 'Pinned', copy: 'Copy link', copied: 'Copied', original: 'Show original', translated: 'Show translation', about: 'About', privacy: 'Privacy Policy', terms: 'Terms', changes: 'Updates',
+      title: 'Announcements', sub: 'News and notices from ChuckChuck', open: 'Open 척척', home: 'Home', search: 'Search', auto: 'Auto', empty: 'No announcements yet.', none: 'No matching announcements.', fail: 'Could not load announcements.', login: 'Announcements are currently visible to signed-in users only. Please sign in to 척척 and open this page again.', retry: 'Try again', pin: 'Pinned', copy: 'Copy link', copied: 'Copied', original: 'Show original', translated: 'Show translation', about: 'About', account: 'Delete account', privacy: 'Privacy Policy', terms: 'Terms', changes: 'Updates',
       colNo: 'No.', colTitle: 'Title', colDate: 'Date', prev: 'Prev', next: 'Next',
       write: 'New post', newPost: 'New post', editPost: 'Edit post', fTitle: 'Title', fBody: 'Body', fBanner: 'Show at the top of the app', save: 'Publish', saveEdit: 'Save changes', cancel: 'Cancel', saving: 'Publishing…',
       edit: 'Edit', del: 'Delete', pinOn: 'Pin to the top of the app', pinOff: 'Unpin', askDel: 'Delete this post? This cannot be undone.',
@@ -242,6 +231,9 @@
     $('t-title').textContent = t.title;
     $('t-sub').textContent = t.sub;
     $('t-nav').textContent = t.title;
+    $('t-nav2').textContent = t.title;
+    $('t-log').textContent = t.changes;
+    $('t-delete').textContent = t.account;
     $('t-open').textContent = t.open;
     $('t-about').textContent = t.about;
     $('t-home').textContent = t.home;

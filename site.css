@@ -1,0 +1,141 @@
+/* 척척 홈페이지 공통 스타일. pages/의 모든 페이지가 이 파일을 쓴다.
+   색·글꼴은 앱(src/styles.css :root)과 같은 이름·같은 값이다. 앱의 값을 바꾸면 여기도 같이 바꾼다.
+   페이지마다 다른 것(홈의 첫 화면, 게시판의 글 목록 등)만 그 페이지의 <style>에 둔다. */
+:root {
+  color-scheme: light dark;
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+
+  --bg: #edeff3;
+  --pane: #f8f9fb;
+  --surface: #ffffff;
+  --sunken: #f1f3f6;
+  --line: #e1e4ea;
+  --line-strong: #c9ced8;
+  --ink: #151922;
+  --ink-2: #434a59;
+  --muted: #747c8d;
+  --accent: #3355e0;
+  --accent-ink: #ffffff;
+  --accent-soft: #e9eeff;
+  --accent-text: #2a47c4;
+  --ok: #14805a;
+  --ok-soft: #e2f4eb;
+  --danger: #c5322a;
+  --danger-soft: #fdebe9;
+  --shadow: 0 1px 2px rgba(21, 25, 34, 0.06), 0 10px 28px rgba(21, 25, 34, 0.1);
+
+  /* 홈페이지에만 있는 것: 로고와 같은 파란 그라데이션, 떠 있는 카드의 그림자 */
+  --grad: linear-gradient(135deg, #5b7bff, #2742c8);
+  --shadow-lift: 0 24px 48px -28px rgba(24, 39, 110, 0.35);
+
+  /* 모서리 4단계, 글자 크기 6단계 */
+  --r-s: 8px;
+  --r-m: 12px;
+  --r-l: 16px;
+  --r-xl: 22px;
+  --t-xs: 13px;
+  --t-s: 14px;
+  --t-m: 16px;
+  --t-l: 19px;
+  --t-xl: 30px;
+  --nav-h: 60px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1014;
+    --pane: #13161b;
+    --surface: #191d24;
+    --sunken: #21262f;
+    --line: #2a303a;
+    --line-strong: #3d4553;
+    --ink: #eceff5;
+    --ink-2: #bcc3cf;
+    --muted: #8b95a6;
+    --accent: #7f97ff;
+    --accent-ink: #0b1026;
+    --accent-soft: #1e2748;
+    --accent-text: #a9b9ff;
+    --ok: #4cc38a;
+    --ok-soft: #15301f;
+    --danger: #ff7b72;
+    --danger-soft: #3a1917;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.5);
+    --shadow-lift: 0 24px 48px -28px rgba(0, 0, 0, 0.7);
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--font); font-size: var(--t-m); line-height: 1.65; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: anywhere; }
+a { color: var(--accent-text); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.wrap.narrow { max-width: 860px; }
+
+/* 위쪽 메뉴: 모든 페이지가 같다 (로고 · 메뉴 · 언어 · 척척 열기) */
+.nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 4px; height: var(--nav-h); }
+.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; color: var(--ink); font-size: 18px; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; }
+.brand svg { width: 28px; height: 28px; border-radius: 7px; }
+.nav a.link { padding: 7px 11px; border-radius: var(--r-s); color: var(--ink-2); font-size: var(--t-s); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.nav a.link:hover, .nav a.link.is-on { background: var(--accent-soft); color: var(--accent-text); }
+.nav .sep { width: 1px; height: 18px; margin: 0 4px; background: var(--line); }
+.lang { margin: 0 4px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r-s); background: none; color: var(--ink-2); font: inherit; font-size: var(--t-xs); font-weight: 700; line-height: 1.4; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.lang:hover { border-color: var(--accent); color: var(--accent-text); }
+@media (max-width: 640px) { .nav a.link.opt { display: none; } }
+@media (max-width: 380px) { .brand span { display: none; } }
+
+/* 단추 */
+.cta { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: var(--r-m); background: var(--grad); color: #fff; font-size: var(--t-s); font-weight: 700; text-decoration: none; white-space: nowrap; box-shadow: 0 10px 22px -12px rgba(39, 66, 200, 0.8); transition: transform 0.15s, box-shadow 0.15s; }
+.cta:hover { transform: translateY(-1px); box-shadow: 0 14px 26px -12px rgba(39, 66, 200, 0.9); }
+.cta.big { padding: 14px 26px; font-size: 16.5px; }
+.ghost { display: inline-flex; align-items: center; padding: 13px 20px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); color: var(--ink); font-size: 15.5px; font-weight: 700; text-decoration: none; }
+.ghost:hover { border-color: var(--accent); color: var(--accent-text); }
+.btn { padding: 9px 15px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--t-s); font-weight: 700; white-space: nowrap; cursor: pointer; }
+.btn:hover { border-color: var(--accent); color: var(--accent-text); }
+.btn.primary { border-color: transparent; background: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { color: var(--accent-ink); filter: brightness(1.08); }
+.btn:disabled { opacity: 0.5; cursor: default; }
+input, select, textarea { padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+
+/* 안쪽 페이지의 제목 (게시판, 업데이트 내역) */
+.page-title { margin: 0; font-size: var(--t-xl); font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
+.page-title small { display: block; margin-top: 4px; color: var(--ink-2); font-size: var(--t-s); font-weight: 400; letter-spacing: 0; }
+
+/* 글로 된 페이지 (소개, 약관, 방침, 계정 삭제, 404): 흰 종이 한 장에 담는다 */
+main.doc { max-width: 800px; margin: 0 auto; padding: 32px 20px 0; }
+.doc article { padding: 40px 40px 44px; border: 1px solid var(--line); border-radius: var(--r-xl); background: var(--surface); line-height: 1.75; }
+.doc h1 { margin: 0 0 6px; font-size: var(--t-xl); font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
+.doc h1 small { margin-left: 6px; color: var(--muted); font-size: 17px; font-weight: 500; letter-spacing: 0; }
+.doc h2 { margin: 40px 0 8px; padding-top: 24px; border-top: 1px solid var(--line); font-size: var(--t-l); font-weight: 700; letter-spacing: -0.02em; }
+.doc h3 { margin: 22px 0 6px; font-size: var(--t-m); font-weight: 700; }
+.doc p, .doc li { font-size: var(--t-m); }
+.doc p { margin: 10px 0; }
+.doc ul, .doc ol { margin: 10px 0; padding-left: 22px; }
+.doc li + li { margin-top: 4px; }
+.doc .lead { margin: 0 0 22px; color: var(--ink-2); font-size: var(--t-l); }
+.doc .date { margin: 2px 0; color: var(--muted); font-size: var(--t-s); }
+.doc .table { overflow-x: auto; }
+.doc table { width: 100%; margin: 10px 0; border-collapse: collapse; font-size: 15px; }
+.doc th, .doc td { padding: 8px 11px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+.doc th { background: var(--sunken); font-weight: 700; }
+.doc [lang="en"]:is(p, h2) { color: var(--ink-2); }
+html[lang="en"] .doc [lang="en"] { color: inherit; }
+.doc.center article { padding: 64px 28px; text-align: center; }
+@media (max-width: 640px) {
+  main.doc { padding: 16px 12px 0; }
+  .doc article { padding: 26px 20px 30px; border-radius: var(--r-l); }
+  .doc h1 { font-size: 26px; }
+  .page-title { font-size: 26px; }
+}
+
+/* 아래쪽 안내: 모든 페이지가 같다 */
+.site-foot { width: 100%; margin-top: 56px; padding-bottom: 48px; color: var(--muted); font-size: var(--t-xs); text-align: center; }
+.site-foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-bottom: 10px; font-size: var(--t-s); }
+.site-foot a { color: var(--ink-2); text-decoration: none; }
+.site-foot a:hover { color: var(--accent-text); text-decoration: underline; }
+.site-foot p { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) { .cta { transition: none; } }
+@media print { .nav, .site-foot { display: none; } body { background: #fff; } .doc article { border: 0; padding: 0; } }
