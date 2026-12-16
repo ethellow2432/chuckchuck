@@ -3,6 +3,12 @@
 판마다 바뀐 점을 새 판부터 적습니다. 이 파일은 `changelog.json`에서 자동으로 만들어집니다(직접 고치지 않습니다).
 홈페이지에서 보기: https://chucknote.org/changelog.html
 
+## 3.7.4 — 2026-12-16
+
+안드로이드 앱의 바탕(Capacitor 9)과 빌드 도구를 새 판으로 올렸어요. 화면과 기능은 그대로예요. 안드로이드 앱은 이제 안드로이드 8 이상에서 쓸 수 있어요.
+
+*Updated the foundation of the Android app (Capacitor 9) and its build tools. Screens and features are unchanged. The Android app now requires Android 8 or later.*
+
 ## 3.7.3 — 2026-12-16
 
 AI 키 만들기 안내에서 AQ.로 시작하는 새 Gemini 키도 받도록 고쳤어요. 전에는 AIza로 시작하지 않는다며 막았어요.
