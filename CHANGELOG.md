@@ -3,6 +3,12 @@
 판마다 바뀐 점을 새 판부터 적습니다. 이 파일은 `changelog.json`에서 자동으로 만들어집니다(직접 고치지 않습니다).
 홈페이지에서 보기: https://chucknote.org/changelog.html
 
+## 3.8.0 — 2026-12-16
+
+안드로이드 앱에 구글 플레이 구독 결제를 넣을 준비를 했어요. 유료 요금제가 시작되기 전까지는 화면에 보이지 않고, 결제도 되지 않아요.
+
+*Prepared Google Play subscriptions in the Android app. Nothing is shown and no payment is possible until paid plans start.*
+
 ## 3.7.8 — 2026-12-16
 
 홈페이지에 실제 앱 화면을 넣었어요. 첫 화면과 쓰는 법 단계마다 예시 할 일을 넣은 척척 화면이 보이고, 화면 하나씩 넘어가던 긴 스크롤을 줄였어요.
