@@ -3,6 +3,12 @@
 판마다 바뀐 점을 새 판부터 적습니다. 이 파일은 `changelog.json`에서 자동으로 만들어집니다(직접 고치지 않습니다).
 홈페이지에서 보기: https://chucknote.org/changelog.html
 
+## 3.7.3 — 2026-12-16
+
+AI 키 만들기 안내에서 AQ.로 시작하는 새 Gemini 키도 받도록 고쳤어요. 전에는 AIza로 시작하지 않는다며 막았어요.
+
+*The AI key guide now accepts new Gemini keys that start with AQ. Before, it refused them for not starting with AIza.*
+
 ## 3.7.2 — 2026-12-16
 
 앱을 켤 때 보이는 시작 화면을 1초에서 2초로 늘렸어요.
