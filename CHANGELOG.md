@@ -3,6 +3,12 @@
 판마다 바뀐 점을 새 판부터 적습니다. 이 파일은 `changelog.json`에서 자동으로 만들어집니다(직접 고치지 않습니다).
 홈페이지에서 보기: https://chucknote.org/changelog.html
 
+## 3.8.1 — 2026-12-16
+
+홈페이지를 새로 꾸몄어요. 한 줄을 적으면 정리되는 모습을 움직이는 앱 화면으로 보여 주고, 흩어진 메모가 그룹별로 정리되는 장면도 넣었어요. 화면은 하나씩 부드럽게 넘어가고, 쓰는 법은 옆으로 넘겨 봐요.
+
+*A new home page. A live app screen shows one typed line being organized, and scattered sticky notes sort themselves into groups. Screens glide one at a time, and How it works is a sideways deck.*
+
 ## 3.8.0 — 2026-12-16
 
 안드로이드 앱에 구글 플레이 구독 결제를 넣을 준비를 했어요. 유료 요금제가 시작되기 전까지는 화면에 보이지 않고, 결제도 되지 않아요.
