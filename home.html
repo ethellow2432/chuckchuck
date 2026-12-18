@@ -20,8 +20,8 @@
      화면이 아주 낮으면(가로로 눕힌 휴대폰 등) 맞춤을 끄고 보통 페이지처럼 내려간다.
      바탕은 흰색이다. 앱이 어떻게 움직이는지는 그림 파일이 아니라 이 페이지에 직접 그린 작은 앱 화면이 보여 준다
      (.app 첫 화면, .mess 흩어진 메모가 정리되는 장면, .stage 쓰는 법). 앱 모양이 크게 바뀌면 이것도 같이 고친다. */
-  :root { --canvas: #f4f5f7; --done: #1f9d55; --note-y: #ffe690; --note-p: #ffd3de; --note-b: #cfe2ff; --note-g: #cdeccf; }
-  @media (prefers-color-scheme: dark) { :root { --canvas: #12151a; --done: #4cc38a; } }
+  :root { --canvas: #f4f5f7; --done: #1f9d55; --note-y: #ffe690; --note-p: #ffd3de; --note-b: #cfe2ff; --note-g: #cdeccf; --hl: linear-gradient(120deg, #5b7bff, #2742c8); }
+  @media (prefers-color-scheme: dark) { :root { --canvas: #12151a; --done: #4cc38a; --hl: linear-gradient(120deg, #a9b9ff, #7f97ff); } }
   html { scroll-behavior: smooth; }
   html.is-gliding { scroll-snap-type: none !important; scroll-behavior: auto; } /* 한 화면 넘기는 동안은 스크립트가 천천히 옮긴다 */
   body { background: var(--surface); }
@@ -47,6 +47,12 @@
   h1, h2 { margin: 0; font-weight: 700; letter-spacing: -.035em; line-height: 1.2; white-space: pre-line; }
   h2 { font-size: clamp(28px, 3.5vw, 46px); }
   .lead { max-width: 34em; margin: 18px 0 0; color: var(--ink-2); font-size: clamp(16px, 1.4vw, 19px); line-height: 1.65; }
+  .lead b { color: var(--ink); font-weight: 700; }
+  /* 글자 색: 제목은 검정 그대로 두고, 파랑은 정해진 자리에만 쓴다 (제목의 한 구절 .hl, 제목 위 꼬리표 .eyebrow, 번호, 0원, 단추) */
+  .hl { background: var(--hl); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+  @media (forced-colors: active) { .hl { background: none; color: inherit; -webkit-text-fill-color: currentColor; } }
+  .eyebrow { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; color: var(--accent-text); font-size: 15px; font-weight: 700; letter-spacing: -.01em; line-height: 1.4; white-space: nowrap; }
+  .eyebrow::before { content: ""; flex: none; width: 18px; height: 2px; border-radius: 2px; background: var(--accent); }
 
   /* 움직이는 앱 화면에 함께 쓰는 조각: 그룹 카드의 할 일 한 줄, 채팅창 */
   .g { padding: .75em .9em .35em; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
@@ -101,7 +107,9 @@
   .s-hero h1 { font-size: clamp(34px, 4vw, 52px); line-height: 1.18; }
   .s-hero .lead { margin-top: 22px; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
-  .hero-note { margin: 16px 0 0; color: var(--muted); font-size: 14px; }
+  .hero-note { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 16px 0 0; color: var(--ink-2); font-size: 14px; font-weight: 600; }
+  .hero-note span { position: relative; padding-left: 19px; }
+  .hero-note span::before { content: ""; position: absolute; left: 2px; top: .52em; width: 9px; height: 5px; border-bottom: 2px solid var(--ok); border-left: 2px solid var(--ok); transform: rotate(-45deg); }
   .app { display: flex; flex-direction: column; height: clamp(380px, 60vh, 468px); overflow: hidden; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--bg); box-shadow: 0 1px 2px rgba(21, 25, 34, .06), 0 32px 64px -32px rgba(21, 25, 34, .38), 0 70px 120px -70px color-mix(in srgb, var(--accent) 55%, transparent); font-size: 13px; line-height: 1.42; text-align: left; }
   .app-bar { display: flex; flex: none; align-items: center; gap: 6px; height: 34px; padding: 0 13px; border-bottom: 1px solid var(--line); background: var(--surface); }
   .app-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); }
@@ -115,7 +123,7 @@
   .points { display: grid; margin-top: clamp(20px, 4vh, 40px); }
   .point { padding: 15px 0; border-top: 1px solid var(--line); }
   .point:first-child { border-top-color: var(--ink); }
-  .point h3 { margin: 0 0 3px; font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
+  .point h3 { margin: 0 0 3px; color: var(--accent-text); font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
   .point p { margin: 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.55; }
   .mess { position: relative; container-type: inline-size; width: 100%; max-width: 580px; aspect-ratio: 54 / 41; margin-left: auto; }
   .mess .grp { position: absolute; left: var(--x); top: var(--y); display: flex; align-items: flex-start; gap: .55em; width: 47%; height: var(--h); padding: 2.2% 2.6%; border: 1px solid var(--line); border-radius: 14px; background: var(--canvas); font-size: 13px; font-size: clamp(11px, 2.5cqw, 14px); font-weight: 700; line-height: 1.3; opacity: 0; transform: scale(.96); transition: opacity .45s, transform .6s; }
@@ -162,25 +170,45 @@
   /* 4. 쓰는 법: 옆으로 넘기는 네 장. 장마다 그 순간의 앱 화면이 움직인다 */
   .s-how { justify-content: flex-start; padding-bottom: clamp(16px, 3vh, 32px); }
   .how-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 24px; }
-  .how-nav { display: flex; align-items: center; gap: 6px; }
-  .tabs { display: flex; margin-right: 10px; }
-  .tabs button { padding: 10px 16px; border: 0; border-bottom: 2px solid var(--line); background: none; color: var(--muted); font: inherit; font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: color .2s, border-color .2s; }
-  .tabs button b { margin-right: 8px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .how-nav { display: flex; align-items: center; }
+  /* 단계 막대: 지금 단계는 파랑, 지나온 단계는 옅은 파란 줄로 남는다 */
+  .tabs { display: flex; gap: 6px; }
+  .tabs button { padding: 11px 18px 12px; border: 0; border-bottom: 3px solid var(--line); background: none; color: var(--muted); font: inherit; font-size: 16px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: color .2s, border-color .3s; }
+  .tabs button b { margin-right: 8px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .tabs button:hover { color: var(--ink); }
-  .tabs button.is-on { border-bottom-color: var(--ink); color: var(--ink); }
-  .arrow { display: grid; width: 38px; height: 38px; border: 1px solid var(--line-strong); border-radius: 10px; background: none; color: var(--ink); font-size: 17px; line-height: 1; cursor: pointer; place-items: center; }
-  .arrow:hover:not(:disabled) { border-color: var(--ink); }
-  .arrow:disabled { opacity: .3; cursor: default; }
-  .deck { display: flex; flex: 1; min-height: 0; margin-top: clamp(16px, 3.5vh, 32px); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .tabs button.was { border-bottom-color: color-mix(in srgb, var(--accent) 45%, var(--line)); color: var(--ink-2); }
+  .tabs button.is-on { border-bottom-color: var(--accent); color: var(--accent-text); }
+  .deck-box { position: relative; display: flex; flex: 1; min-height: 0; margin-top: clamp(16px, 3.5vh, 32px); }
+  /* 화살표: 앱 화면 양옆(받침의 좌우 끝) 가운데에 크게. 다음 쪽은 파랑으로 칠하고, 넘길 곳이 없는 쪽은 감춘다 */
+  .lanes { position: absolute; inset: 0; pointer-events: none; }
+  .lanes .wrap { display: grid; grid-template-columns: minmax(0, .5fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); height: 100%; margin: 0 auto; }
+  .lane { position: relative; grid-column: 2; }
+  .arrow { position: absolute; top: 50%; display: grid; width: 52px; height: 52px; margin-top: -26px; padding: 0; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--surface); color: var(--ink); box-shadow: 0 6px 16px -8px rgba(21, 25, 34, .3); cursor: pointer; pointer-events: auto; place-items: center; transition: opacity .25s, visibility .25s, transform .15s, filter .15s; }
+  .arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .arrow.prev { left: 14px; }
+  .arrow.next { right: 14px; border-color: transparent; background: var(--grad); color: #fff; box-shadow: 0 12px 24px -10px rgba(39, 66, 200, .75); }
+  .arrow:hover { transform: scale(1.06); }
+  .arrow.next:hover { filter: brightness(1.08); }
+  .arrow:disabled { visibility: hidden; opacity: 0; }
+  .deck { display: flex; flex: 1; min-width: 0; min-height: 0; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .deck::-webkit-scrollbar { display: none; }
   .panel { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
   .panel .wrap { display: grid; grid-template-columns: minmax(0, .5fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); height: 100%; margin: 0 auto; }
   .panel .txt { align-self: center; }
-  .panel .num { display: block; margin-bottom: 18px; color: var(--muted); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+  .panel .num { display: block; margin-bottom: 18px; color: var(--accent); font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .04em; }
   .panel h3 { margin: 0 0 14px; font-size: clamp(26px, 3vw, 40px); font-weight: 700; letter-spacing: -.035em; line-height: 1.2; }
   .panel p { margin: 0; color: var(--ink-2); font-size: clamp(16px, 1.4vw, 18.5px); line-height: 1.65; }
-  .stage { position: relative; display: grid; min-height: 0; margin: 0; padding: clamp(14px, 3vh, 30px) clamp(14px, 3vw, 30px); overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: radial-gradient(var(--line-strong) 1px, transparent 1.6px) 0 0 / 22px 22px, var(--canvas); font-size: clamp(14.5px, 1.28vw, 17px); line-height: 1.42; place-items: center; }
-  .win { width: min(100%, var(--w, 27em)); max-height: 100%; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface); box-shadow: 0 1px 2px rgba(21, 25, 34, .06), 0 28px 56px -30px rgba(21, 25, 34, .4); }
+  /* 글 아래의 "다음" 단추: 무엇이 나오는지 적혀 있다. 마지막 장에서는 시작 단추가 된다 */
+  .onward { display: inline-flex; align-items: center; gap: 8px; margin-top: clamp(16px, 3vh, 26px); padding: 12px 18px; border: 0; border-radius: 12px; background: var(--accent-soft); color: var(--accent-text); font: inherit; font-size: 16px; font-weight: 700; line-height: 1.3; text-align: left; text-decoration: none; cursor: pointer; transition: filter .15s; }
+  .onward small { opacity: .75; font-size: 13.5px; font-weight: 600; }
+  .onward .short { display: none; }
+  .onward:hover { filter: brightness(.96); }
+  .onward.is-go { background: var(--accent); color: var(--accent-ink); }
+  .onward.is-go:hover { filter: brightness(1.08); }
+  /* 받침: 첫 화면과 같은 바탕이다. 테두리 없이, 앱 화면 뒤에서 점무늬와 옅은 파란 빛이 가장자리로 갈수록 흐려진다 */
+  .stage { position: relative; display: grid; min-height: 0; margin: 0; padding: clamp(14px, 3vh, 30px) clamp(14px, 3vw, 30px); overflow: hidden; font-size: clamp(12.5px, min(1.28vw, 2.3vh), 17px); line-height: 1.42; place-items: center; }
+  .stage::before { content: ""; position: absolute; inset: 0; background: radial-gradient(50% 54% at 50% 50%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 72%), radial-gradient(var(--line-strong) 1px, transparent 1.6px) 0 0 / 24px 24px; -webkit-mask-image: radial-gradient(62% 64% at 50% 50%, #000 30%, transparent 78%); mask-image: radial-gradient(62% 64% at 50% 50%, #000 30%, transparent 78%); pointer-events: none; }
+  .win { position: relative; width: min(100%, var(--w, 27em)); max-height: 100%; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface); box-shadow: 0 1px 2px rgba(21, 25, 34, .06), 0 28px 56px -30px rgba(21, 25, 34, .4), 0 60px 100px -64px color-mix(in srgb, var(--accent) 55%, transparent); }
   .win.chat { height: min(100%, 27em); }
   /* 02 정리: 적은 한 줄에서 그룹·제목·날짜가 하나씩 잡힌다 */
   .sort { display: grid; gap: .85em; padding: 1.2em; }
@@ -232,6 +260,7 @@
   .plan { display: flex; flex-direction: column; gap: 6px; }
   .plan h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 18px; font-weight: 700; }
   .soon { padding: 2px 8px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--ink-2); font-size: 12.5px; font-weight: 600; }
+  .plan:first-child .price { color: var(--accent-text); }
   .price { margin: 8px 0 14px; font-size: clamp(32px, 3.4vw, 44px); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; }
   .price small { margin-left: 2px; color: var(--muted); font-size: 15px; font-weight: 500; letter-spacing: 0; }
   .plan ul { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; color: var(--ink-2); font-size: 16px; }
@@ -240,12 +269,13 @@
   .fine { max-width: 44em; margin: 22px 0 0; color: var(--muted); font-size: 14px; }
   .fine a { color: var(--accent-text); }
 
-  /* 6. 문의 */
+  /* 6. 마지막 화면: 문의가 아니라 시작하기로 끝낸다. 문의 메일은 그 아래 작게 */
   .s-contact { padding-bottom: 0; }
   .s-contact .wrap:first-child { margin-top: auto; margin-bottom: auto; }
-  .s-contact h2 { margin-bottom: clamp(26px, 4.5vh, 40px); font-size: clamp(30px, 4.4vw, 58px); }
-  .mail { display: inline-block; padding: 14px 24px; border-radius: 10px; background: var(--ink); color: var(--surface); font-size: clamp(17px, 1.7vw, 21px); font-weight: 700; text-decoration: none; }
-  .again { display: inline-block; margin: 0 0 0 20px; color: var(--ink); font-size: 16.5px; font-weight: 600; }
+  .s-contact h2 { margin-bottom: clamp(24px, 4.5vh, 38px); font-size: clamp(30px, 4.4vw, 58px); }
+  .s-contact .cta.big { padding: 17px 32px; font-size: clamp(17px, 1.6vw, 20px); }
+  .ask { margin: 22px 0 0; color: var(--muted); font-size: 15.5px; }
+  .ask a { color: var(--ink-2); font-weight: 600; }
   .s-contact .site-foot { margin-top: 0; padding: 22px 0 26px; border-top: 1px solid var(--line); }
 
   /* 오른쪽의 위치 표시 */
@@ -261,8 +291,10 @@
     .s-hero::before { -webkit-mask-image: radial-gradient(90% 50% at 50% 78%, #000 20%, transparent 78%); mask-image: radial-gradient(90% 50% at 50% 78%, #000 20%, transparent 78%); }
     .s-hero .wrap { flex: 1; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 22px; align-items: stretch; min-height: 0; text-align: center; }
     .s-hero .lead { margin: 14px auto 0; font-size: 16px; }
+    .s-hero .eyebrow { justify-content: center; margin-bottom: 10px; }
+    .eyebrow { margin-bottom: 8px; font-size: 14px; }
     .hero-actions { justify-content: center; margin-top: 20px; }
-    .hero-note { margin-top: 12px; font-size: 13px; }
+    .hero-note { justify-content: center; margin-top: 12px; font-size: 13px; }
     .hero-demo { display: flex; min-height: 0; justify-content: center; }
     .app { width: min(100%, 380px); height: auto; max-height: 350px; align-self: stretch; }
     .app-body { grid-template-columns: minmax(0, 1fr); }
@@ -278,16 +310,23 @@
     .point h3 { margin: 0; font-size: 16px; }
     .point p { display: none; }
     .how-nav { width: 100%; }
-    .tabs { flex: 1; margin: 0; }
+    .tabs { flex: 1; gap: 4px; }
     .tabs button { flex: 1; padding: 8px 2px; font-size: 14px; }
     .tabs button b { display: none; }
-    .arrow { display: none; }
+    .lanes { display: none; }
+    /* 좁은 화면에서는 "다음" 단추를 제목 옆에 작게 둔다 (앱 화면이 들어갈 높이를 줄이지 않게) */
+    .panel .txt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; align-items: center; }
+    .panel .txt p { grid-column: 1 / -1; }
+    .onward { grid-row: 1; grid-column: 2; margin: 0 0 4px; padding: 7px 12px; border-radius: 10px; font-size: 14px; }
+    .onward .long { display: none; }
+    .onward .short { display: inline; }
     .panel .wrap { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 14px; }
     .panel .num { display: none; }
     .panel h3 { margin: 0 0 4px; font-size: 23px; }
     .panel p { font-size: 15.5px; line-height: 1.5; }
     /* 좁은 화면에서는 장마다 앱 화면이 받침 안에 통째로 들어가게 줄인다 (글자 크기를 화면 높이에 맞춘다) */
-    .stage { padding: 14px; border-radius: 16px; font-size: clamp(11px, 1.8vh, 13.5px); }
+    .stage { padding: 14px; font-size: clamp(11px, 1.8vh, 13.5px); }
+    .stage::before { -webkit-mask-image: radial-gradient(96% 62% at 50% 50%, #000 34%, transparent 80%); mask-image: radial-gradient(96% 62% at 50% 50%, #000 34%, transparent 80%); }
     .win.chat { height: min(100%, 24em); }
     .sort { gap: .6em; padding: .9em; }
     .sort .t:not(.hot) { display: none; }
@@ -302,18 +341,21 @@
     .ruled { display: flex; gap: 12px; margin: 22px -20px 0; padding: 4px 20px 14px; overflow-x: auto; border-top: 0; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .ruled::-webkit-scrollbar { display: none; }
     .ruled > *, .ruled > *:not(:nth-child(3n + 1)) { flex: 0 0 80%; padding: 22px 22px 26px; border: 1px solid var(--line); border-radius: 14px; scroll-snap-align: center; }
-    .again { display: block; margin: 18px 0 0; }
   }
   /* 낮은 화면(노트북)에서는 조금 촘촘하게 */
   @media (min-width: 861px) and (max-height: 780px) {
+    .s-how .eyebrow { display: none; } /* 앱 화면이 들어갈 높이를 먼저 챙긴다 */
     .ruled > * { padding-top: 18px; padding-bottom: 20px; }
     .viz { height: 52px; margin-bottom: 12px; }
     .feat p { font-size: 15.5px; line-height: 1.5; }
     .point { padding: 11px 0; }
     .points { margin-top: 20px; }
   }
+  @media (min-width: 861px) and (max-height: 700px) {
+    .s-overview .eyebrow, .s-features .eyebrow { display: none; }
+  }
   @media (max-width: 860px) and (max-height: 720px) {
-    .hero-note { display: none; }
+    .hero-note, .eyebrow { display: none; }
     .s-overview .lead { display: none; }
   }
   @media (max-height: 559px) {
@@ -369,13 +411,14 @@
 <section class="slide s-hero" id="top">
   <div class="wrap">
     <div class="hero-txt">
-      <h1 class="rise" data-en="Write one line.&#10;It gets organized.">한 줄만 적으면,&#10;척척 정리됩니다</h1>
-      <p class="lead rise" style="--i: 1" data-en="Type a task in one line. AI files it into the right group and rewrites the title so it still makes sense weeks later.">할 일을 한 줄로 적으면 AI가 알맞은 그룹에 넣고, 몇 주 뒤에 봐도 알 수 있는 제목으로 다듬어 줍니다.</p>
+      <p class="eyebrow rise" data-en="AI to-do notes">AI 할 일 노트</p>
+      <h1 class="rise"><span data-en="Write one line.&#10;">한 줄만 적으면,&#10;</span><span class="hl" data-en="It gets organized.">척척</span><span data-en=""> 정리됩니다</span></h1>
+      <p class="lead rise" style="--i: 1"><span data-en="Type a task in one line. AI files it into ">할 일을 한 줄로 적으면 AI가 </span><b data-en="the right group">알맞은 그룹</b><span data-en=" and rewrites ">에 넣고, 몇 주 뒤에 봐도 알 수 있는 </span><b data-en="the title">제목</b><span data-en=" so it still makes sense weeks later.">으로 다듬어 줍니다.</span></p>
       <div class="hero-actions rise" style="--i: 2">
         <a class="cta big" href="./" id="hero-open" data-en="Start for free">무료로 시작하기</a>
         <a class="ghost" href="#how" data-en="See how it works">쓰는 법 보기</a>
       </div>
-      <p class="hero-note rise" style="--i: 3" data-en="Runs in your browser. The Android app is coming soon.">브라우저에서 바로 씁니다. 안드로이드 앱은 준비 중입니다.</p>
+      <p class="hero-note rise" style="--i: 3"><span data-en="No install, runs in your browser">설치 없이 브라우저에서 바로</span><span data-en="Paid features are free for now">지금은 유료 기능까지 무료</span></p>
     </div>
     <div class="hero-demo rise" style="--i: 2">
       <!-- 움직이는 앱 화면: 채팅창에 한 줄이 적히면 정리된 결과가 나오고, 왼쪽 그룹 카드에 들어간다 (아래 스크립트의 SAY) -->
@@ -407,7 +450,8 @@
   <div class="wrap">
     <div class="over-txt">
       <div class="rise">
-        <h2 data-en="For people with&#10;no time to organize">정리할 시간이 없는&#10;사람을 위한 할 일 노트</h2>
+        <p class="eyebrow" data-en="Overview">소개</p>
+        <h2><span data-en="For people with&#10;">정리할 시간이 없는&#10;사람을 위한 </span><span class="hl" data-en="no time to organize">할 일 노트</span></h2>
         <p class="lead" data-en="When you juggle several projects and clients, notes pile up faster than you can sort them. ChuckChuck leaves you only the writing and takes care of the rest.">여러 과제와 거래처를 동시에 맡으면 메모는 쌓이는데 정리할 틈이 없습니다. 척척은 적는 일만 남기고 나머지를 맡습니다.</p>
       </div>
       <div class="points rise" style="--i: 2">
@@ -435,7 +479,8 @@
 
 <section class="slide s-features" id="features">
   <div class="wrap">
-    <h2 class="rise" data-en="Everything a to-do needs, in one place">할 일에 필요한 것을 한곳에서</h2>
+    <p class="eyebrow rise" data-en="Features">기능</p>
+    <h2 class="rise"><span data-en="From one note to ">적기만 하면 </span><span class="hl" data-en="your calendar and reports">일정과 보고까지</span></h2>
     <div class="ruled rise" style="--i: 1">
       <div class="feat"><div class="viz" aria-hidden="true"><span class="chip" data-en="next Friday">다음 주 금요일</span><span class="to">→</span><span class="chip on" data-en="12/25 (Fri)">12/25 (금)</span></div><h3 data-en="AI sorting">AI 정리</h3><p data-en="Groups the task, cleans up the title and reads dates like “next Friday”. Free every day without an API key.">그룹을 고르고, 제목을 다듬고, "다음 주 금요일" 같은 날짜를 읽습니다. 키 없이 매일 무료로 씁니다.</p></div>
       <div class="feat"><div class="viz v-week" aria-hidden="true"><span><em data-en="M" style="font-style: normal">월</em><b>14</b><i></i></span><span><em data-en="T" style="font-style: normal">화</em><b>15</b><i></i></span><span class="now"><em data-en="W" style="font-style: normal">수</em><b>16</b><i style="--c: #1f9d55"></i></span><span><em data-en="T" style="font-style: normal">목</em><b>17</b><i style="--c: #3355e0"></i></span><span><em data-en="F" style="font-style: normal">금</em><b>18</b><i style="--c: #7a4fd6"></i></span><span><em data-en="S" style="font-style: normal">토</em><b>19</b><i></i></span><span><em data-en="S" style="font-style: normal">일</em><b>20</b><i></i></span></div><h3 data-en="Board and calendar">보드와 달력</h3><p data-en="See tasks as group cards and on a calendar, with reminders when they are due.">그룹별 카드와 달력으로 할 일과 일정을 한눈에 보고, 때가 되면 알림을 받습니다.</p></div>
@@ -449,42 +494,50 @@
 
 <section class="slide s-how" id="how">
   <div class="wrap how-head rise">
-    <h2 data-en="From one line to a work report">한 줄 입력에서 업무 보고까지</h2>
+    <div>
+      <p class="eyebrow" data-en="How it works">쓰는 법</p>
+      <h2><span data-en="From one line to ">한 줄 입력에서 </span><span class="hl" data-en="a work report">업무 보고</span><span data-en="">까지</span></h2>
+    </div>
     <div class="how-nav">
-      <button type="button" class="arrow" id="how-prev" aria-label="이전" data-label-en="Previous">←</button>
       <div class="tabs" id="how-tabs">
         <button type="button" class="is-on"><b>01</b><span data-en="Write">입력</span></button>
         <button type="button"><b>02</b><span data-en="Organize">정리</span></button>
         <button type="button"><b>03</b><span data-en="Schedule">일정</span></button>
         <button type="button"><b>04</b><span data-en="Report">보고</span></button>
       </div>
-      <button type="button" class="arrow" id="how-next" aria-label="다음" data-label-en="Next">→</button>
     </div>
   </div>
   <!-- 장마다 그 순간의 앱 화면이 움직인다. 보고 있는 장만 움직이고, 넘기면 처음부터 다시 한다 -->
-  <div class="deck rise" style="--i: 1" id="deck" tabindex="0">
+  <div class="deck-box rise" style="--i: 1">
+  <div class="deck" id="deck" tabindex="0">
     <div class="panel"><div class="wrap">
-      <div class="txt"><span class="num">01</span><h3 data-en="Write one line">한 줄로 적습니다</h3><p data-en="Type or dictate whatever comes to mind in the chat. There is no format to follow.">채팅창에 생각나는 대로 적거나 말로 입력합니다. 정해진 형식은 없습니다.</p></div>
+      <div class="txt"><span class="num">01</span><h3 data-en="Write one line">한 줄로 적습니다</h3><p data-en="Type or dictate whatever comes to mind in the chat. There is no format to follow.">채팅창에 생각나는 대로 적거나 말로 입력합니다. 정해진 형식은 없습니다.</p><button type="button" class="onward"><small data-en="Next">다음</small><span class="long" data-en="AI organizes it">AI가 정리합니다</span><span class="short" data-en="Organize">정리</span><span aria-hidden="true">→</span></button></div>
       <div class="stage" aria-hidden="true"><div class="win chat" id="how-chat"><div class="chat-h"><svg aria-hidden="true"><use href="#logo"/></svg><b data-en="ChuckChuck">척척</b><em data-en="ChuckChuck AI">척척 AI</em></div><div class="chat-log"></div><div class="chat-in"><span class="typed" data-ph="할 일을 한 줄로 적어 보세요" data-ph-en="Type a to-do in one line"></span><span class="send">↑</span></div></div></div>
     </div></div>
     <div class="panel"><div class="wrap">
-      <div class="txt"><span class="num">02</span><h3 data-en="AI organizes it">AI가 정리합니다</h3><p data-en="It picks the right group and sets a clear title and date. One tap to undo.">알맞은 그룹을 고르고 제목과 날짜를 다듬습니다. 결과가 다르면 한 번에 되돌립니다.</p></div>
+      <div class="txt"><span class="num">02</span><h3 data-en="AI organizes it">AI가 정리합니다</h3><p data-en="It picks the right group and sets a clear title and date. One tap to undo.">알맞은 그룹을 고르고 제목과 날짜를 다듬습니다. 결과가 다르면 한 번에 되돌립니다.</p><button type="button" class="onward"><small data-en="Next">다음</small><span class="long" data-en="It goes on your calendar">일정에 반영됩니다</span><span class="short" data-en="Schedule">일정</span><span aria-hidden="true">→</span></button></div>
       <div class="stage" aria-hidden="true"><div class="win sort" id="how-sort"><div class="msg me" data-en="weekly report mr kim fri 2pm">김팀장 주간보고 금욜 2시</div><dl class="fields"><div style="--i: 0"><dt data-en="Group">그룹</dt><dd><span data-en="New product launch">신제품 출시</span></dd></div><div style="--i: 1"><dt data-en="Title">제목</dt><dd data-en="Weekly report to Mr. Kim">김 팀장님께 주간 보고</dd></div><div style="--i: 2"><dt data-en="Date">날짜</dt><dd data-en="12/18 (Fri) 2 PM">12/18 (금) 오후 2시</dd></div></dl><div class="g"><div class="g-h"><i style="--c: #7a4fd6"></i><span data-en="New product launch">신제품 출시</span></div><div class="t"><i class="ck"></i><div><b data-en="Share the launch schedule">출시 일정표 공유</b><small data-en="12/18 (Fri)">12/18 (금)</small></div></div><div class="t hot"><i class="ck"></i><div><b data-en="Weekly report to Mr. Kim">김 팀장님께 주간 보고</b><small data-en="12/18 (Fri) 2 PM">12/18 (금) 오후 2시</small></div></div></div></div></div>
     </div></div>
     <div class="panel"><div class="wrap">
-      <div class="txt"><span class="num">03</span><h3 data-en="It goes on your calendar">일정에 반영됩니다</h3><p data-en="Anything with a date goes on the calendar, and you get a reminder when it is due.">날짜가 있는 일은 달력에 들어가고, 때가 되면 알림을 받습니다.</p></div>
+      <div class="txt"><span class="num">03</span><h3 data-en="It goes on your calendar">일정에 반영됩니다</h3><p data-en="Anything with a date goes on the calendar, and you get a reminder when it is due.">날짜가 있는 일은 달력에 들어가고, 때가 되면 알림을 받습니다.</p><button type="button" class="onward"><small data-en="Next">다음</small><span class="long" data-en="It becomes a report draft">보고서 초안이 됩니다</span><span class="short" data-en="Report">보고</span><span aria-hidden="true">→</span></button></div>
       <div class="stage" aria-hidden="true"><div class="win cal" id="how-cal"><div class="cal-h"><span>2026. 12</span><small data-en="Today">오늘</small></div><div class="cal-g"><u data-en="S">일</u><u data-en="M">월</u><u data-en="T">화</u><u data-en="W">수</u><u data-en="T">목</u><u data-en="F">금</u><u data-en="S">토</u><span class="dim">29</span><span class="dim">30</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span class="now">16<i style="--c: #1f9d55; --i: 0"></i></span><span>17<i style="--c: #3355e0; --i: 1"></i><i style="--c: #1f9d55; --i: 2"></i></span><span>18<i style="--c: #3355e0; --i: 3"></i><i class="hot" style="--c: #7a4fd6"></i></span><span>19</span><span>20</span><span>21<i style="--c: #7a4fd6; --i: 4"></i></span><span>22<i style="--c: #3355e0; --i: 5"></i></span><span>23</span><span>24<i style="--c: #7a4fd6; --i: 6"></i></span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span><span class="dim">1</span><span class="dim">2</span></div></div><div class="toast"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 20a2 2 0 004 0"/></svg><div><b data-en="Weekly report to Mr. Kim">김 팀장님께 주간 보고</b><small data-en="12/18 (Fri) 2 PM · New product launch">12/18 (금) 오후 2시 · 신제품 출시</small></div></div></div>
     </div></div>
     <div class="panel"><div class="wrap">
-      <div class="txt"><span class="num">04</span><h3 data-en="It becomes a report draft">보고서 초안이 됩니다</h3><p data-en="Type “sent the samples” and the task is marked done. Finished work stays in history and becomes your weekly or monthly report draft.">"샘플 보냈음"이라고 적으면 완료로 바뀝니다. 끝낸 일은 이력에 남아 주간·월간 보고 초안이 됩니다.</p></div>
+      <div class="txt"><span class="num">04</span><h3 data-en="It becomes a report draft">보고서 초안이 됩니다</h3><p data-en="Type “sent the samples” and the task is marked done. Finished work stays in history and becomes your weekly or monthly report draft.">"샘플 보냈음"이라고 적으면 완료로 바뀝니다. 끝낸 일은 이력에 남아 주간·월간 보고 초안이 됩니다.</p><a class="onward is-go" href="./" id="how-open"><span data-en="Start for free">무료로 시작하기</span><span aria-hidden="true">→</span></a></div>
       <div class="stage" aria-hidden="true"><div class="win report" id="how-report"><div class="rep-h"><span data-en="Work report draft">업무 보고 초안</span><span class="seg"><span class="on" data-en="This week">이번 주</span><span data-en="Last week">지난주</span><span data-en="This month">이번 달</span></span></div><div class="rep-b"><span class="ttl" style="--i: 0" data-en="Weekly work report (12/14 – 12/20)">주간 업무 보고 (12/14 ~ 12/20)</span><span class="sec" style="--i: 1" data-en="■ Sales · Daehan Corp">■ 영업 · 대한상사</span><span class="tag" style="--i: 2" data-en="[Done]">[완료]</span><span style="--i: 3" data-en="- 12/16 Shipped samples to Daehan Corp">- 12/16 대한상사 샘플 발송</span><span class="tag" style="--i: 4" data-en="[In progress]">[진행 중]</span><span style="--i: 5" data-en="- Send the quote to Daehan Corp (by 12/18)">- 대한상사 견적서 송부 (~12/18)</span><span class="sec" style="--i: 6" data-en="■ New product launch">■ 신제품 출시</span><span class="tag" style="--i: 7" data-en="[In progress]">[진행 중]</span><span style="--i: 8" data-en="- Weekly report to Mr. Kim (by 12/18)">- 김 팀장님께 주간 보고 (~12/18)</span></div></div></div>
     </div></div>
+  </div>
+  <div class="lanes"><div class="wrap"><div class="lane">
+    <button type="button" class="arrow prev" id="how-prev" aria-label="이전" data-label-en="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="arrow next" id="how-next" aria-label="다음" data-label-en="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div></div></div>
   </div>
 </section>
 
 <section class="slide s-plans" id="plans">
   <div class="wrap">
-    <h2 class="rise" data-en="Start free">무료로 시작하세요</h2>
+    <p class="eyebrow rise" data-en="Plans">요금제</p>
+    <h2 class="rise"><span data-en="Right now, ">지금은 </span><span class="hl" data-en="every feature is free">모든 기능이 무료</span><span data-en="">입니다</span></h2>
     <div class="ruled rise" style="--i: 1">
       <div class="plan"><h3 data-en="Free">무료</h3><p class="price">0<small data-en=" KRW">원</small></p><ul><li data-en="ChuckChuck AI 5 times a day">척척 AI 하루 5회</li><li data-en="All the basic to-do features">할 일 정리의 모든 기본 기능</li><li data-en="Unlimited with your own AI key">내 AI 키로는 횟수 제한 없이</li></ul></div>
       <div class="plan is-main"><h3>Plus <span class="soon" data-en="Coming soon">준비 중</span></h3><p class="price">2,500<small data-en=" KRW / month">원 / 월</small></p><ul><li data-en="ChuckChuck AI 15 times a day">척척 AI 하루 15회</li><li data-en="More careful AI sorting">더 꼼꼼한 AI 정리</li><li data-en="File and image attachments, work report drafts">파일·그림 붙이기, 업무 보고 초안</li></ul></div>
@@ -496,9 +549,10 @@
 
 <section class="slide s-contact" id="contact">
   <div class="wrap rise">
-    <h2 data-en="Stuck, or have an idea?&#10;Email us.">막히는 곳이나 제안이 있으면&#10;메일을 보내 주세요</h2>
-    <a class="mail" href="mailto:help@chucknote.org">help@chucknote.org</a>
-    <a class="again" href="./" data-en="Or start using ChuckChuck">또는 척척 바로 시작하기</a>
+    <p class="eyebrow" data-en="Get started">시작하기</p>
+    <h2><span data-en="Start with one line today.&#10;">오늘 적은 한 줄부터&#10;</span><span class="hl" data-en="ChuckChuck">척척</span><span data-en=" sorts out the rest."> 정리해 보세요</span></h2>
+    <a class="cta big" href="./" id="end-open" data-en="Start for free">무료로 시작하기</a>
+    <p class="ask"><span data-en="Stuck, or have an idea? Email ">막히는 곳이나 제안이 있으면 </span><a href="mailto:help@chucknote.org">help@chucknote.org</a><span data-en=".">로 보내 주세요.</span></p>
   </div>
   <footer class="site-foot">
     <div class="wrap">
@@ -707,12 +761,12 @@
   });
   apply();
 
-  // 쓰는 법: 옆으로 넘기는 네 장. 손가락으로 밀거나, 위의 이름·화살표를 누르거나, 좌우 화살표 키로 넘긴다.
+  // 쓰는 법: 옆으로 넘기는 네 장. 손가락으로 밀거나, 위의 단계 이름·글 아래의 "다음" 단추·앱 화면 옆의 화살표를 누르거나, 좌우 화살표 키로 넘긴다.
   const deck = $('deck');
   const tabs = [...document.querySelectorAll('#how-tabs button')];
   const show = (i) => {
     at = Math.max(0, Math.min(tabs.length - 1, i));
-    tabs.forEach((b, k) => (b.classList.toggle('is-on', k === at), b.setAttribute('aria-pressed', String(k === at))));
+    tabs.forEach((b, k) => (b.classList.toggle('is-on', k === at), b.classList.toggle('was', k < at), b.setAttribute('aria-pressed', String(k === at))));
     $('how-prev').disabled = at === 0;
     $('how-next').disabled = at === tabs.length - 1;
     sync();
@@ -724,6 +778,7 @@
   tabs.forEach((b, i) => b.addEventListener('click', () => go(i)));
   $('how-prev').addEventListener('click', () => go(at - 1));
   $('how-next').addEventListener('click', () => go(at + 1));
+  document.querySelectorAll('button.onward').forEach((b) => b.addEventListener('click', () => go(at + 1)));
   deck.addEventListener('keydown', (e) => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     e.preventDefault();
