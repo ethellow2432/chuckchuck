@@ -15,6 +15,10 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="site.css">
+<script>
+  // 아이폰·아이패드의 브라우저(모두 사파리와 같은 엔진)에서는 페이지 전체 대신 안쪽 틀이 넘어가게 한다. 이유는 아래 스타일의 html.ios.
+  if (window.CSS && CSS.supports && CSS.supports('-webkit-touch-callout', 'none')) document.documentElement.classList.add('ios');
+</script>
 <style>
   /* 홈페이지: 화면 하나에 이야기 하나. 조금만 내려도 다음 화면이 꽉 차게 넘어간다(스크롤 맞춤).
      화면이 아주 낮으면(가로로 눕힌 휴대폰 등) 맞춤을 끄고 보통 페이지처럼 내려간다.
@@ -40,6 +44,18 @@
     .slide { scroll-snap-align: start; scroll-snap-stop: always; }
     .s-hero, .s-how { height: 100vh; height: 100svh; }
   }
+  /* 아이폰·아이패드(html.ios): 페이지 전체가 아니라 안쪽 틀(main)이 한 화면씩 넘어간다.
+     사파리는 페이지 전체에 스크롤 맞춤을 걸면, 천천히 내릴 때 주소 막대가 접히면서 맞춤 자리를 다시 잡아 화면이 끊기듯 튀고
+     스크립트로 옮긴 자리도 되돌려 놓는다(WebKit 버그 245722, 300086). 안쪽 틀은 주소 막대가 접히지 않아 그런 일이 없다. */
+  html.ios, html.ios body { height: 100%; overflow: hidden; }
+  html.ios main { position: relative; height: 100%; height: 100dvh; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; }
+  html.ios .slide { min-height: 100%; }
+  @media (min-height: 560px) {
+    html.ios { scroll-snap-type: none; }
+    html.ios main { scroll-snap-type: y mandatory; }
+    html.ios .s-hero, html.ios .s-how { height: 100%; }
+  }
+  html.ios .deck { overflow-y: hidden; } /* 옆으로 넘기는 칸이 위아래로 미는 손가락을 붙잡지 않게 */
   /* 화면에 들어올 때 내용이 살짝 떠오른다 */
   .js .rise { transition: opacity .7s ease, transform .9s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 90ms + 80ms); }
   .js .slide:not(.is-in) .rise { opacity: 0; transform: translateY(18px); }
@@ -359,7 +375,7 @@
     .s-overview .lead { display: none; }
   }
   @media (max-height: 559px) {
-    .slide { min-height: 0; }
+    .slide, html.ios .slide { min-height: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -794,52 +810,86 @@
   }, { passive: true });
   show(0);
 
-  // 한 화면씩 넘기기: 마우스 휠이나 방향키를 조금만 움직여도 다음 화면으로 넘어간다. 확 넘어가지 않게, 천천히 떠났다가 천천히 멈춘다.
+  // 한 화면씩 넘기기: 마우스 휠·트랙패드·방향키를 조금만 움직여도 다음 화면으로 넘어간다. 확 넘어가지 않게, 천천히 떠났다가 천천히 멈춘다.
   // (손가락으로 미는 것은 브라우저의 스크롤 맞춤에 맡긴다. 화면이 낮아 맞춤이 꺼져 있거나 구역이 화면보다 길면 끼어들지 않는다.)
   const slides = [...document.querySelectorAll('main section')];
-  const paged = () => (root.classList.contains('is-gliding') || getComputedStyle(root).scrollSnapType !== 'none') && slides.every((s) => Math.abs(s.offsetHeight - innerHeight) <= 1);
+  // 아이폰·아이패드에서는 페이지 전체 대신 안쪽 틀(main)이 움직인다 (위 스타일의 html.ios)
+  const view = root.classList.contains('ios') ? document.querySelector('main') : null;
+  const pane = view || window;
+  const where = () => (view ? view.scrollTop : scrollY);
+  const tall = () => (view ? view.clientHeight : innerHeight);
+  const paged = () => (root.classList.contains('is-gliding') || getComputedStyle(view || root).scrollSnapType !== 'none') && slides.every((s) => Math.abs(s.offsetHeight - tall()) <= 1);
   let frame = 0;
+  let rest = 0;
   let goal = -1;
   const halt = () => {
     cancelAnimationFrame(frame);
+    clearTimeout(rest);
     goal = -1;
     root.classList.remove('is-gliding');
   };
   const glide = (j) => {
-    const from = scrollY;
+    const from = where();
     const dist = slides[j].offsetTop - from;
     halt();
-    if (still || Math.abs(dist) < 2) return scrollTo({ top: from + dist, behavior: 'instant' });
-    const ms = Math.min(1500, 780 + 170 * Math.abs(dist) / innerHeight); // 한 화면에 1초 가까이
-    const began = performance.now();
+    if (still || Math.abs(dist) < 2) return pane.scrollTo({ top: from + dist, behavior: 'auto' });
     goal = j;
-    root.classList.add('is-gliding');
+    if (view) {
+      // 안쪽 틀은 맞춤을 켜 둔 채 브라우저가 옮긴다 (사파리는 맞춤을 껐다 켜면 전 자리로 되돌려 놓을 수 있다). 다 가면 아래 onScroll이 goal을 지운다.
+      view.scrollTo({ top: from + dist, behavior: 'smooth' });
+      rest = setTimeout(halt, 1500);
+      return;
+    }
+    const ms = Math.min(1500, 780 + 170 * Math.abs(dist) / tall()); // 한 화면에 1초 가까이
+    const began = performance.now();
+    root.classList.add('is-gliding'); // 이 동안 html의 scroll-behavior가 auto라서 아래 scrollTo는 그 자리로 바로 간다
     const step = (now) => {
       const p = Math.min(1, (now - began) / ms);
       const eased = p < .5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2;
-      scrollTo({ top: from + dist * eased, behavior: 'instant' });
+      scrollTo({ top: from + dist * eased, behavior: 'auto' });
       if (p < 1) frame = requestAnimationFrame(step);
       else halt();
     };
     frame = requestAnimationFrame(step);
   };
   const turn = (dir) => {
-    const i = goal >= 0 ? goal : Math.round(scrollY / innerHeight);
+    const i = goal >= 0 ? goal : Math.round(where() / tall());
     const j = Math.max(0, Math.min(slides.length - 1, i + dir));
     if (j !== i) glide(j);
     return j !== i;
   };
+  // 휠: 한 번 움직일 때(이어지는 이벤트 묶음) 한 화면만 넘긴다.
+  // 마우스 휠은 한 칸에 큰 값이 하나 오지만, 트랙패드·매직 마우스(맥에서 흔하다)는 1~3px짜리 작은 값이 줄줄이 오고 손을 뗀 뒤에도 관성으로 1~2초 더 온다.
+  // 그래서 값을 더해 3px이 넘으면 넘기고(천천히 밀어도 넘어간다), 넘긴 뒤 이어지는 것은 관성으로 보고 흘려보낸다.
+  // 쉬었다가 다시 밀거나, 방향을 바꾸거나, 잦아들던 값이 다시 커지면(관성 중에 다시 민 것) 새 움직임으로 본다.
   let lock = 0;
   let lastWheel = 0;
+  let pushed = 0; // 이번 움직임에서 더한 값
+  let coast = false; // 이번 움직임으로 이미 넘겼다
+  const trail = []; // 최근 0.3초의 [시각, 크기]
   addEventListener('wheel', (e) => {
     if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !paged()) return;
     e.preventDefault();
-    const now = performance.now();
-    const gap = now - lastWheel;
+    const now = e.timeStamp || performance.now(); // 이벤트가 생긴 때 (페이지가 바빠 늦게 받아도 간격이 흐트러지지 않게)
+    const dy = e.deltaMode ? e.deltaY * 40 : e.deltaY; // 줄 단위로 주는 브라우저도 있다
+    const size = Math.abs(dy);
+    if (now - lastWheel > 120 || dy * pushed < 0) { pushed = 0; coast = false; trail.length = 0; }
     lastWheel = now;
-    // 넘기는 동안과, 터치패드가 손을 뗀 뒤에도 잠깐 이어 보내는 작은 움직임은 흘려보낸다
-    if (now < lock || (gap < 80 && Math.abs(e.deltaY) < 40) || Math.abs(e.deltaY) < 2) return;
-    if (turn(Math.sign(e.deltaY))) lock = now + 1050;
+    pushed += dy;
+    trail.push([now, size]);
+    while (now - trail[0][0] > 300) trail.shift();
+    if (now < lock) return; // 넘기는 동안
+    if (coast && size < 40) {
+      let recent = 0;
+      let before = 0;
+      for (const [t, a] of trail) if (now - t <= 150) recent += a; else before += a;
+      if (recent < before * 1.4 + 6) return; // 잦아드는 관성
+      pushed = dy;
+    }
+    if (Math.abs(pushed) < 3) return;
+    if (turn(Math.sign(dy))) lock = now + 1050;
+    coast = true;
+    pushed = 0;
   }, { passive: false });
   addEventListener('keydown', (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest?.('input, textarea, select') || !paged()) return;
@@ -861,8 +911,11 @@
 
   // 지금 보는 화면 표시 (위쪽 메뉴, 오른쪽 점), 보이는 화면의 예시만 움직이기
   const nav = $('nav');
-  const onScroll = () => nav.classList.toggle('is-stuck', scrollY > 8);
-  addEventListener('scroll', onScroll, { passive: true });
+  const onScroll = () => {
+    nav.classList.toggle('is-stuck', where() > 8);
+    if (view && goal >= 0 && Math.abs(where() - slides[goal].offsetTop) < 2) halt();
+  };
+  pane.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
   if (!('IntersectionObserver' in window)) {
     for (const s of slides) { s.classList.add('is-in'); seen.add(s.id); }
