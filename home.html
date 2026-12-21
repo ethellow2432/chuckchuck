@@ -318,8 +318,27 @@
   .s-contact .wrap:first-child { margin-top: auto; margin-bottom: auto; }
   .s-contact h2 { margin-bottom: clamp(24px, 4.5vh, 38px); font-size: clamp(30px, 4.4vw, 58px); }
   .s-contact .cta.big { padding: 17px 32px; font-size: clamp(17px, 1.6vw, 20px); }
-  .ask { margin: 22px 0 0; color: var(--muted); font-size: 15.5px; }
-  .ask a { color: var(--ink-2); font-weight: 600; }
+  /* 앱 스토어 자리: 앱이 나오기 전까지는 우리가 그린 회색 "준비 중" 칸을 둔다. 공식 배지는 색을 바꿀 수 없으므로 쓰지 않는다 (바꾸는 법: docs/나중에-할-일.md) */
+  .stores { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: clamp(16px, 3vh, 26px); }
+  .stores-t { flex-basis: 100%; margin: 0; color: var(--muted); font-size: 15px; font-weight: 600; }
+  .store { display: inline-flex; align-items: center; gap: 11px; height: 56px; padding: 0 20px 0 15px; border: 1px solid var(--line-strong); border-radius: 11px; background: color-mix(in srgb, var(--line) 42%, var(--surface)); color: var(--muted); cursor: default; user-select: none; }
+  .store svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .store span { display: grid; line-height: 1.2; text-align: left; }
+  .store small { font-size: 12px; font-weight: 600; letter-spacing: .01em; }
+  .store b { font-size: 18px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
+  a.store.is-live { height: auto; padding: 0; border: 0; background: none; cursor: pointer; }
+  a.store.is-live img { display: block; height: 56px; }
+  /* 첫 화면의 것은 시작 단추보다 눈에 띄지 않게 작게 둔다 */
+  .stores.sm { gap: 8px 10px; margin-top: 16px; }
+  .stores.sm .store { gap: 9px; height: 46px; padding: 0 15px 0 11px; border-radius: 10px; }
+  .stores.sm .store svg { width: 20px; height: 20px; }
+  .stores.sm .store small { font-size: 11px; }
+  .stores.sm .store b { font-size: 15.5px; }
+  .stores.sm a.store.is-live { height: auto; padding: 0; }
+  .stores.sm a.store.is-live img { height: 46px; }
+  .ask { display: flex; align-items: center; gap: 12px; margin: 22px 0 0; font-size: 15.5px; }
+  .ask span { color: var(--muted); font-weight: 700; }
+  .ask a { padding-left: 12px; border-left: 1px solid var(--line-strong); color: var(--ink-2); font-weight: 600; line-height: 1.2; }
   .s-contact .site-foot { margin-top: 0; padding: 22px 0 26px; border-top: 1px solid var(--line); }
 
   /* 오른쪽의 위치 표시 */
@@ -383,6 +402,12 @@
     .rep-b span:nth-last-child(-n + 3) { display: none; }
     /* 기능·요금제는 옆으로 넘겨 보는 카드로 */
     .s-diff h2 .hl { white-space: nowrap; }
+    .stores { gap: 8px 10px; }
+    .stores.sm { justify-content: center; margin-top: 12px; }
+    .stores.sm .store { flex: 0 1 auto; height: 42px; padding: 0 13px 0 10px; }
+    .store { flex: 1 1 0; justify-content: center; gap: 8px; height: 54px; padding: 0 10px; }
+    .store svg { width: 22px; height: 22px; }
+    .store b { font-size: 16.5px; }
     .vs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 10px; margin-top: 16px; }
     .vs::before { display: none; }
     .vs-row > .lab { display: none; }
@@ -414,9 +439,13 @@
     .s-overview .eyebrow, .s-features .eyebrow, .s-diff .eyebrow { display: none; }
   }
   @media (max-width: 860px) and (max-height: 720px) {
-    .hero-note, .eyebrow { display: none; }
+    .hero-note, .eyebrow, .stores.sm { display: none; }
     .s-overview .lead { display: none; }
     .vs { margin-top: 12px; }
+    .stores { margin-top: 14px; }
+    .stores-t { display: none; }
+    .store { height: 48px; }
+    .ask { margin-top: 14px; }
     .vs-row > * { padding: 4px 10px 2px; font-size: 15.5px; }
     .vs-row > .new { margin-bottom: 4px; padding: 3px 10px; }
     .vs-head > *, .vs-head > .new { padding: 8px 12px 6px; }
@@ -483,6 +512,11 @@
         <a class="ghost" href="#how" data-en="See how it works">쓰는 법 보기</a>
       </div>
       <p class="hero-note rise" style="--i: 3"><span data-en="No install, runs in your browser">설치 없이 브라우저에서 바로</span><span data-en="Paid features are free for now">지금은 유료 기능까지 무료</span></p>
+      <!-- 앱 스토어 자리 (마지막 화면의 #stores와 같은 것. 앱이 나오면 둘 다 공식 배지로 바꾼다) -->
+      <div class="stores sm rise" id="stores-top" style="--i: 4">
+        <span class="store" data-store="play"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.2h3"/></svg><span><small data-en="Coming soon">준비 중</small><b>Google Play</b></span></span>
+        <span class="store" data-store="appstore"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.2h3"/></svg><span><small data-en="Coming soon">준비 중</small><b>App Store</b></span></span>
+      </div>
     </div>
     <div class="hero-demo rise" style="--i: 2">
       <!-- 움직이는 앱 화면: 채팅창에 한 줄이 적히면 정리된 결과가 나오고, 왼쪽 그룹 카드에 들어간다 (아래 스크립트의 SAY) -->
@@ -632,7 +666,13 @@
     <p class="eyebrow" data-en="Get started">시작하기</p>
     <h2><span data-en="Start with one line today.&#10;">오늘 적은 한 줄부터&#10;</span><span class="hl" data-en="ChuckChuck">척척</span><span data-en=" sorts out the rest."> 정리해 보세요</span></h2>
     <a class="cta big" href="./" id="end-open" data-en="Start for free">무료로 시작하기</a>
-    <p class="ask"><span data-en="Stuck, or have an idea? Email ">막히는 곳이나 제안이 있으면 </span><a href="mailto:help@chucknote.org">help@chucknote.org</a><span data-en=".">로 보내 주세요.</span></p>
+    <!-- 앱이 스토어에 나오면 아래 칸을 공식 배지로 바꾼다: <a class="store is-live" href="스토어 주소"><img src="배지 파일" alt="Google Play에서 받기"></a> -->
+    <div class="stores" id="stores">
+      <p class="stores-t" data-en="Mobile apps are on the way">휴대폰 앱도 준비하고 있습니다</p>
+      <span class="store" data-store="play"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.2h3"/></svg><span><small data-en="Coming soon">준비 중</small><b>Google Play</b></span></span>
+      <span class="store" data-store="appstore"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.2h3"/></svg><span><small data-en="Coming soon">준비 중</small><b>App Store</b></span></span>
+    </div>
+    <p class="ask"><span data-en="Contact">문의</span><a href="mailto:help@chucknote.org">help@chucknote.org</a></p>
   </div>
   <footer class="site-foot">
     <div class="wrap">
