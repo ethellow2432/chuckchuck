@@ -3,6 +3,12 @@
 판마다 바뀐 점을 새 판부터 적습니다. 이 파일은 `changelog.json`에서 자동으로 만들어집니다(직접 고치지 않습니다).
 홈페이지에서 보기: https://chucknote.org/changelog.html
 
+## 3.8.3 — 2026-12-21
+
+채팅에서 할 일을 공유 카드로 옮길 때, 앞에서 카드를 말한 뒤 "그것도 옮겨줘"처럼 이어서 말해도 옮겨지게 했어요. 옮기지 않았는데 "옮겼어요"라고 답하던 것도 고쳐, 적용되지 않은 변경은 사실대로 알려요. "방금 것"이라고 하면 직전에 넣은 항목 전부를 가리키도록 AI 지시문도 다듬었어요.
+
+*When moving a task to a shared card in chat, follow-ups like "move that one too" now work after you've named the card. The assistant no longer says "moved" when nothing was moved: changes that weren't applied are reported as such. Also tuned the AI instructions so "the ones just now" refers to every item added in the previous turn.*
+
 ## 3.8.2 — 2026-12-18
 
 폭이 좁은 휴대폰에서 설정 창의 오른쪽이 화면 밖으로 조금 나가 좌우 여백이 달라 보이던 것을 고쳤어요.
