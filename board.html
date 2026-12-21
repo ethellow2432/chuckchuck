@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src https://firestore.googleapis.com https://securetoken.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src https://firestore.googleapis.com https://securetoken.googleapis.com https://feed.chucknote.org; base-uri 'none'; form-action 'none'">
 <title>척척 공지사항</title>
 <meta name="description" content="척척의 공지사항을 모아 둔 게시판입니다.">
 <link rel="icon" href="favicon.ico">
@@ -21,7 +21,31 @@
   .editor { display: grid; gap: 10px; margin-bottom: 16px; padding: 18px; border: 1px solid var(--accent); border-radius: 14px; background: var(--surface); }
   .editor h2 { margin: 0; font-size: 17px; }
   .editor label { display: grid; gap: 4px; color: var(--ink-2); font-size: 13px; font-weight: 700; }
-  .editor textarea { min-height: 180px; resize: vertical; line-height: 1.6; }
+  .editor .fld { display: grid; gap: 4px; color: var(--ink-2); font-size: 13px; font-weight: 700; }
+  .tb { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 5px 6px; border: 1px solid var(--line); border-bottom: 0; border-radius: 10px 10px 0 0; background: var(--bg); }
+  .tb button { min-width: 32px; height: 32px; padding: 0 8px; border: 1px solid transparent; border-radius: 7px; background: none; color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .tb button:hover { border-color: var(--line); background: var(--surface); }
+  .tb .sep { flex: none; width: 1px; height: 20px; margin: 0 4px; background: var(--line); }
+  .tb .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: currentColor; vertical-align: -2px; }
+  .edit { min-height: 180px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 0 0 10px 10px; background: var(--surface); color: var(--ink); font-size: 15.5px; font-weight: 400; line-height: 1.6; overflow-wrap: anywhere; }
+  .edit:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+
+  /* 글에 넣는 서식 (굵게·색·크기·목록). 색은 밝은 화면과 어두운 화면에서 따로 맞춘다 */
+  .rich { --c-red: #d92d20; --c-orange: #b54708; --c-green: #1a7f37; --c-blue: #2563eb; --c-purple: #8250df; --c-gray: #6e7781; }
+  @media (prefers-color-scheme: dark) { .rich { --c-red: #ff7b72; --c-orange: #ffa657; --c-green: #56d364; --c-blue: #79b8ff; --c-purple: #c297ff; --c-gray: #9aa4b2; } }
+  .rich .c-red { color: var(--c-red); }
+  .rich .c-orange { color: var(--c-orange); }
+  .rich .c-green { color: var(--c-green); }
+  .rich .c-blue { color: var(--c-blue); }
+  .rich .c-purple { color: var(--c-purple); }
+  .rich .c-gray { color: var(--c-gray); }
+  .rich .c-ink { color: var(--ink); }
+  .rich .big { font-size: 19px; }
+  .rich .reg { font-size: 15.5px; }
+  .rich ul, .rich ol { margin: 6px 0; padding-left: 24px; }
+  .rich ul { list-style: disc; }
+  .rich ol { list-style: decimal; }
+  .rich a { color: var(--accent); }
   .editor .check { display: flex; align-items: center; gap: 8px; font-weight: 600; }
   .editor .check input { width: 17px; height: 17px; padding: 0; }
   .editor .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -35,8 +59,8 @@
   .cols span:nth-child(1), .num { flex: none; width: 46px; text-align: center; }
   .cols span:nth-child(2) { flex: 1; }
   .cols span:nth-child(3), .head time { flex: none; width: 132px; text-align: right; white-space: nowrap; }
-  ul { list-style: none; margin: 0; padding: 0; }
-  li + li { border-top: 1px solid var(--line); }
+  .board > ul { list-style: none; margin: 0; padding: 0; }
+  .board > ul > li + li { border-top: 1px solid var(--line); }
   li.is-open { background: color-mix(in srgb, var(--accent-soft) 45%, var(--surface)); }
   .head { display: flex; align-items: baseline; gap: 10px; width: 100%; padding: 14px 16px; border: 0; background: none; color: inherit; font: inherit; font-size: 15.5px; text-align: left; cursor: pointer; }
   .head:hover b { color: var(--accent); }
@@ -47,6 +71,7 @@
   .pin { display: inline-block; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 11.5px; font-weight: 800; }
   .body { margin: 0; padding: 4px 16px 18px 72px; font-size: 15.5px; white-space: pre-wrap; }
   .body a { color: var(--accent); }
+  .body.rich { white-space: normal; }
   .foot { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 0 16px 14px 72px; font-size: 13px; }
   .foot button { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
   .foot button.danger { color: var(--danger); }
@@ -109,7 +134,9 @@
   const ADMIN_URL = `${DOCS}chukchuk_admin/me`; // 관리자만 읽을 수 있는 자리
   const PER_PAGE = 10;
   const TITLE_MAX = 80;
-  const BODY_MAX = 2000;
+  const BODY_MAX = 4000;
+  const HTML_MAX = 10000; // 서식을 넣은 글의 길이(꼬리표 포함)
+  const RELAY = 'https://feed.chucknote.org/'; // 번역을 맡는 척척 서버 (서버 관리자 계정만 쓸 수 있다)
   const MAX_POSTS = 50;
   const MAX_BYTES = 700000;
   const LANGS = [['ko', '한국어'], ['en', 'English'], ['ja', '日本語'], ['zh', '简体中文'], ['zh-TW', '繁體中文'], ['vi', 'Tiếng Việt'], ['es', 'Español'], ['fr', 'Français'], ['de', 'Deutsch'], ['id', 'Bahasa Indonesia'], ['th', 'ไทย'], ['ru', 'Русский']];
@@ -119,7 +146,10 @@
       colNo: '번호', colTitle: '제목', colDate: '날짜', prev: '이전', next: '다음',
       write: '글쓰기', newPost: '새 글 쓰기', editPost: '글 고치기', fTitle: '제목', fBody: '내용', fBanner: '앱 화면 맨 위에 띄우기', save: '올리기', saveEdit: '고쳐서 올리기', cancel: '취소', saving: '올리는 중…',
       edit: '고치기', del: '지우기', pinOn: '맨 위에 띄우기', pinOff: '맨 위에서 내리기', askDel: '이 글을 지울까요? 지우면 되돌릴 수 없어요.',
-      note: '누구나 볼 수 있는 글이에요. 여기서 쓴 글은 다른 언어로 자동 번역되지 않아요. 번역이 필요하면 척척 앱의 관리자 설정에서 올리세요.',
+      note: '누구나 볼 수 있는 글이에요. 글자를 고른 뒤 위 단추로 굵게·색·목록 같은 서식을 넣을 수 있어요.',
+      fTranslate: '다른 언어로 자동 번역 (영어 등 11개 언어)', translating: '번역하는 중…', trDone: '{n}개 언어로 번역했어요.', trNone: '번역은 하지 못해서 한국어로만 올렸어요.', trDenied: '이 계정이 서버 관리자로 등록돼 있지 않아 번역하지 못했어요. 한국어로만 올렸어요.', tooLong: '내용이 너무 길어요. 줄여서 다시 올려 주세요.',
+      bold: '굵게', italic: '기울임', under: '밑줄', strike: '취소선', big: '크게', bullets: '목록', numbers: '번호 목록', link: '링크', clear: '서식 지우기', askLink: '연결할 주소를 적어 주세요.',
+      colors: { ink: '기본 색', red: '빨강', orange: '주황', green: '초록', blue: '파랑', purple: '보라', gray: '회색' },
       saved: '글을 올렸어요.', edited: '글을 고쳤어요.', deleted: '글을 지웠어요.', pinned: '맨 위에 띄웠어요.', unpinned: '맨 위에서 내렸어요.',
       denied: '권한이 없어요. 관리자 계정으로 척척에 로그인했는지 확인해 주세요.', conflict: '방금 다른 곳에서 게시판이 바뀌었어요. 다시 불러왔으니 한 번 더 해 주세요.', saveFail: '하지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.', needTitle: '제목을 적어 주세요.',
     },
@@ -128,7 +158,10 @@
       colNo: 'No.', colTitle: 'Title', colDate: 'Date', prev: 'Prev', next: 'Next',
       write: 'New post', newPost: 'New post', editPost: 'Edit post', fTitle: 'Title', fBody: 'Body', fBanner: 'Show at the top of the app', save: 'Publish', saveEdit: 'Save changes', cancel: 'Cancel', saving: 'Publishing…',
       edit: 'Edit', del: 'Delete', pinOn: 'Pin to the top of the app', pinOff: 'Unpin', askDel: 'Delete this post? This cannot be undone.',
-      note: 'Posts are public. Posts written here are not translated automatically. To publish with translations, use the admin settings in the app.',
+      note: 'Posts are public. Select text and use the buttons above to add bold, color, lists and other formatting.',
+      fTranslate: 'Translate automatically (English and 10 more languages)', translating: 'Translating…', trDone: 'Translated into {n} languages.', trNone: 'Translation failed, so it was published in Korean only.', trDenied: 'This account is not registered as a server admin, so it was not translated. Published in Korean only.', tooLong: 'The post is too long. Please shorten it and try again.',
+      bold: 'Bold', italic: 'Italic', under: 'Underline', strike: 'Strikethrough', big: 'Larger', bullets: 'Bulleted list', numbers: 'Numbered list', link: 'Link', clear: 'Clear formatting', askLink: 'Enter the address to link to.',
+      colors: { ink: 'Default color', red: 'Red', orange: 'Orange', green: 'Green', blue: 'Blue', purple: 'Purple', gray: 'Gray' },
       saved: 'Post published.', edited: 'Post updated.', deleted: 'Post deleted.', pinned: 'Pinned to the top.', unpinned: 'Unpinned.',
       denied: 'Not allowed. Check that you are signed in to ChuckChuck with the admin account.', conflict: 'The board was just changed elsewhere. It has been reloaded, so please try once more.', saveFail: 'That did not work. Check your connection and try again.', needTitle: 'Please enter a title.',
     },
@@ -169,7 +202,7 @@
   // 제목과 본문을 한 덩어리로 적던 예전 글: 첫 줄이 제목
   const split = (text) => { const lines = String(text).trim().split('\n'); return { title: lines[0].trim(), body: lines.slice(1).join('\n').trim() }; };
   const pair = (v) => {
-    const o = typeof v === 'string' ? split(v) : v && typeof v.title === 'string' ? { title: v.title.trim(), body: typeof v.body === 'string' ? v.body.trim() : '' } : null;
+    const o = typeof v === 'string' ? split(v) : v && typeof v.title === 'string' ? { title: v.title.trim(), body: typeof v.body === 'string' ? v.body.trim() : '', ...(typeof v.html === 'string' && v.html ? { html: v.html } : {}) } : null;
     return o && o.title ? o : null;
   };
   const date = (at) => new Date(at).toLocaleDateString(lang(), { year: 'numeric', month: 'short', day: 'numeric' });
@@ -195,7 +228,180 @@
     return p;
   }
 
+  // ── 서식을 넣은 글 ──
+  // 저장하는 글과 화면에 그리는 글은 모두 여기서 허락한 꼬리표만으로 새로 짓는다(받은 글자를 그대로 화면에 넣지 않는다).
+  //   굵게 b · 기울임 i · 밑줄 u · 취소선 s · 줄바꿈 br · 목록 ul/ol/li · 링크 a(http·https·mailto만) · 색과 크기 span(정해진 이름만)
+  const COLORS = { red: '#d92d20', orange: '#b54708', green: '#1a7f37', blue: '#2563eb', purple: '#8250df', gray: '#6e7781', ink: '#000001' }; // 단추가 넣는 색 → 이름 (ink: 기본 색으로 되돌리기)
+  const CLASSES = new Set([...Object.keys(COLORS).map((c) => `c-${c}`), 'big', 'reg']);
+  const INLINE = { B: 'b', STRONG: 'b', I: 'i', EM: 'i', U: 'u', S: 's', STRIKE: 's', DEL: 's' };
+  const DROP = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'TEMPLATE', 'HEAD', 'TITLE', 'META', 'LINK', 'SVG', 'MATH', 'NOSCRIPT', 'TEXTAREA', 'SELECT', 'BUTTON', 'INPUT', 'IMG', 'VIDEO', 'AUDIO', 'CANVAS', 'FORM']);
+  const BLOCK = new Set(['BODY', 'DIV', 'P', 'LI', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'BLOCKQUOTE', 'PRE', 'SECTION', 'ARTICLE', 'HEADER', 'FOOTER', 'TABLE', 'TBODY', 'THEAD', 'TR', 'TD', 'TH', 'DL', 'DT', 'DD', 'FIGURE', 'HR']);
+  // 색·크기 이름: 이미 붙은 이름과, 글쓰기 단추가 넣은 color·size 표시에서 고른다 (뒤의 것이 이긴다)
+  function classOf(n) {
+    let color = [...n.classList].find((c) => c.startsWith('c-') && CLASSES.has(c)) || '';
+    let size = [...n.classList].find((c) => c === 'big' || c === 'reg') || '';
+    const hex = (n.getAttribute('color') || '').toLowerCase();
+    const name = Object.keys(COLORS).find((k) => COLORS[k] === hex);
+    if (name) color = `c-${name}`;
+    const sized = Number(n.getAttribute('size'));
+    if (sized >= 4) size = 'big';
+    else if (sized === 3 && n.isContentEditable) size = 'reg';
+    return [color, size].filter(Boolean).join(' ');
+  }
+  // 줄을 바꿔야 하는 자리에 이르렀으면, 다음 글자를 넣기 전에 줄바꿈을 넣는다
+  // (굵게·색 같은 표시가 막 열렸고 아직 비어 있으면, 줄바꿈은 그 표시 앞에 둔다)
+  const breakLine = (dest, ctx) => {
+    if (!ctx.pending) return;
+    const outer = ctx.open[0];
+    if (outer && !outer.textContent && !outer.querySelector('br, ul, ol')) outer.before(document.createElement('br'));
+    else dest.append(document.createElement('br'));
+    ctx.pending = false;
+    ctx.start = true;
+  };
+  function flow(parent, dest, ctx) {
+    const kids = [...parent.childNodes];
+    kids.forEach((n, i) => {
+      if (n.nodeType === 3) {
+        const text = n.nodeValue.replace(/[\n\r\t ]+/g, ' ');
+        if (!text || (text === ' ' && (ctx.start || ctx.pending))) return;
+        breakLine(dest, ctx);
+        dest.append(text);
+        ctx.start = false;
+        return;
+      }
+      if (n.nodeType !== 1 || DROP.has(n.nodeName)) return;
+      const name = n.nodeName;
+      if (name === 'BR') {
+        // 문단 끝에 자리만 잡아 둔 줄바꿈: 빈 문단이면 빈 줄 하나, 아니면 없는 것으로 친다
+        const filler = BLOCK.has(parent.nodeName) && kids.slice(i + 1).every((k) => k.nodeType !== 1 && !(k.nodeType === 3 && k.nodeValue.trim()));
+        if (filler) {
+          if (ctx.start || ctx.pending) { breakLine(dest, ctx); ctx.pending = true; }
+          return;
+        }
+        breakLine(dest, ctx);
+        dest.append(document.createElement('br'));
+        ctx.start = true;
+        return;
+      }
+      if (name === 'UL' || name === 'OL') {
+        const list = document.createElement(name.toLowerCase());
+        for (const kid of n.children) {
+          if (DROP.has(kid.nodeName)) continue;
+          const item = document.createElement('li');
+          flow(kid, item, { pending: false, start: true, open: [] });
+          if (item.childNodes.length) list.append(item);
+        }
+        if (list.childNodes.length) { dest.append(list); ctx.pending = false; ctx.start = true; }
+        return;
+      }
+      if (BLOCK.has(name)) {
+        if (!ctx.start) ctx.pending = true;
+        flow(n, dest, ctx);
+        if (!ctx.start) ctx.pending = true;
+        return;
+      }
+      let wrap = null;
+      if (INLINE[name]) wrap = document.createElement(INLINE[name]);
+      else if (name === 'A' && /^(https?:\/\/|mailto:)/i.test(n.getAttribute('href') || '')) wrap = el('a', { href: n.getAttribute('href'), target: '_blank', rel: 'noopener noreferrer' });
+      else if ((name === 'SPAN' || name === 'FONT') && classOf(n)) wrap = el('span', { class: classOf(n) });
+      if (!wrap) return flow(n, dest, ctx);
+      dest.append(wrap);
+      ctx.open.push(wrap);
+      flow(n, wrap, ctx);
+      ctx.open.pop();
+      if (!wrap.childNodes.length) wrap.remove();
+    });
+  }
+  // 받은 글(꼬리표가 섞인 글자)을 허락한 꼬리표만 남긴 새 조각으로 짓는다. 받은 글은 화면에 붙이지 않고 읽기만 한다.
+  function clean(html) {
+    const out = document.createElement('div');
+    flow(new DOMParser().parseFromString(String(html), 'text/html').body, out, { pending: false, start: true, open: [] });
+    return out;
+  }
+  // 꼬리표 없는 글을 조각으로 (줄바꿈은 br로)
+  function fromText(text) {
+    const out = document.createElement('div');
+    String(text).split('\n').forEach((line, i) => { if (i) out.append(document.createElement('br')); if (line) out.append(line); });
+    return out;
+  }
+  // 조각을 꼬리표 없는 글로 (검색과, 서식을 모르는 곳에서 쓴다)
+  function plainOf(root) {
+    let out = '';
+    const fresh = () => { if (out && !out.endsWith('\n')) out += '\n'; };
+    const walk = (node) => {
+      for (const n of node.childNodes) {
+        if (n.nodeType === 3) out += n.nodeValue;
+        else if (n.nodeName === 'BR') out += '\n';
+        else if (n.nodeName === 'UL' || n.nodeName === 'OL') {
+          [...n.children].forEach((li, i) => { fresh(); out += n.nodeName === 'OL' ? `${i + 1}. ` : '- '; walk(li); });
+          fresh();
+        } else walk(n);
+      }
+    };
+    walk(root);
+    return out.replace(/\u00a0/g, ' ').replace(/[ \t]+\n/g, '\n').trim();
+  }
+  const isRich = (root) => !!root.querySelector('b, i, u, s, span, ul, ol, a');
+  // 글 하나의 내용을 그린다: 서식을 넣은 글은 허락한 꼬리표로 다시 지어서, 아니면 글자 그대로(주소만 링크로)
+  function bodyOf(x) {
+    if (!x.html) return linked(x.body || x.title);
+    const box = el('div', { class: 'body rich' });
+    box.append(...clean(x.html).childNodes);
+    return box.childNodes.length ? box : linked(x.body || x.title);
+  }
+
   // ── 관리자: 글쓰기·고치기 칸 ──
+  // 글쓰기 단추가 넣은 색·크기 표시(font의 color·size)를 이름으로 바꿔 둔다 (어두운 화면에서도 같은 색 이름으로 보이게)
+  function tidy(box) {
+    for (const f of box.querySelectorAll('font')) {
+      const cls = classOf(f);
+      f.removeAttribute('color');
+      f.removeAttribute('size');
+      if (cls) f.className = cls;
+      else f.removeAttribute('class');
+    }
+  }
+  function toolbar(box, t) {
+    const run = (cmd, value = null) => () => {
+      box.focus();
+      try { document.execCommand('styleWithCSS', false, false); } catch {}
+      document.execCommand(cmd, false, value);
+      tidy(box);
+    };
+    const btn = (id, label, face, fn, cls = '') => {
+      const b = el('button', { type: 'button', id: `tb-${id}`, title: label, 'aria-label': label, class: cls, onclick: fn }, face);
+      b.addEventListener('mousedown', (e) => e.preventDefault()); // 고른 글자가 풀리지 않게
+      return b;
+    };
+    const sep = () => el('span', { class: 'sep', 'aria-hidden': 'true' });
+    const big = () => {
+      const at = getSelection().anchorNode;
+      const near = (at?.nodeType === 1 ? at : at?.parentElement)?.closest('.big, .reg');
+      run('fontSize', near && box.contains(near) && near.classList.contains('big') ? '3' : '5')();
+    };
+    const link = () => {
+      const typed = (prompt(t.askLink, 'https://') || '').trim();
+      if (!typed || typed === 'https://') return;
+      const url = /^(https?:\/\/|mailto:)/i.test(typed) ? typed : `https://${typed}`;
+      box.focus();
+      if (getSelection().isCollapsed) document.execCommand('insertHTML', false, el('div', {}, el('a', { href: url }, url)).innerHTML);
+      else document.execCommand('createLink', false, url);
+    };
+    return el('div', { class: 'tb rich', role: 'toolbar', 'aria-label': t.fBody },
+      btn('bold', t.bold, el('b', {}, 'B'), run('bold')),
+      btn('italic', t.italic, el('i', {}, 'I'), run('italic')),
+      btn('under', t.under, el('u', {}, 'U'), run('underline')),
+      btn('strike', t.strike, el('s', {}, 'S'), run('strikeThrough')),
+      sep(),
+      ...Object.keys(COLORS).sort((a, b) => (b === 'ink') - (a === 'ink')).map((c) => btn(`c-${c}`, t.colors[c], el('span', { class: 'dot' }), run('foreColor', COLORS[c]), `c-${c}`)),
+      sep(),
+      btn('big', t.big, 'A+', big),
+      btn('ul', t.bullets, '•', run('insertUnorderedList')),
+      btn('ol', t.numbers, '1.', run('insertOrderedList')),
+      btn('link', t.link, '🔗', link),
+      sep(),
+      btn('clear', t.clear, 'Tx', () => { run('removeFormat')(); run('unlink')(); }));
+  }
   function renderEditor() {
     const t = ui();
     const box = $('editor');
@@ -205,21 +411,31 @@
     if (box.dataset.for === editing && box.firstChild) return; // 적던 내용을 지우지 않는다
     const post = editing ? posts.find((p) => p.id === editing) : null;
     const title = el('input', { id: 'e-title', type: 'text', maxlength: String(TITLE_MAX) });
-    const body = el('textarea', { id: 'e-body', maxlength: String(BODY_MAX) });
+    const body = el('div', { id: 'e-body', class: 'edit rich', contenteditable: 'true', role: 'textbox', 'aria-multiline': 'true', 'aria-label': t.fBody });
     const banner = el('input', { id: 'e-banner', type: 'checkbox' });
+    const translate = el('input', { id: 'e-translate', type: 'checkbox' });
     title.value = post?.title || '';
-    body.value = post?.body || '';
+    if (post) body.append(...(post.html ? clean(post.html) : fromText(post.body)).childNodes);
     banner.checked = !!post?.banner;
+    translate.checked = true;
+    // 붙여 넣는 글도 허락한 서식만 남긴다
+    body.addEventListener('paste', (e) => {
+      e.preventDefault();
+      const html = e.clipboardData.getData('text/html');
+      if (html) document.execCommand('insertHTML', false, clean(html).innerHTML);
+      else document.execCommand('insertText', false, e.clipboardData.getData('text/plain'));
+    });
     box.dataset.for = editing;
     box.replaceChildren(
       el('div', { class: 'editor' },
         el('h2', {}, post ? t.editPost : t.newPost),
         el('label', {}, t.fTitle, title),
-        el('label', {}, t.fBody, body),
+        el('div', { class: 'fld' }, el('span', {}, t.fBody), el('div', {}, toolbar(body, t), body)),
         el('label', { class: 'check' }, banner, t.fBanner),
+        el('label', { class: 'check' }, translate, t.fTranslate),
         el('p', { class: 'note' }, t.note),
         el('div', { class: 'row' },
-          el('button', { type: 'button', class: 'btn primary', id: 'e-save', onclick: () => submit(title.value, body.value, banner.checked) }, post ? t.saveEdit : t.save),
+          el('button', { type: 'button', class: 'btn primary', id: 'e-save', onclick: () => submit(title.value, body, banner.checked, translate.checked) }, post ? t.saveEdit : t.save),
           el('button', { type: 'button', class: 'btn', id: 'e-cancel', onclick: () => { editing = null; render(); } }, t.cancel))));
     title.focus();
   }
@@ -264,14 +480,14 @@
     page = Math.min(Math.max(1, page), pages);
     const list = el('ul');
     for (const p of shown.slice((page - 1) * PER_PAGE, page * PER_PAGE)) {
-      const { title, body } = textOf(p);
+      const { title } = textOf(p);
       const open = openId === p.id;
       const head = el('button', { class: 'head', 'aria-expanded': String(open), onclick: () => { openId = open ? '' : p.id; history.replaceState(null, '', openId ? `#${openId}` : location.pathname); render(); } });
       head.append(el('span', { class: 'num' }, p.banner ? el('span', { class: 'pin' }, t.pin) : String(numOf.get(p.id))));
       head.append(el('b', {}, title), el('time', { datetime: new Date(p.at).toISOString() }, date(p.at)));
       const li = el('li', { id: `post-${p.id}`, class: open ? 'is-open' : '' }, head);
       if (open) {
-        li.append(linked(body || title));
+        li.append(bodyOf(textOf(p)));
         const foot = el('div', { class: 'foot' });
         const copy = el('button', { onclick: async () => { try { await navigator.clipboard.writeText(`${location.origin}${location.pathname}#${p.id}`); copy.textContent = t.copied; } catch {} } }, t.copy);
         foot.append(copy);
@@ -331,7 +547,7 @@
         if (!main) return null;
         const tr = {};
         for (const [id] of LANGS) { const t = pair(p.tr?.[id]); if (t) tr[id] = t; }
-        return { id: String(p.id || `n${p.at}`), title: main.title, body: main.body, tr, at: Number(p.at) || 0, banner: !!p.banner };
+        return { id: String(p.id || `n${p.at}`), title: main.title, body: main.body, ...(main.html ? { html: main.html } : {}), tr, at: Number(p.at) || 0, banner: !!p.banner };
       })
       .filter(Boolean)
       .sort(byShow);
@@ -416,20 +632,65 @@
     return ok;
   }
 
-  async function submit(title, body, banner) {
+  // 제목과 내용을 다른 언어로 옮긴다(척척 서버가 맡는다). { tr, why }: 옮긴 것과, 못 했으면 그 까닭('denied' | 'fail')
+  async function translateAll(title, html, rich) {
+    const tr = {};
+    let why = '';
+    const token = await ticket();
+    if (!token) return { tr, why: 'denied' };
+    const queue = LANGS.map(([id]) => id).filter((id) => id !== 'ko');
+    const one = async (id) => {
+      try {
+        const res = await fetch(`${RELAY}ai/translate`, { method: 'POST', headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, body: JSON.stringify({ title, body: html, langs: [id] }) });
+        if (res.status === 401 || res.status === 403) { why = 'denied'; return; }
+        if (!res.ok) { why = why || 'fail'; return; }
+        const got = (await res.json()).tr?.[id];
+        const head = String(got?.title || '').trim().slice(0, TITLE_MAX * 3);
+        if (!head) { why = why || 'fail'; return; }
+        const root = clean(String(got.body || '').slice(0, HTML_MAX * 3));
+        tr[id] = { title: head, body: plainOf(root), ...(rich ? { html: root.innerHTML } : {}) };
+      } catch {
+        why = why || 'fail';
+      }
+    };
+    // 한 번에 네 언어씩
+    await Promise.all([0, 1, 2, 3].map(async () => { while (queue.length && why !== 'denied') await one(queue.shift()); }));
+    return { tr, why };
+  }
+
+  async function submit(title, box, banner, translate) {
     const t = ui();
+    if (busy) return;
     title = title.trim().slice(0, TITLE_MAX);
-    body = body.trim().slice(0, BODY_MAX);
+    const root = clean(box.innerHTML);
+    const body = plainOf(root);
+    const html = isRich(root) ? root.innerHTML : '';
     if (!title) { note = { text: t.needTitle, bad: true }; return render(); }
+    if (body.length > BODY_MAX || html.length > HTML_MAX) { note = { text: t.tooLong, bad: true }; return render(); }
     const id = editing;
+    const old = id ? posts.find((p) => p.id === id) : null;
+    const same = !!old && old.title === title && old.body === body && (old.html || '') === html;
+    let tr = same ? old.tr : {}; // 글이 바뀌면 예전 번역은 뺀다
+    let told = '';
+    if (translate && !Object.keys(tr).length) {
+      busy = true;
+      note = { text: t.translating };
+      render();
+      const r = await translateAll(title, html || fromText(body).innerHTML, !!html);
+      busy = false;
+      tr = r.tr;
+      const n = Object.keys(tr).length;
+      told = n ? t.trDone.replace('{n}', n) : r.why === 'denied' ? t.trDenied : t.trNone;
+    }
     const newId = `b${Date.now().toString(36)}${[...crypto.getRandomValues(new Uint8Array(6))].map((b) => (b % 36).toString(36)).join('')}`;
+    const made = { title, body, ...(html ? { html } : {}), tr };
     const ok = await change((list) => {
       const out = id
-        ? list.map((p) => (p.id === id ? { ...p, title, body, tr: p.title === title && p.body === body ? p.tr : {}, banner } : p)) // 글이 바뀌면 예전 번역은 뺀다
-        : [{ id: newId, title, body, tr: {}, at: Date.now(), banner }, ...list];
+        ? list.map((p) => (p.id === id ? { id: p.id, ...made, at: p.at, banner } : p))
+        : [{ id: newId, ...made, at: Date.now(), banner }, ...list];
       const shownId = id || newId;
       return banner ? out.map((p) => ({ ...p, banner: p.id === shownId })) : out; // 띄우는 글은 하나뿐이다
-    }, id ? t.edited : t.saved);
+    }, [id ? t.edited : t.saved, told].filter(Boolean).join(' '));
     if (!ok) return;
     editing = null;
     openId = id || newId;

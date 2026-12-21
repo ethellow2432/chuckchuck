@@ -3,6 +3,12 @@
 판마다 바뀐 점을 새 판부터 적습니다. 이 파일은 `changelog.json`에서 자동으로 만들어집니다(직접 고치지 않습니다).
 홈페이지에서 보기: https://chucknote.org/changelog.html
 
+## 3.8.5 — 2026-12-21
+
+이용권 코드로 켠 요금제가 이제 기한 없이 이어져요(요금제 화면에 끝나는 날짜가 보이지 않아요). 공지 게시판의 글에 굵은 글씨·색·목록·링크 같은 서식을 넣을 수 있게 됐어요.
+
+*Plans turned on with a code now stay on with no end date (the plan screen no longer shows an expiry date). Posts on the notice board can now use formatting such as bold, color, lists and links.*
+
 ## 3.8.4 — 2026-12-21
 
 캘린더로 내보낸 일정이 몇 시간씩 밀려 보이던 문제를 고쳤어요. 시간대가 다른 기기에서 척척을 열면 그 기기의 시간대로 일정을 다시 올려서 생긴 일이에요. 이제 일정의 시간대를 정해 두고 어느 기기에서든 같은 시각으로 내보내요. 설정 → 캘린더 구독에서 시간대를 확인하고 바꿀 수 있어요.
