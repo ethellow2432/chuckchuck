@@ -903,8 +903,22 @@
     $('how-next').disabled = at === tabs.length - 1;
     sync();
   };
+  // 스크립트가 장을 옮기는 동안(moving)은 아래의 "손가락으로 민 것" 판단을 쉰다. 가는 길의 중간 자리나, 누르기 직전에 끝난 스크롤을 보고
+  // 지금 장을 되돌려 놓지 않게 하려는 것이다 (느린 기기에서는 스크롤 소식이 뜸하게 온다). 다 갔거나, 손가락·휠이 끼어들었거나, 1.5초가 지나면 푼다.
+  let moving = 0;
+  const free = () => {
+    clearTimeout(moving);
+    moving = 0;
+  };
+  const landed = () => {
+    free();
+    const i = Math.round(deck.scrollLeft / deck.clientWidth);
+    if (i !== at) { auto = false; show(i); } // 손가락으로 민 것
+  };
   const go = (i) => {
     show(i);
+    free();
+    moving = setTimeout(landed, 1500);
     deck.scrollTo({ left: deck.clientWidth * at, behavior: still ? 'auto' : 'smooth' });
   };
   const pick = (i) => { auto = false; go(i); }; // 직접 넘기면 저절로 넘기기를 그만둔다
@@ -921,10 +935,11 @@
   deck.addEventListener('scroll', () => {
     clearTimeout(settle);
     settle = setTimeout(() => {
-      const i = Math.round(deck.scrollLeft / deck.clientWidth);
-      if (i !== at) { auto = false; show(i); } // 손가락으로 민 것
+      if (moving && Math.round(deck.scrollLeft / deck.clientWidth) !== at) return; // 아직 가는 길이다
+      landed();
     }, 90);
   }, { passive: true });
+  deck.addEventListener('wheel', (e) => (e.deltaX || e.shiftKey) && free(), { passive: true }); // 옮기는 도중에 옆으로 굴리면 그때부터는 손을 따른다
   // 줄이 다 차면 다음 장으로. 글이나 단추에 마우스를 올렸거나, 글쇠로 단추를 짚고 있거나, 화면을 누르고 있거나, 탭이 가려져 있으면 차오르던 줄이 멈춘다.
   howTabs.addEventListener('animationend', (e) => e.animationName === 'fill' && auto && go(at + 1));
   const holds = new Set();
@@ -937,7 +952,7 @@
   how.addEventListener('pointerleave', () => hold('hover', false));
   how.addEventListener('focusin', (e) => hold('focus', e.target.matches('a:focus-visible, button:focus-visible')));
   how.addEventListener('focusout', () => hold('focus', false));
-  deck.addEventListener('touchstart', () => hold('touch', true), { passive: true });
+  deck.addEventListener('touchstart', () => { hold('touch', true); free(); }, { passive: true });
   for (const name of ['touchend', 'touchcancel']) deck.addEventListener(name, () => hold('touch', false), { passive: true });
   document.addEventListener('visibilitychange', () => hold('hidden', document.hidden));
   show(0);
