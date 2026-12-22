@@ -24,19 +24,13 @@
      화면이 아주 낮으면(가로로 눕힌 휴대폰 등) 맞춤을 끄고 보통 페이지처럼 내려간다.
      바탕은 흰색이다. 앱이 어떻게 움직이는지는 그림 파일이 아니라 이 페이지에 직접 그린 작은 앱 화면이 보여 준다
      (.app 첫 화면, .mess 흩어진 메모가 정리되는 장면, .stage 쓰는 법). 앱 모양이 크게 바뀌면 이것도 같이 고친다. */
-  :root { --canvas: #f4f5f7; --done: #1f9d55; --note-y: #ffe690; --note-p: #ffd3de; --note-b: #cfe2ff; --note-g: #cdeccf; --hl: linear-gradient(120deg, #5b7bff, #2742c8); }
-  @media (prefers-color-scheme: dark) { :root { --canvas: #12151a; --done: #4cc38a; --hl: linear-gradient(120deg, #a9b9ff, #7f97ff); } }
+  :root { --canvas: #f4f5f7; --done: #1f9d55; --note-y: #ffe690; --note-p: #ffd3de; --note-b: #cfe2ff; --note-g: #cdeccf; }
+  @media (prefers-color-scheme: dark) { :root { --canvas: #12151a; --done: #4cc38a; } }
   html { scroll-behavior: smooth; }
   html.is-gliding { scroll-snap-type: none !important; scroll-behavior: auto; } /* 한 화면 넘기는 동안은 스크립트가 천천히 옮긴다 */
-  body { background: var(--surface); }
   a { color: inherit; }
-  .wrap { width: 100%; max-width: clamp(1200px, 62vw, 1440px); padding: 0 32px; } /* 아주 넓은 화면에서는 조금 더 넓게 쓴다 */
-  .nav { position: fixed; top: 0; right: 0; left: 0; border-bottom-color: transparent; background: color-mix(in srgb, var(--surface) 88%, transparent); transition: border-color .2s; }
+  .nav { position: fixed; top: 0; right: 0; left: 0; border-bottom-color: transparent; transition: border-color .2s; }
   .nav.is-stuck { border-bottom-color: var(--line); }
-  @media (max-width: 860px) { .nav a.link.sec, .nav .sep { display: none; } }
-  .cta { border-radius: 10px; background: var(--accent); color: var(--accent-ink); box-shadow: none; }
-  .cta:hover { box-shadow: none; filter: brightness(1.08); transform: none; }
-  .ghost { border-color: var(--line-strong); border-radius: 10px; background: var(--surface); }
 
   .slide { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 100vh; min-height: 100svh; padding: calc(var(--nav-h) + clamp(18px, 4.5vh, 48px)) 0 clamp(18px, 4.5vh, 48px); overflow: hidden; background: var(--surface); }
   @media (min-height: 560px) {
@@ -64,11 +58,8 @@
   h2 { font-size: clamp(28px, 3.5vw, 46px); }
   .lead { max-width: 34em; margin: 18px 0 0; color: var(--ink-2); font-size: clamp(16px, 1.4vw, 19px); line-height: 1.65; }
   .lead b { color: var(--ink); font-weight: 700; }
-  /* 글자 색: 제목은 검정 그대로 두고, 파랑은 정해진 자리에만 쓴다 (제목의 한 구절 .hl, 제목 위 꼬리표 .eyebrow, 번호, 0원, 단추) */
-  .hl { background: var(--hl); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
-  @media (forced-colors: active) { .hl { background: none; color: inherit; -webkit-text-fill-color: currentColor; } }
-  .eyebrow { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; color: var(--accent-text); font-size: 15px; font-weight: 700; letter-spacing: -.01em; line-height: 1.4; white-space: nowrap; }
-  .eyebrow::before { content: ""; flex: none; width: 18px; height: 2px; border-radius: 2px; background: var(--accent); }
+  /* 글자 색: 제목은 검정 그대로 두고, 파랑은 정해진 자리에만 쓴다 (제목의 한 구절 .hl, 제목 위 꼬리표 .eyebrow, 번호, 0원, 단추).
+     .hl과 .eyebrow, 흰 바탕, 칸 너비(.wrap), 납작한 파란 단추(.cta, .ghost)는 안쪽 페이지도 같이 쓰므로 site.css에 있다. */
 
   /* 움직이는 앱 화면에 함께 쓰는 조각: 그룹 카드의 할 일 한 줄, 채팅창 */
   .g { padding: .75em .9em .35em; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); transition: opacity .35s, border-color .35s, box-shadow .35s; }
@@ -380,7 +371,12 @@
   .plan ul { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; color: var(--ink-2); font-size: 16px; }
   .plan li { position: relative; padding-left: 24px; }
   .plan li::before { content: ""; position: absolute; left: 3px; top: .5em; width: 10px; height: 5px; border-bottom: 1.5px solid var(--ink); border-left: 1.5px solid var(--ink); transform: rotate(-45deg); }
-  .fine { max-width: 44em; margin: 22px 0 0; color: var(--muted); font-size: 14px; }
+  /* 요금제별 기능을 자세히 견준 표(plans.html)로 가는 단추. 쓰는 법의 "다음" 단추(.onward)와 같은 모양 */
+  .compare { display: inline-flex; align-items: center; gap: 8px; margin-top: clamp(16px, 3vh, 26px); padding: 12px 18px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-text); font-size: 16px; font-weight: 700; line-height: 1.3; text-decoration: none; transition: filter .15s; }
+  .compare:hover { filter: brightness(.96); }
+  .compare i { font-style: normal; transition: transform .15s; }
+  .compare:hover i { transform: translateX(3px); }
+  .fine { max-width: 44em; margin: 16px 0 0; color: var(--muted); font-size: 14px; }
   .fine a { color: var(--accent-text); }
 
   /* 6. 마지막 화면: 문의가 아니라 시작하기로 끝낸다. 문의 메일은 그 아래 작게 */
@@ -417,14 +413,12 @@
   .dots a.is-on { height: 22px; opacity: .85; }
 
   @media (max-width: 860px) {
-    .wrap { padding: 0 20px; }
     .dots { display: none; }
     /* 첫 화면: 문구 아래에 채팅창만 (적으면 정리된 결과가 나오는 모습) */
     .s-hero { justify-content: flex-start; }
     .s-hero .wrap { flex: 1; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 22px; align-items: stretch; min-height: 0; text-align: center; }
     .s-hero .lead { margin: 14px auto 0; font-size: 16px; }
     .s-hero .eyebrow { justify-content: center; margin-bottom: 10px; }
-    .eyebrow { margin-bottom: 8px; font-size: 14px; }
     .hero-actions { justify-content: center; margin-top: 20px; }
     .hero-note { justify-content: center; margin-top: 12px; font-size: 13px; }
     .hero-demo { display: flex; justify-self: center; width: min(100%, 380px); min-height: 0; max-height: 350px; }
@@ -497,6 +491,7 @@
     .vs .tag { padding: 2px 8px; font-size: 12.5px; }
     .ruled { display: flex; gap: 12px; margin: 22px -20px 0; padding: 4px 20px 14px; overflow-x: auto; border-top: 0; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .ruled::-webkit-scrollbar { display: none; }
+    .compare { margin-top: 8px; }
     .ruled > *, .ruled > *:not(:nth-child(3n + 1)) { flex: 0 0 80%; padding: 22px 22px 26px; border: 1px solid var(--line); border-radius: 14px; scroll-snap-align: center; }
   }
   /* 태블릿을 세워 든 너비: 휴대폰과 같은 배치지만 앱 화면을 더 크게 보여 준다 */
@@ -742,7 +737,8 @@
       <div class="plan is-main"><h3>Plus <span class="soon" data-en="Coming soon">준비 중</span></h3><p class="price">2,500<small data-en=" KRW / month">원 / 월</small></p><ul><li data-en="ChuckChuck AI 15 times a day">척척 AI 하루 15회</li><li data-en="More careful AI sorting">더 꼼꼼한 AI 정리</li><li data-en="File and image attachments, work report drafts">파일·그림 붙이기, 업무 보고 초안</li></ul></div>
       <div class="plan"><h3>Max <span class="soon" data-en="Coming soon">준비 중</span></h3><p class="price">9,900<small data-en=" KRW / month">원 / 월</small></p><ul><li data-en="ChuckChuck AI 50 times a day">척척 AI 하루 50회</li><li data-en="Everything in Plus">Plus의 모든 기능</li><li data-en="Early access to features in development">개발 중인 새 기능 먼저 쓰기</li></ul></div>
     </div>
-    <p class="fine rise" style="--i: 2"><span data-en="Paid plans have not started yet. Until they do, the paid features are free for everyone. Details are in the ">유료 요금제는 아직 시작하지 않았습니다. 시작 전까지는 유료 기능도 누구나 무료로 씁니다. 자세한 조건은 </span><a href="terms.html" data-href-en="terms-en.html" data-en="Terms of Service">이용약관</a><span data-en=".">에 있습니다.</span></p>
+    <a class="compare rise" href="plans.html" id="plans-compare" style="--i: 2"><span data-en="Compare the plans feature by feature">요금제별 기능 자세히 비교하기</span><i aria-hidden="true">→</i></a>
+    <p class="fine rise" style="--i: 3"><span data-en="Paid plans have not started yet. Until they do, the paid features are free for everyone. Details are in the ">유료 요금제는 아직 시작하지 않았습니다. 시작 전까지는 유료 기능도 누구나 무료로 씁니다. 자세한 조건은 </span><a href="terms.html" data-href-en="terms-en.html" data-en="Terms of Service">이용약관</a><span data-en=".">에 있습니다.</span></p>
   </div>
 </section>
 

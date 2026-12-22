@@ -13,39 +13,42 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="site.css">
 <style>
-  main { padding: 36px 0 0; }
-  .page-title { margin-bottom: 22px; }
-  ol { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; }
-  li { display: flex; gap: 18px; padding: 16px 18px; scroll-margin-top: 72px; }
-  li + li { border-top: 1px solid var(--line); }
-  li:target { background: color-mix(in srgb, var(--accent-soft) 55%, var(--surface)); }
-  .ver { flex: none; width: 104px; }
-  .ver b { display: inline-block; padding: 1px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 14px; font-weight: 800; }
+  /* 판마다 한 줄: 넓은 화면에서는 왼쪽 칸에 번호와 날짜, 오른쪽 칸에 바뀐 점 (칸 너비는 site.css의 글 페이지와 같다) */
+  .rows > li { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 760px); align-items: start; padding: 22px 0; scroll-margin-top: 72px; }
+  .rows > li:target { --on: color-mix(in srgb, var(--accent-soft) 55%, var(--surface)); background: var(--on); box-shadow: -16px 0 0 var(--on), 16px 0 0 var(--on); }
+  .ver { display: flex; align-items: baseline; gap: 12px; }
+  .ver b { display: inline-block; padding: 1px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-text); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
   li.is-major .ver b { background: var(--accent); color: var(--accent-ink); }
-  .ver time { display: block; margin-top: 3px; color: var(--muted); font-size: 12.5px; }
-  .note { flex: 1; min-width: 0; font-size: 15.5px; }
+  .ver time { color: var(--muted); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  .note { min-width: 0; line-height: 1.7; }
   .note p { margin: 0; }
   html:not([data-lang="en"]) [lang="en"], html[data-lang="en"] .note [lang="ko"] { display: none; }
-  .key { margin: 12px 2px 0; color: var(--muted); font-size: 13px; }
-  .key b { display: inline-block; padding: 0 8px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 12px; }
-  @media (max-width: 520px) { li { flex-direction: column; gap: 6px; } .ver { display: flex; align-items: baseline; gap: 10px; width: auto; } .ver time { margin: 0; } }
+  .key { margin: 16px 0 0; color: var(--muted); font-size: 13.5px; }
+  .key b { display: inline-block; padding: 0 9px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 12.5px; }
+  @media (max-width: 860px) { .rows > li { display: block; padding: 18px 0; } .ver { margin-bottom: 8px; } }
 </style>
 </head>
 <body>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="home.html" aria-label="척척 ChuckChuck"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b7bff"/><stop offset="1" stop-color="#2742c8"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#lg)"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="46"><path d="M96 268l66 66 122-146" stroke="#c9d4ff" stroke-opacity=".75"/><path d="M212 268l66 66 138-164" stroke="#fff"/></g></svg><span data-en="ChuckChuck">척척</span></a>
-    <a class="link opt" href="home.html" data-en="Home">홈</a>
+    <a class="brand" href="home.html" aria-label="척척 ChuckChuck"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b7bff"/><stop offset="1" stop-color="#2742c8"/></linearGradient><linearGradient id="lg-shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="lg-clip"><rect width="512" height="512" rx="116"/></clipPath></defs><rect width="512" height="512" rx="116" fill="url(#lg)"/><ellipse cx="256" cy="-40" rx="420" ry="300" fill="url(#lg-shine)" clip-path="url(#lg-clip)"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="46"><path d="M212 282l66 66 138-164" stroke="#0b1a4d" stroke-opacity=".22"/><path d="M96 268l66 66 122-146" stroke="#c9d4ff" stroke-opacity=".75"/><path d="M212 268l66 66 138-164" stroke="#fff"/></g></svg><span data-en="ChuckChuck">척척</span></a>
+    <a class="link sec" href="home.html#overview" data-en="Overview">소개</a>
+    <a class="link sec" href="home.html#features" data-en="Features">기능</a>
+    <a class="link sec" href="home.html#how" data-en="How it works">쓰는 법</a>
+    <a class="link sec" href="home.html#plans" data-en="Plans">요금제</a>
+    <a class="link sec" href="home.html#contact" data-en="Contact">문의</a>
+    <span class="sep"></span>
     <a class="link opt" href="board.html" data-en="Notices">공지사항</a>
     <a class="link opt is-on" href="changelog.html" data-en="Updates">업데이트 내역</a>
     <button type="button" class="lang" id="lang" aria-label="Language">EN</button>
     <a class="cta" href="./" data-en="Open ChuckChuck">척척 열기</a>
   </div>
 </header>
-<main>
-<div class="wrap narrow">
+<main class="page">
+<div class="wrap">
+  <p class="eyebrow" data-en="Release notes">버전 기록</p>
   <h1 class="page-title"><span data-en="Updates">업데이트 내역</span><small data-en="What changed in each version, newest first">판마다 바뀐 점, 새 판부터</small></h1>
-  <ol id="list">
+  <ol class="rows" id="list">
 <li id="v3.8.6"><div class="ver"><b>3.8.6</b><time datetime="2026-12-22">2026-12-22</time></div><div class="note"><p lang="ko">가입할 때 비밀번호가 규칙(영문 대문자·숫자·특수문자)에 맞지 않으면 &quot;진행하지 못했어요&quot;라고만 나오던 문제를 고쳤어요. 이제 가입 화면에 비밀번호 규칙이 미리 보이고, 맞지 않으면 무엇이 빠졌는지 알려 줘요.</p><p lang="en">Fixed sign-up showing only &quot;That didn't work&quot; when the password didn't meet the rules (uppercase letter, number, symbol). The sign-up screen now shows the password rules up front and tells you what is missing.</p></div></li>
 <li id="v3.8.5"><div class="ver"><b>3.8.5</b><time datetime="2026-12-21">2026-12-21</time></div><div class="note"><p lang="ko">이용권 코드로 켠 요금제가 이제 기한 없이 이어져요(요금제 화면에 끝나는 날짜가 보이지 않아요). 공지 게시판의 글에 굵은 글씨·색·목록·링크 같은 서식을 넣을 수 있게 됐어요.</p><p lang="en">Plans turned on with a code now stay on with no end date (the plan screen no longer shows an expiry date). Posts on the notice board can now use formatting such as bold, color, lists and links.</p></div></li>
 <li id="v3.8.4"><div class="ver"><b>3.8.4</b><time datetime="2026-12-21">2026-12-21</time></div><div class="note"><p lang="ko">캘린더로 내보낸 일정이 몇 시간씩 밀려 보이던 문제를 고쳤어요. 시간대가 다른 기기에서 척척을 열면 그 기기의 시간대로 일정을 다시 올려서 생긴 일이에요. 이제 일정의 시간대를 정해 두고 어느 기기에서든 같은 시각으로 내보내요. 설정 → 캘린더 구독에서 시간대를 확인하고 바꿀 수 있어요.</p><p lang="en">Fixed exported calendar events showing up hours off. Opening ChuckChuck on a device in a different time zone re-uploaded your events in that device's time zone. Events now use one saved time zone no matter which device uploads them. You can check and change it in Settings → Calendar subscription.</p></div></li>
