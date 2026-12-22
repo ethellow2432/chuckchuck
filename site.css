@@ -1,6 +1,7 @@
 /* 척척 홈페이지 공통 스타일. pages/의 모든 페이지가 이 파일을 쓴다.
    색·글꼴은 앱(src/styles.css :root)과 같은 이름·같은 값이다. 앱의 값을 바꾸면 여기도 같이 바꾼다.
-   페이지마다 다른 것(홈의 첫 화면, 게시판의 글 목록 등)만 그 페이지의 <style>에 둔다. */
+   모습은 홈페이지(home.html)가 기준이다: 흰 바탕, 넓은 칸의 왼쪽에 맞춘 글, 제목 위 꼬리표와 큰 제목, 검은 줄 아래 선으로 나눈 내용, 납작한 파란 단추.
+   페이지마다 다른 것(홈의 움직이는 앱 화면, 게시판의 글 목록 등)만 그 페이지의 <style>에 둔다. */
 :root {
   color-scheme: light dark;
   --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
@@ -24,8 +25,9 @@
   --danger-soft: #fdebe9;
   --shadow: 0 1px 2px rgba(21, 25, 34, 0.06), 0 10px 28px rgba(21, 25, 34, 0.1);
 
-  /* 홈페이지에만 있는 것: 로고와 같은 파란 그라데이션, 떠 있는 카드의 그림자 */
+  /* 홈페이지에만 있는 것: 로고와 같은 파란 그라데이션, 제목의 한 구절에 입히는 색(.hl), 떠 있는 카드의 그림자 */
   --grad: linear-gradient(135deg, #5b7bff, #2742c8);
+  --hl: linear-gradient(120deg, #5b7bff, #2742c8);
   --shadow-lift: 0 24px 48px -28px rgba(24, 39, 110, 0.35);
 
   /* 모서리 4단계, 글자 크기 6단계 */
@@ -61,19 +63,20 @@
     --danger-soft: #3a1917;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.5);
     --shadow-lift: 0 24px 48px -28px rgba(0, 0, 0, 0.7);
+    --hl: linear-gradient(120deg, #a9b9ff, #7f97ff);
   }
 }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; font-family: var(--font); font-size: var(--t-m); line-height: 1.65; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: anywhere; }
+body { margin: 0; font-family: var(--font); font-size: var(--t-m); line-height: 1.65; background: var(--surface); color: var(--ink); -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: anywhere; }
 a { color: var(--accent-text); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-.wrap.narrow { max-width: 860px; }
+.wrap { width: 100%; max-width: clamp(1200px, 62vw, 1440px); margin: 0 auto; padding: 0 32px; } /* 아주 넓은 화면에서는 조금 더 넓게 쓴다 */
+@media (max-width: 860px) { .wrap { padding: 0 20px; } }
 
-/* 위쪽 메뉴: 모든 페이지가 같다 (로고 · 메뉴 · 언어 · 척척 열기) */
-.nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
+/* 위쪽 메뉴: 모든 페이지가 같다 (로고 · 홈페이지의 칸들 · 공지사항 · 업데이트 내역 · 언어 · 척척 열기) */
+.nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
 .nav .wrap { display: flex; align-items: center; gap: 4px; height: var(--nav-h); }
 .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; color: var(--ink); font-size: 18px; font-weight: 800; letter-spacing: -0.02em; text-decoration: none; }
 .brand svg { width: 28px; height: 28px; border-radius: 7px; }
@@ -82,60 +85,92 @@ a { color: var(--accent-text); }
 .nav .sep { width: 1px; height: 18px; margin: 0 4px; background: var(--line); }
 .lang { margin: 0 4px; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--r-s); background: none; color: var(--ink-2); font: inherit; font-size: var(--t-xs); font-weight: 700; line-height: 1.4; text-decoration: none; white-space: nowrap; cursor: pointer; }
 .lang:hover { border-color: var(--accent); color: var(--accent-text); }
+@media (max-width: 860px) { .nav a.link.sec, .nav .sep { display: none; } }
+@media (max-width: 1100px) { html:not([lang="ko"]) .nav a.link.sec, html:not([lang="ko"]) .nav .sep { display: none; } } /* 영어 메뉴는 더 길어서 일찍 접는다 */
 @media (max-width: 640px) { .nav a.link.opt { display: none; } }
 @media (max-width: 380px) { .brand span { display: none; } }
+/* 맨 위에서는 메뉴 아래 줄이 보이지 않고, 내려가면 나타난다 (홈페이지는 스크립트가 .is-stuck으로 같은 일을 한다) */
+@supports (animation-timeline: scroll()) {
+  .nav:not(.is-stuck) { border-bottom-color: transparent; animation: nav-line linear both; animation-timeline: scroll(); animation-range: 0 24px; }
+  @keyframes nav-line { to { border-bottom-color: var(--line); } }
+}
 
 /* 단추 */
-.cta { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: var(--r-m); background: var(--grad); color: #fff; font-size: var(--t-s); font-weight: 700; text-decoration: none; white-space: nowrap; box-shadow: 0 10px 22px -12px rgba(39, 66, 200, 0.8); transition: transform 0.15s, box-shadow 0.15s; }
-.cta:hover { transform: translateY(-1px); box-shadow: 0 14px 26px -12px rgba(39, 66, 200, 0.9); }
+.cta { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-size: var(--t-s); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.cta:hover { filter: brightness(1.08); }
 .cta.big { padding: 14px 26px; font-size: 16.5px; }
-.ghost { display: inline-flex; align-items: center; padding: 13px 20px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); color: var(--ink); font-size: 15.5px; font-weight: 700; text-decoration: none; }
+.ghost { display: inline-flex; align-items: center; padding: 13px 20px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); font-size: 15.5px; font-weight: 700; text-decoration: none; }
 .ghost:hover { border-color: var(--accent); color: var(--accent-text); }
-.btn { padding: 9px 15px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--t-s); font-weight: 700; white-space: nowrap; cursor: pointer; }
+.btn { padding: 9px 15px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: var(--t-s); font-weight: 700; white-space: nowrap; cursor: pointer; }
 .btn:hover { border-color: var(--accent); color: var(--accent-text); }
 .btn.primary { border-color: transparent; background: var(--accent); color: var(--accent-ink); }
 .btn.primary:hover { color: var(--accent-ink); filter: brightness(1.08); }
 .btn:disabled { opacity: 0.5; cursor: default; }
-input, select, textarea { padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; }
+input, select, textarea { padding: 9px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; }
 input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 
-/* 안쪽 페이지의 제목 (게시판, 업데이트 내역) */
-.page-title { margin: 0; font-size: var(--t-xl); font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
-.page-title small { display: block; margin-top: 4px; color: var(--ink-2); font-size: var(--t-s); font-weight: 400; letter-spacing: 0; }
+/* 제목: 검정 그대로 두고, 파랑은 정해진 자리에만 쓴다 (제목 위 꼬리표 .eyebrow, 제목의 한 구절 .hl) */
+.eyebrow { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; color: var(--accent-text); font-size: 15px; font-weight: 700; letter-spacing: -.01em; line-height: 1.4; white-space: nowrap; }
+.eyebrow::before { content: ""; flex: none; width: 18px; height: 2px; border-radius: 2px; background: var(--accent); }
+@media (max-width: 860px) { .eyebrow { margin-bottom: 8px; font-size: 14px; } }
+.hl { background: var(--hl); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+@media (forced-colors: active) { .hl { background: none; color: inherit; -webkit-text-fill-color: currentColor; } }
 
-/* 글로 된 페이지 (소개, 약관, 방침, 계정 삭제, 404): 흰 종이 한 장에 담는다 */
-main.doc { max-width: 800px; margin: 0 auto; padding: 32px 20px 0; }
-.doc article { padding: 40px 40px 44px; border: 1px solid var(--line); border-radius: var(--r-xl); background: var(--surface); line-height: 1.75; }
-.doc h1 { margin: 0 0 6px; font-size: var(--t-xl); font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
-.doc h1 small { margin-left: 6px; color: var(--muted); font-size: 17px; font-weight: 500; letter-spacing: 0; }
-.doc h2 { margin: 40px 0 8px; padding-top: 24px; border-top: 1px solid var(--line); font-size: var(--t-l); font-weight: 700; letter-spacing: -0.02em; }
-.doc h3 { margin: 22px 0 6px; font-size: var(--t-m); font-weight: 700; }
+/* 안쪽 페이지 (홈페이지가 아닌 모든 페이지, main.page): 홈페이지의 한 화면과 같은 짜임이다.
+   꼬리표 → 큰 제목 → 검은 줄 → 선으로 나눈 내용. 내용이 짧아도 아래쪽 안내는 화면 맨 아래에 놓인다. */
+body:has(> main.page) { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+main.page { flex: 1 0 auto; width: 100%; padding-top: clamp(40px, 8vh, 80px); }
+main.page > .wrap { position: relative; }
+/* 바탕의 점무늬·파란 빛은 홈페이지 첫 화면의 것과 같다. 화면이 아니라 내용 칸의 오른쪽 위에 매단다(큰 화면에서도 제목 옆에 온다) */
+main.page > .wrap::before { content: ""; position: absolute; z-index: -1; top: calc(-1 * (var(--nav-h) + clamp(40px, 8vh, 80px))); right: 0; width: min(760px, 72%); height: 440px; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%), radial-gradient(var(--line-strong) 1px, transparent 1.6px) 50% 50% / 24px 24px; -webkit-mask-image: radial-gradient(closest-side, #000 26%, transparent 96%); mask-image: radial-gradient(closest-side, #000 26%, transparent 96%); pointer-events: none; }
+@media (max-width: 860px) { main.page > .wrap::before { width: 80%; height: 320px; } }
+.page h1 { margin: 0; font-size: clamp(30px, 3.5vw, 46px); font-weight: 700; letter-spacing: -.035em; line-height: 1.2; }
+.page .lead, .page-title small { display: block; max-width: 34em; margin: 14px 0 0; color: var(--ink-2); font-size: clamp(16px, 1.4vw, 19px); font-weight: 400; letter-spacing: 0; line-height: 1.65; }
+.page .lead b { color: var(--ink); font-weight: 700; }
+.page .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 26px 0 0; }
+/* 검은 줄 아래 선으로 나눈 목록 (게시판, 업데이트 내역) */
+.rows { margin: clamp(26px, 5vh, 44px) 0 0; padding: 0; border-top: 1px solid var(--ink); list-style: none; }
+.rows > li { border-bottom: 1px solid var(--line); }
+
+/* 글로 된 페이지 (소개, 약관, 방침, 계정 삭제, 404; main.page.doc): 제목 아래 검은 줄부터 항목마다 선으로 나눈다.
+   넓은 화면에서는 항목 제목(h2)이 왼쪽 칸에, 그 내용이 오른쪽 칸에 온다. 본문은 묶는 요소 없이 h1·h2·p·ul이 차례로 놓여 있으므로
+   h2는 첫 칸에, h2 뒤의 것은 모두 둘째 칸에 놓는다(h2와 바로 다음 것이 같은 줄에 온다). */
+.doc article { line-height: 1.75; }
+.doc h1 small { margin-left: 8px; color: var(--muted); font-size: .5em; font-weight: 500; letter-spacing: 0; }
+.doc article > * { max-width: 46em; }
+.doc h2 { margin: 34px 0 10px; padding-top: 28px; border-top: 1px solid var(--line); font-size: var(--t-l); font-weight: 700; letter-spacing: -.02em; line-height: 1.45; }
+.doc h2:first-of-type { margin-top: clamp(26px, 5vh, 44px); border-top-color: var(--ink); }
+.doc article > h2, .doc article > h2 ~ * { max-width: none; }
+.doc h3 { margin: 26px 0 6px; font-size: var(--t-m); font-weight: 700; }
 .doc p, .doc li { font-size: var(--t-m); }
 .doc p { margin: 10px 0; }
 .doc ul, .doc ol { margin: 10px 0; padding-left: 22px; }
 .doc li + li { margin-top: 4px; }
-.doc .lead { margin: 0 0 22px; color: var(--ink-2); font-size: var(--t-l); }
 .doc .date { margin: 2px 0; color: var(--muted); font-size: var(--t-s); }
+.doc h1 + .date { margin-top: 14px; }
+.doc .date + p:not(.date) { margin-top: 18px; color: var(--ink-2); }
+.doc h1 + p:not([class]) { margin-top: 14px; color: var(--ink-2); }
 .doc .table { overflow-x: auto; }
-.doc table { width: 100%; margin: 10px 0; border-collapse: collapse; font-size: 15px; }
-.doc th, .doc td { padding: 8px 11px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
-.doc th { background: var(--sunken); font-weight: 700; }
+.doc table { width: 100%; margin: 14px 0; border-collapse: separate; border-spacing: 0; border-top: 1px solid var(--line-strong); font-size: 15px; line-height: 1.6; }
+.doc th, .doc td { padding: 10px 16px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.doc th { color: var(--ink-2); font-size: var(--t-s); font-weight: 700; }
 .doc [lang="en"]:is(p, h2) { color: var(--ink-2); }
 html[lang="en"] .doc [lang="en"] { color: inherit; }
-.doc.center article { padding: 64px 28px; text-align: center; }
-@media (max-width: 640px) {
-  main.doc { padding: 16px 12px 0; }
-  .doc article { padding: 26px 20px 30px; border-radius: var(--r-l); }
-  .doc h1 { font-size: 26px; }
-  .page-title { font-size: 26px; }
+@media (min-width: 861px) {
+  .doc article { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 760px); align-items: start; }
+  .doc article > * { grid-column: 1 / -1; }
+  .doc article > h2 ~ * { grid-column: 2; }
+  .doc article > h2 { grid-column: 1; margin-bottom: 0; padding-right: 32px; }
+  .doc article > h2 + * { margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .doc article > h2:first-of-type + * { margin-top: clamp(26px, 5vh, 44px); border-top-color: var(--ink); }
+  .doc article > h2 + table { padding-top: 22px; }
 }
 
 /* 아래쪽 안내: 모든 페이지가 같다 */
-.site-foot { width: 100%; margin-top: 56px; padding-bottom: 48px; color: var(--muted); font-size: var(--t-xs); text-align: center; }
+.site-foot { width: 100%; margin-top: clamp(56px, 10vh, 96px); padding: 22px 0 26px; border-top: 1px solid var(--line); color: var(--muted); font-size: var(--t-xs); text-align: center; }
 .site-foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-bottom: 10px; font-size: var(--t-s); }
 .site-foot a { color: var(--ink-2); text-decoration: none; }
 .site-foot a:hover { color: var(--accent-text); text-decoration: underline; }
 .site-foot p { margin: 0; }
 
-@media (prefers-reduced-motion: reduce) { .cta { transition: none; } }
-@media print { .nav, .site-foot { display: none; } body { background: #fff; } .doc article { border: 0; padding: 0; } }
+@media print { .nav, .site-foot, main.page > .wrap::before { display: none; } body { background: #fff; } main.page { padding-top: 0; } }
