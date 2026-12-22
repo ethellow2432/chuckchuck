@@ -30,7 +30,7 @@
   html.is-gliding { scroll-snap-type: none !important; scroll-behavior: auto; } /* 한 화면 넘기는 동안은 스크립트가 천천히 옮긴다 */
   body { background: var(--surface); }
   a { color: inherit; }
-  .wrap { width: 100%; max-width: 1200px; padding: 0 32px; }
+  .wrap { width: 100%; max-width: clamp(1200px, 62vw, 1440px); padding: 0 32px; } /* 아주 넓은 화면에서는 조금 더 넓게 쓴다 */
   .nav { position: fixed; top: 0; right: 0; left: 0; border-bottom-color: transparent; background: color-mix(in srgb, var(--surface) 88%, transparent); transition: border-color .2s; }
   .nav.is-stuck { border-bottom-color: var(--line); }
   @media (max-width: 860px) { .nav a.link.sec, .nav .sep { display: none; } }
@@ -71,14 +71,26 @@
   .eyebrow::before { content: ""; flex: none; width: 18px; height: 2px; border-radius: 2px; background: var(--accent); }
 
   /* 움직이는 앱 화면에 함께 쓰는 조각: 그룹 카드의 할 일 한 줄, 채팅창 */
-  .g { padding: .75em .9em .35em; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .g { padding: .75em .9em .35em; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); transition: opacity .35s, border-color .35s, box-shadow .35s; }
   .g-h { display: flex; align-items: center; gap: .6em; margin-bottom: .2em; font-size: 1.04em; font-weight: 700; white-space: nowrap; }
   .g-h i { flex: none; width: .62em; height: .62em; border-radius: 50%; background: var(--c); }
+  .g-h span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  /* 그룹에 든 할 일의 수. 새로 들어오면 숫자가 바뀐다 */
+  .n { display: inline-block; margin-left: auto; padding-left: .5em; color: var(--muted); font-size: .85em; font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .n.is-tick { animation: tick .6s cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes tick { from { color: var(--c); opacity: 0; transform: translateY(-.7em) scale(1.5); } 60% { color: var(--c); } }
+  /* 정리되는 순간: 들어갈 그룹만 또렷하게 두고(그 그룹의 색 테두리) 나머지는 흐리게 한다 */
+  .is-sorting .g:not(.is-hit), .is-sorting .gbar span:not(.is-hit) { opacity: .42; }
+  .g.is-hit, .gbar span.is-hit { border-color: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 18%, transparent); }
   .t { display: grid; grid-template-columns: 1.2em minmax(0, 1fr); gap: .65em; padding: .38em 0; border-radius: 6px; }
   .t .ck { position: relative; width: 1.15em; height: 1.15em; margin-top: .1em; border: 1.5px solid var(--line-strong); border-radius: 50%; transition: background .3s, border-color .3s; }
   .t b { display: block; overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; transition: color .3s; }
   .t small { display: block; overflow: hidden; color: var(--muted); font-size: .88em; text-overflow: ellipsis; white-space: nowrap; }
-  .t.is-new { animation: drop .55s cubic-bezier(.2, .8, .2, 1) both, glow 2.4s .1s ease-out both; }
+  /* 새 할 일: 먼저 빈 자리가 열리고(.is-slot), 결과가 날아와 닿으면 글이 나타나며 잠깐 빛난다(.is-lit) */
+  .t > * { transition: opacity .25s; }
+  .t.is-new { animation: drop .5s cubic-bezier(.2, .8, .2, 1) both; }
+  .t.is-slot > * { opacity: 0; }
+  .t.is-lit { animation: glow 2.6s ease-out both; }
   .t.is-done .ck { border-color: var(--done); background: var(--done); }
   .t.is-done .ck::after { content: ""; position: absolute; left: 22%; top: 26%; width: 46%; height: 24%; border-bottom: 1.5px solid #fff; border-left: 1.5px solid #fff; transform: rotate(-45deg); }
   .t.is-done b { color: var(--muted); text-decoration: line-through; }
@@ -95,7 +107,11 @@
   .is-out .chat-log, .is-out .board { opacity: 0; }
   .msg { max-width: 90%; padding: .5em .85em; border-radius: 1.1em; animation: pop .35s cubic-bezier(.2, .8, .2, 1) both; }
   .msg.me { align-self: flex-end; border-bottom-right-radius: .35em; background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  /* 적은 말 가운데 척척이 읽어 낸 부분(날짜 등)에 표시가 켜진다 */
+  .msg mark { margin: 0 -.12em; padding: .08em .32em; border-radius: .5em; background: rgba(255, 255, 255, .28); color: inherit; animation: read .5s .4s both; }
+  @keyframes read { from { background: transparent; } }
   .msg.ai { align-self: flex-start; border: 1px solid var(--line); border-bottom-left-radius: .35em; background: var(--surface); }
+  .msg.ai b { color: var(--accent-text); font-weight: 700; }
   .msg.dots { display: flex; gap: .3em; padding: .75em .85em; }
   .msg.dots i { width: .42em; height: .42em; border-radius: 50%; background: var(--muted); animation: blink 1s infinite both; }
   .msg.dots i:nth-child(2) { animation-delay: .15s; }
@@ -105,9 +121,21 @@
   .res .tags { display: flex; align-items: center; gap: .5em; margin-bottom: .25em; font-size: .88em; font-weight: 700; white-space: nowrap; }
   .res .kind { color: var(--accent-text); }
   .res .kind.done { color: var(--done); }
-  .res .grp { overflow: hidden; padding: .08em .65em; border-radius: 999px; background: var(--accent-soft); color: var(--accent-text); text-overflow: ellipsis; }
-  .res b { display: block; font-weight: 700; }
-  .res small { color: var(--muted); font-size: .88em; }
+  .res .grp { display: flex; align-items: center; gap: .45em; min-width: 0; padding: .08em .7em .08em .55em; border-radius: 999px; background: color-mix(in srgb, var(--c, var(--accent)) 13%, var(--surface)); color: var(--ink); }
+  .res .grp::before { content: ""; flex: none; width: .55em; height: .55em; border-radius: 50%; background: var(--c, var(--accent)); }
+  .res .grp span { overflow: hidden; text-overflow: ellipsis; }
+  .res .ttl { display: block; font-weight: 700; }
+  .res small { display: block; color: var(--muted); font-size: .88em; }
+  /* 결과 카드는 그룹 → 제목 → 날짜 순서로 한 줄씩 나타난다. 날짜 줄에는 적은 말이 어떤 날짜로 읽혔는지 보인다 */
+  .res > * { animation: pop .4s cubic-bezier(.2, .8, .2, 1) both; }
+  .res > :nth-child(2) { animation-delay: .22s; }
+  .res > :nth-child(3) { animation-delay: .44s; }
+  .res .when { display: flex; align-items: baseline; gap: .55em; white-space: nowrap; }
+  .when .to, .fields .to { flex: none; color: var(--muted); font-weight: 400; }
+  .when b { margin-left: -.2em; padding: 0 .3em; border-radius: .4em; color: var(--accent-text); font-weight: 700; animation: glow 2s .8s ease-out both; }
+  /* 결과가 그룹으로 날아가는 조각 */
+  .fly { position: absolute; z-index: 5; display: flex; align-items: center; gap: .5em; max-width: 70%; margin: -.38em 0 0 -.85em; padding: .32em .85em; overflow: hidden; border: 1.5px solid var(--c, var(--accent)); border-radius: 999px; background: var(--surface); box-shadow: 0 12px 24px -10px rgba(21, 25, 34, .5); font-weight: 700; white-space: nowrap; pointer-events: none; transform-origin: 0 50%; }
+  .fly::before { content: ""; flex: none; width: .6em; height: .6em; border-radius: 50%; background: var(--c, var(--accent)); }
   .chat-in { display: flex; flex: none; align-items: center; gap: .6em; height: 3.1em; margin: .75em; padding: 0 .45em 0 .95em; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); transition: border-color .2s, box-shadow .2s; }
   .chat-in.has-text { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
   .typed { flex: 1; min-width: 0; overflow: hidden; font-weight: 500; white-space: nowrap; }
@@ -118,21 +146,44 @@
   .has-text .send { background: var(--accent); color: var(--accent-ink); }
 
   /* 1. 첫 화면: 왼쪽에 문구, 오른쪽에 움직이는 앱 화면. 한 줄을 적으면 정리되어 보드에 들어가는 모습이 되풀이된다 */
-  .s-hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(44% 54% at 76% 50%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 72%), radial-gradient(var(--line-strong) 1px, transparent 1.6px) 0 0 / 24px 24px; -webkit-mask-image: radial-gradient(72% 78% at 76% 50%, #000 22%, transparent 76%); mask-image: radial-gradient(72% 78% at 76% 50%, #000 22%, transparent 76%); pointer-events: none; }
   .s-hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 60px); align-items: center; }
+  .hero-txt { position: relative; z-index: 1; }
+  /* 점무늬와 옅은 파란 빛은 화면이 아니라 앱 화면에 매단다. 그래야 화면이 넓든 좁든 앱 화면이 늘 무늬의 한가운데에 온다 */
+  .hero-demo { position: relative; container-type: inline-size; }
+  .hero-demo::before { content: ""; position: absolute; top: 50%; left: 50%; width: 270%; height: 250%; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 10%, transparent), transparent 60%), radial-gradient(var(--line-strong) 1px, transparent 1.6px) 50% 50% / 24px 24px; -webkit-mask-image: radial-gradient(closest-side, #000 26%, transparent 96%); mask-image: radial-gradient(closest-side, #000 26%, transparent 96%); pointer-events: none; translate: -50% -50%; }
   .s-hero h1 { font-size: clamp(34px, 4vw, 52px); line-height: 1.18; }
   .s-hero .lead { margin-top: 22px; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
   .hero-note { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 16px 0 0; color: var(--ink-2); font-size: 14px; font-weight: 600; }
   .hero-note span { position: relative; padding-left: 19px; }
   .hero-note span::before { content: ""; position: absolute; left: 2px; top: .52em; width: 9px; height: 5px; border-bottom: 2px solid var(--ok); border-left: 2px solid var(--ok); transform: rotate(-45deg); }
-  .app { display: flex; flex-direction: column; height: clamp(380px, 60vh, 468px); overflow: hidden; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--bg); box-shadow: 0 1px 2px rgba(21, 25, 34, .06), 0 32px 64px -32px rgba(21, 25, 34, .38), 0 70px 120px -70px color-mix(in srgb, var(--accent) 55%, transparent); font-size: 13px; line-height: 1.42; text-align: left; }
-  .app-bar { display: flex; flex: none; align-items: center; gap: 6px; height: 34px; padding: 0 13px; border-bottom: 1px solid var(--line); background: var(--surface); }
-  .app-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); }
-  .app-bar span { margin: 0 auto; padding: 3px 30px; border-radius: 6px; background: var(--sunken); color: var(--muted); font-size: 11.5px; transform: translateX(-20px); }
+  /* 앱 화면의 크기는 글자 크기 하나로 정한다(높이 36em). 글자 크기는 칸의 너비와 화면 높이 가운데 작은 쪽을 따르므로 어느 화면에서도 통째로 들어간다 */
+  .app { position: relative; display: flex; flex-direction: column; height: 36em; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--bg); box-shadow: 0 1px 2px rgba(21, 25, 34, .06), 0 32px 64px -32px rgba(21, 25, 34, .38), 0 70px 120px -70px color-mix(in srgb, var(--accent) 55%, transparent); font-size: 13px; font-size: clamp(11px, min(2.17cqw, 1.67vh), 15.5px); line-height: 1.42; text-align: left; }
+  .app-bar { display: flex; flex: none; align-items: center; gap: .45em; height: 2.6em; padding: 0 1em; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .app-bar i { width: .7em; height: .7em; border-radius: 50%; background: var(--line-strong); }
+  .app-bar span { margin: 0 auto; padding: .25em 2.6em; border-radius: 6px; background: var(--sunken); color: var(--muted); font-size: .88em; transform: translateX(-1.6em); }
   .app-body { display: grid; flex: 1; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); min-height: 0; }
-  .board { display: flex; flex-direction: column; gap: 10px; min-height: 0; padding: 12px; overflow: hidden; transition: opacity .35s; }
+  .board { display: flex; flex-direction: column; gap: .75em; min-height: 0; padding: .95em; overflow: hidden; transition: opacity .35s; }
+  /* 보드의 할 일은 한 줄로: 왼쪽에 제목, 오른쪽에 날짜 */
+  .board .t, .bins .t { align-items: center; padding: .34em .3em; margin: 0 -.3em; }
+  .board .t .ck, .bins .t .ck { margin-top: 0; }
+  .board .t > div, .bins .t > div { display: flex; align-items: baseline; justify-content: space-between; gap: .8em; min-width: 0; }
+  .board .t b, .bins .t b { min-width: 0; }
+  .board .t small, .bins .t small { flex: none; }
   .app .chat { border-left: 1px solid var(--line); }
+  /* 앱 화면 아래의 한 줄: 같은 금요일을 다르게 적은 세 가지 말. 그 줄이 읽힐 때마다 하나씩 켜진다. 글자를 맞춰 보는 것이 아니라 맥락을 읽는다는 것을 적어 둔다(사용자가 정함).
+     앱 화면의 자리(점무늬의 한가운데)를 밀지 않게 칸 밖 아래에 띄운다 */
+  .hero-cap { position: absolute; top: 100%; right: 0; left: 0; display: flex; align-items: center; justify-content: center; gap: 7px; margin: 18px 0 0; color: var(--muted); font-size: 13.5px; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+  .hero-cap .said { padding: 3px 11px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--ink-2); transition: border-color .3s, background .3s, color .3s; }
+  .hero-cap .said.is-on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
+  .hero-cap b { color: var(--ink-2); font-weight: 700; transition: color .3s; }
+  .hero-cap.is-all b { color: var(--accent-text); }
+  /* 휴대폰에서는 보드 대신 채팅창 위에 그룹 이름을 한 줄로 보여 준다 (정리된 할 일이 어느 그룹으로 가는지 보이게) */
+  .gbar { display: none; flex: none; gap: .45em; padding: .55em .8em; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .gbar span { display: flex; align-items: center; gap: .42em; min-width: 0; padding: .2em .7em .2em .6em; border: 1px solid var(--line); border-radius: 999px; font-size: .9em; font-weight: 600; white-space: nowrap; transition: opacity .35s, border-color .35s, box-shadow .35s; }
+  .gbar i { flex: none; width: .58em; height: .58em; border-radius: 50%; background: var(--c); }
+  .gbar b { min-width: 0; overflow: hidden; font-weight: 600; text-overflow: ellipsis; }
+  .gbar .n { padding-left: .1em; }
 
   /* 2. 소개: 흩어진 메모(포스트잇)가 그룹별 할 일로 정리되는 장면 */
   .s-overview .wrap { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 76px); align-items: center; }
@@ -166,6 +217,10 @@
   .viz svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .chip { padding: 5px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
   .chip.on { border-color: transparent; background: var(--accent); color: var(--accent-ink); }
+  .chip.say { min-width: 8.3em; text-align: center; } /* 적은 말이 바뀌어도 칸 너비는 그대로 */
+  .chip.is-swap { animation: pop .4s cubic-bezier(.2, .8, .2, 1) both; }
+  .chip.on.is-swap { animation: nudge .5s .1s cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes nudge { 40% { transform: scale(1.07); } }
   .viz .to { color: var(--muted); }
   .v-week { gap: 0; justify-content: space-between; padding: 0 10px; }
   .v-week span { display: grid; gap: 3px; width: 30px; padding: 5px 0 6px; border-radius: 8px; color: var(--muted); font-size: 11px; text-align: center; justify-items: center; }
@@ -233,18 +288,31 @@
   .stage::before { content: ""; position: absolute; inset: 0; background: radial-gradient(50% 54% at 50% 50%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 72%), radial-gradient(var(--line-strong) 1px, transparent 1.6px) 0 0 / 24px 24px; -webkit-mask-image: radial-gradient(62% 64% at 50% 50%, #000 30%, transparent 78%); mask-image: radial-gradient(62% 64% at 50% 50%, #000 30%, transparent 78%); pointer-events: none; }
   .win { position: relative; width: min(100%, var(--w, 27em)); max-height: 100%; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 16px; background: var(--surface); box-shadow: 0 1px 2px rgba(21, 25, 34, .06), 0 28px 56px -30px rgba(21, 25, 34, .4), 0 60px 100px -64px color-mix(in srgb, var(--accent) 55%, transparent); }
   .win.chat { height: min(100%, 27em); }
-  /* 02 정리: 적은 한 줄에서 그룹·제목·날짜가 하나씩 잡힌다 */
-  .sort { display: grid; gap: .85em; padding: 1.2em; }
+  /* 02 정리: 적은 한 줄의 말이 하나씩 그룹·제목·날짜로 읽히고(적은 말 → 정리된 결과), 그 할 일이 세 그룹 가운데 알맞은 곳에 들어간다 */
+  .sort { --w: 29em; display: grid; gap: .8em; padding: 1.15em; }
   .sort .msg { justify-self: end; animation: none; }
-  .fields { display: grid; gap: .45em; margin: 0; }
-  .fields div { display: grid; grid-template-columns: 3.6em minmax(0, 1fr); align-items: center; gap: .8em; padding: .55em .8em; border: 1px solid var(--line); border-radius: 10px; }
+  .fields { display: grid; gap: .4em; margin: 0; }
+  .fields div { display: grid; grid-template-columns: 2.6em minmax(0, 1fr); align-items: center; gap: .7em; padding: .5em .8em; border: 1px solid var(--line); border-radius: 10px; }
   .fields dt { color: var(--muted); font-size: .9em; font-weight: 600; }
-  .fields dd { margin: 0; overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
-  .fields dd span { padding: .1em .7em; border-radius: 999px; background: var(--accent-soft); color: var(--accent-text); }
-  .sort .g { background: var(--pane); }
-  .is-live .fields div { animation: pop .45s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.5s + var(--i) * .6s); }
-  .is-live .sort .g { animation: pop .5s 2.4s cubic-bezier(.2, .8, .2, 1) both; }
-  .is-live .sort .t.hot { animation: glow 2.6s 2.8s ease-out both; }
+  .fields dd { display: flex; align-items: center; gap: .6em; min-width: 0; margin: 0; white-space: nowrap; }
+  .fields q { flex: none; width: 5em; color: var(--ink-2); font-size: .94em; }
+  html[lang="en"] .fields q { width: 7.3em; }
+  .fields dd b { min-width: 0; overflow: hidden; font-weight: 700; text-overflow: ellipsis; }
+  .fields .pick { display: flex; align-items: center; gap: .45em; padding: .1em .75em .1em .6em; border-radius: 999px; background: color-mix(in srgb, var(--c) 13%, var(--surface)); }
+  .fields .pick::before { content: ""; flex: none; width: .58em; height: .58em; border-radius: 50%; background: var(--c); }
+  .bins { display: grid; gap: .4em; }
+  .bins .g { padding: .5em .85em; }
+  .bins .g-h { margin: 0; font-size: 1em; }
+  .bins .g:not(.is-hit) { opacity: .5; }
+  .is-live .sort mark { animation: read .5s both; animation-delay: calc(.5s + var(--i) * .8s); }
+  .is-live .fields div { animation: pop .45s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.6s + var(--i) * .8s); }
+  .is-live .bins { animation: pop .5s 3.1s cubic-bezier(.2, .8, .2, 1) both; }
+  .is-live .bins .g:not(.is-hit) { animation: dim .5s 3.9s both; }
+  .is-live .bins .g.is-hit { animation: hit .5s 3.9s both; }
+  .is-live .bins .t.hot { animation: drop .5s 4.1s cubic-bezier(.2, .8, .2, 1) both, glow 2.8s 4.5s ease-out both; }
+  .is-live .bins .is-hit .n { animation: tick .6s 4.5s cubic-bezier(.2, .8, .2, 1) both; }
+  @keyframes dim { from { opacity: 1; } }
+  @keyframes hit { from { border-color: var(--line); box-shadow: 0 0 0 0 transparent; } }
   /* 03 일정: 달력에 줄이 생기고, 때가 되면 알림이 온다 */
   .cal { --w: 31em; padding: 1.1em 1.1em .9em; }
   .cal-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: .7em; font-size: 1.12em; font-weight: 700; }
@@ -277,7 +345,9 @@
   .rep-b .ttl { margin-bottom: .3em; color: var(--ink); font-weight: 700; }
   .rep-b .sec { margin-top: .45em; color: var(--ink); font-weight: 700; }
   .rep-b .tag { color: var(--muted); font-size: .92em; font-weight: 600; }
+  .rep-b .hot { margin: 0 -.4em; padding: 0 .4em; border-radius: 6px; }
   .is-live .rep-b span { animation: pop .4s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.4s + var(--i) * .32s); }
+  .is-live .rep-b .hot { animation: pop .4s cubic-bezier(.2, .8, .2, 1) both, glow 2.8s ease-out both; animation-delay: calc(.4s + var(--i) * .32s), calc(.9s + var(--i) * .32s); } /* 방금 끝낸 일이 보고서에 들어간 줄 */
 
   /* 5. 요금제 */
   /* 다른 점: 보통의 할 일 앱에서 직접 하던 일과 나란히 놓는다. 오른쪽(척척) 줄만 파란 테두리 상자에 담는다 */
@@ -295,7 +365,7 @@
   .vs .count strong { color: var(--ink-2); font-size: clamp(38px, 4.6vw, 62px); font-weight: 800; line-height: 1.05; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
   .vs .new .count { color: var(--accent-text); }
   .vs .new .count strong { color: var(--accent); }
-  .tag { flex: none; padding: 3px 10px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--muted); font-size: 13px; font-style: normal; font-weight: 700; line-height: 1.4; white-space: nowrap; }
+  .vs .tag { flex: none; padding: 3px 10px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--muted); font-size: 13px; font-style: normal; font-weight: 700; line-height: 1.4; white-space: nowrap; }
   .new .tag { border-color: var(--ink); color: var(--ink); }
   .new .tag.auto { border-color: var(--accent); background: var(--accent); color: #fff; }
   .js .vs::before, .js .vs-row > * { transition: opacity .7s ease, transform .9s cubic-bezier(.2, .7, .2, 1), border-color .2s; transition-delay: calc(var(--i, 0) * 90ms + 80ms); }
@@ -351,17 +421,19 @@
     .dots { display: none; }
     /* 첫 화면: 문구 아래에 채팅창만 (적으면 정리된 결과가 나오는 모습) */
     .s-hero { justify-content: flex-start; }
-    .s-hero::before { -webkit-mask-image: radial-gradient(90% 50% at 50% 78%, #000 20%, transparent 78%); mask-image: radial-gradient(90% 50% at 50% 78%, #000 20%, transparent 78%); }
     .s-hero .wrap { flex: 1; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 22px; align-items: stretch; min-height: 0; text-align: center; }
     .s-hero .lead { margin: 14px auto 0; font-size: 16px; }
     .s-hero .eyebrow { justify-content: center; margin-bottom: 10px; }
     .eyebrow { margin-bottom: 8px; font-size: 14px; }
     .hero-actions { justify-content: center; margin-top: 20px; }
     .hero-note { justify-content: center; margin-top: 12px; font-size: 13px; }
-    .hero-demo { display: flex; min-height: 0; justify-content: center; }
-    .app { width: min(100%, 380px); height: auto; max-height: 350px; align-self: stretch; }
+    .hero-demo { display: flex; justify-self: center; width: min(100%, 380px); min-height: 0; max-height: 350px; }
+    .hero-demo::before { width: 300%; height: 230%; }
+    .app { flex: 1; min-width: 0; height: auto; font-size: 13px; }
+    .app-bar, .hero-cap { display: none; } /* 휴대폰에서는 브라우저 창틀 없이 앱 화면만 (아래 한 줄을 둘 자리도 없다) */
     .app-body { grid-template-columns: minmax(0, 1fr); }
     .board { display: none; }
+    .gbar { display: flex; }
     .app .chat { border-left: 0; }
     .s-overview .wrap { grid-template-columns: minmax(0, 1fr); gap: 18px; }
     .s-overview .lead { margin-top: 12px; font-size: 15.5px; line-height: 1.55; }
@@ -392,8 +464,9 @@
     .stage::before { -webkit-mask-image: radial-gradient(96% 62% at 50% 50%, #000 34%, transparent 80%); mask-image: radial-gradient(96% 62% at 50% 50%, #000 34%, transparent 80%); }
     .win.chat { height: min(100%, 24em); }
     .sort { gap: .6em; padding: .9em; }
-    .sort .t:not(.hot) { display: none; }
-    .fields div { padding: .42em .8em; }
+    .fields div { gap: .5em; padding: .42em .7em; }
+    .fields dd { gap: .45em; }
+    .cal-g i:nth-of-type(3) { display: none; }
     .cal { padding: .9em .9em .8em; }
     .cal-g span { height: 2.75em; }
     .stage .toast { top: auto; right: 22px; bottom: 22px; left: 22px; }
@@ -421,10 +494,15 @@
     .vs .count { flex-wrap: wrap; gap: 0 6px; font-size: 13.5px; }
     .vs .count span:first-child { flex-basis: 100%; }
     .vs .count strong { font-size: clamp(30px, 5vh, 38px); }
-    .tag { padding: 2px 8px; font-size: 12.5px; }
+    .vs .tag { padding: 2px 8px; font-size: 12.5px; }
     .ruled { display: flex; gap: 12px; margin: 22px -20px 0; padding: 4px 20px 14px; overflow-x: auto; border-top: 0; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .ruled::-webkit-scrollbar { display: none; }
     .ruled > *, .ruled > *:not(:nth-child(3n + 1)) { flex: 0 0 80%; padding: 22px 22px 26px; border: 1px solid var(--line); border-radius: 14px; scroll-snap-align: center; }
+  }
+  /* 태블릿을 세워 든 너비: 휴대폰과 같은 배치지만 앱 화면을 더 크게 보여 준다 */
+  @media (min-width: 600px) and (max-width: 860px) and (min-height: 800px) {
+    .hero-demo { width: min(100%, 540px); max-height: 480px; }
+    .app { font-size: 15px; }
   }
   /* 낮은 화면(노트북)에서는 조금 촘촘하게 */
   @media (min-width: 861px) and (max-height: 780px) {
@@ -458,7 +536,7 @@
     html { scroll-behavior: auto; }
     .js .rise, .js .vs::before, .js .vs-row > *, .note, .note *, .mess .grp, .mess .sum { transition: none; }
     .js .slide:not(.is-in) .rise, .js .slide:not(.is-in) .vs::before, .js .slide:not(.is-in) .vs-row > * { opacity: 1; transform: none; }
-    .msg, .res, .t.is-new, .typed::after, .msg.dots i { animation: none !important; }
+    .msg, .msg mark, .res, .res > *, .when b, .n, .chip, .t.is-new, .t.is-lit, .typed::after, .msg.dots i { animation: none !important; }
   }
 </style>
 </head>
@@ -519,27 +597,33 @@
       </div>
     </div>
     <div class="hero-demo rise" style="--i: 2">
-      <!-- 움직이는 앱 화면: 채팅창에 한 줄이 적히면 정리된 결과가 나오고, 왼쪽 그룹 카드에 들어간다 (아래 스크립트의 SAY) -->
-      <div class="app" id="app-demo" role="img" aria-label="척척 화면: 채팅창에 한 줄을 적으면 정리되어 그룹 카드에 들어간다" data-label-en="ChuckChuck: a line typed in the chat is organized and filed into a group card">
+      <!-- 움직이는 앱 화면: 채팅창에 한 줄이 빠르게 적히면 정리된 결과가 나오고, 그 결과가 알맞은 그룹으로 날아가 들어간다 (아래 스크립트의 SAY).
+           "금요일까지", "금욜", "금"처럼 다르게 적은 날짜가 모두 같은 날로 읽히는 것을 보여 준다 -->
+      <div class="app" id="app-demo" role="img" aria-label="척척 화면: 채팅창에 한 줄을 적으면 정리되어 알맞은 그룹에 들어간다. 금요일, 금욜, 금이라고 다르게 적어도 같은 날짜로 읽는다" data-label-en="ChuckChuck: a line typed in the chat is organized and filed into the right group. Friday, fri and this fri are all read as the same date">
         <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>chucknote.org</span></div>
         <div class="app-body" aria-hidden="true">
           <div class="board">
-            <div class="g" data-g="sales"><div class="g-h"><i style="--c: #3355e0"></i><span data-en="Sales · Daehan Corp">영업 · 대한상사</span></div>
+            <div class="g" data-g="sales" style="--c: #3355e0"><div class="g-h"><i></i><span data-en="Sales · Daehan Corp">영업 · 대한상사</span><em class="n">2</em></div>
               <div class="t" data-id="sample"><i class="ck"></i><div><b data-en="Ship samples to Daehan Corp">대한상사 샘플 발송</b><small data-en="12/16 (Wed) today">12/16 (수) 오늘</small></div></div>
-              <div class="t"><i class="ck"></i><div><b data-en="Confirm the Daehan delivery date">대한상사 납품 일정 확인</b><small data-en="12/17 (Thu) tomorrow">12/17 (목) 내일</small></div></div>
+              <div class="t"><i class="ck"></i><div><b data-en="Confirm the Daehan delivery date">대한상사 납품 일정 확인</b><small data-en="12/17 (Thu)">12/17 (목)</small></div></div>
             </div>
-            <div class="g" data-g="launch"><div class="g-h"><i style="--c: #7a4fd6"></i><span data-en="New product launch">신제품 출시</span></div>
+            <div class="g" data-g="launch" style="--c: #7a4fd6"><div class="g-h"><i></i><span data-en="New product launch">신제품 출시</span><em class="n">2</em></div>
               <div class="t"><i class="ck"></i><div><b data-en="Share the launch schedule">출시 일정표 공유</b><small data-en="12/18 (Fri)">12/18 (금)</small></div></div>
               <div class="t"><i class="ck"></i><div><b data-en="Review the promo copy draft">홍보 문구 시안 검토</b><small data-en="12/21 (Mon) 2 PM">12/21 (월) 오후 2시</small></div></div>
+            </div>
+            <div class="g" data-g="home" style="--c: #1f9d55"><div class="g-h"><i></i><span data-en="Home">집</span><em class="n">1</em></div>
+              <div class="t"><i class="ck"></i><div><b data-en="Pick up the dry cleaning">세탁소에서 옷 찾기</b><small data-en="12/17 (Thu)">12/17 (목)</small></div></div>
             </div>
           </div>
           <div class="chat">
             <div class="chat-h"><svg aria-hidden="true"><use href="#logo"/></svg><b data-en="ChuckChuck">척척</b><em data-en="ChuckChuck AI">척척 AI</em></div>
+            <div class="gbar"><span data-g="sales" style="--c: #3355e0"><i></i><b data-en="Sales · Daehan Corp">영업 · 대한상사</b><em class="n">2</em></span><span data-g="launch" style="--c: #7a4fd6"><i></i><b data-en="New product launch">신제품 출시</b><em class="n">2</em></span><span data-g="home" style="--c: #1f9d55"><i></i><b data-en="Home">집</b><em class="n">1</em></span></div>
             <div class="chat-log"></div>
             <div class="chat-in"><span class="typed" data-ph="할 일을 한 줄로 적어 보세요" data-ph-en="Type a to-do in one line"></span><span class="send">↑</span></div>
           </div>
         </div>
       </div>
+      <p class="hero-cap" id="hero-cap" aria-hidden="true"><span class="said" data-en="“by Friday”">"금요일까지"</span><span class="said" data-en="“fri”">"금욜"</span><span class="said" data-en="“this fri”">"금"</span><span>→</span><b data-en="it reads the context: all the same Friday">맥락을 읽어 모두 같은 금요일로 알아듣습니다</b></p>
     </div>
   </div>
 </section>
@@ -558,18 +642,19 @@
         <div class="point"><h3 data-en="Your record stays">기록이 남습니다</h3><p data-en="Finished work is kept as history by project, so “what happened with that one?” takes seconds.">끝낸 일은 과제별 이력으로 남아서 "그때 그 건"을 바로 찾을 수 있습니다.</p></div>
       </div>
     </div>
-    <!-- 흩어진 메모(포스트잇)가 그룹별 할 일로 정리되는 장면. 화면에 보이는 동안 되풀이된다 -->
+    <!-- 흩어진 메모(포스트잇)가 그룹별 할 일로 정리되는 장면. 화면에 보이는 동안 되풀이된다.
+         메모마다 날짜를 다르게 적어 둔다(금욜까지 · 오늘 · 담주 화 · 금 2시 · 18일 · 낼 · 목 3시). 정리된 쪽의 날짜는 모두 메모에 적힌 말에서 나온 것이다 -->
     <div class="mess rise" style="--i: 1" id="mess" role="img" aria-label="여기저기 붙여 둔 메모 일곱 장이 세 그룹의 할 일로 정리되는 모습" data-label-en="Seven scattered sticky notes being organized into to-dos in three groups">
       <div class="grp" style="--x: 0%; --y: 0%; --h: 56%; --c: #3355e0" aria-hidden="true"><i></i><span data-en="Sales · Daehan Corp">영업 · 대한상사</span></div>
       <div class="grp" style="--x: 53%; --y: 0%; --h: 42%; --c: #7a4fd6" aria-hidden="true"><i></i><span data-en="New product launch">신제품 출시</span></div>
       <div class="grp" style="--x: 53%; --y: 45.5%; --h: 42%; --c: #1f9d55" aria-hidden="true"><i></i><span data-en="Home">집</span></div>
       <div class="sum" aria-hidden="true"><span data-en="7 notes, sorted into 3 groups">메모 7장을 그룹 3개로 정리</span></div>
-      <div class="note" style="--c: var(--note-y); --x: 1%; --y: 3%; --r: -7deg; --tx: 2%; --ty: 12%; --d: 0.00s; --z: 2"><span class="raw" data-en="Daehan&#10;quote!!">대한상사&#10;견적!!</span><span class="clean"><i></i><b data-en="Send the quote to Daehan Corp">대한상사 견적서 송부</b><small data-en="12/18 (Fri)">12/18 (금)</small></span></div>
-      <div class="note" style="--c: var(--note-g); --x: 9%; --y: 38%; --r: 6deg; --tx: 2%; --ty: 26%; --d: 0.07s; --z: 4"><span class="raw" data-en="samples&#10;sent?">샘플&#10;보냈나?</span><span class="clean"><i></i><b data-en="Ship samples to Daehan Corp">대한상사 샘플 발송</b><small data-en="12/16 (Wed)">12/16 (수)</small></span></div>
+      <div class="note" style="--c: var(--note-y); --x: 1%; --y: 3%; --r: -7deg; --tx: 2%; --ty: 12%; --d: 0.00s; --z: 2"><span class="raw" data-en="Daehan quote&#10;by fri!!">대한상사 견적&#10;금욜까지!!</span><span class="clean"><i></i><b data-en="Send the quote to Daehan Corp">대한상사 견적서 송부</b><small data-en="12/18 (Fri)">12/18 (금)</small></span></div>
+      <div class="note" style="--c: var(--note-g); --x: 9%; --y: 38%; --r: 6deg; --tx: 2%; --ty: 26%; --d: 0.07s; --z: 4"><span class="raw" data-en="ship samples&#10;today">샘플 발송&#10;오늘 꼭</span><span class="clean"><i></i><b data-en="Ship samples to Daehan Corp">대한상사 샘플 발송</b><small data-en="12/16 (Wed) today">12/16 (수) 오늘</small></span></div>
       <div class="note" style="--c: var(--note-y); --x: 38%; --y: 31%; --r: -5deg; --tx: 2%; --ty: 40%; --d: 0.14s; --z: 6"><span class="raw" data-en="contract review&#10;next Tue">계약서 검토&#10;담주 화</span><span class="clean"><i></i><b data-en="Review the contract draft">계약서 초안 검토</b><small data-en="12/22 (Tue)">12/22 (화)</small></span></div>
       <div class="note" style="--c: var(--note-p); --x: 33%; --y: 0%; --r: 5deg; --tx: 55%; --ty: 12%; --d: 0.21s; --z: 3"><span class="raw" data-en="mr kim&#10;weekly report fri 2">김팀장&#10;주간보고 금 2시</span><span class="clean"><i></i><b data-en="Weekly report to Mr. Kim">김 팀장님께 주간 보고</b><small data-en="12/18 (Fri) 2 PM">12/18 (금) 오후 2시</small></span></div>
-      <div class="note" style="--c: var(--note-p); --x: 67%; --y: 41%; --r: 8deg; --tx: 55%; --ty: 26%; --d: 0.28s; --z: 5"><span class="raw" data-en="launch schedule&#10;share it">출시 일정표&#10;공유하기</span><span class="clean"><i></i><b data-en="Share the launch schedule">출시 일정표 공유</b><small data-en="12/18 (Fri)">12/18 (금)</small></span></div>
-      <div class="note" style="--c: var(--note-b); --x: 66%; --y: 5%; --r: -4deg; --tx: 55%; --ty: 57.5%; --d: 0.35s; --z: 1"><span class="raw" data-en="dry&#10;cleaning">세탁소&#10;옷</span><span class="clean"><i></i><b data-en="Pick up the dry cleaning">세탁소에서 옷 찾기</b><small data-en="12/16 (Wed) today">12/16 (수) 오늘</small></span></div>
+      <div class="note" style="--c: var(--note-p); --x: 67%; --y: 41%; --r: 8deg; --tx: 55%; --ty: 26%; --d: 0.28s; --z: 5"><span class="raw" data-en="launch schedule&#10;share on 18th">출시 일정표&#10;공유 18일</span><span class="clean"><i></i><b data-en="Share the launch schedule">출시 일정표 공유</b><small data-en="12/18 (Fri)">12/18 (금)</small></span></div>
+      <div class="note" style="--c: var(--note-b); --x: 66%; --y: 5%; --r: -4deg; --tx: 55%; --ty: 57.5%; --d: 0.35s; --z: 1"><span class="raw" data-en="dry cleaning&#10;tmrw">세탁소 옷&#10;낼 찾기</span><span class="clean"><i></i><b data-en="Pick up the dry cleaning">세탁소에서 옷 찾기</b><small data-en="12/17 (Thu) tomorrow">12/17 (목) 내일</small></span></div>
       <div class="note" style="--c: var(--note-b); --x: 24%; --y: 66%; --r: -3deg; --tx: 55%; --ty: 71.5%; --d: 0.42s; --z: 7"><span class="raw" data-en="dentist&#10;thu 3">치과&#10;목 3시</span><span class="clean"><i></i><b data-en="Go to the dentist">치과 가기</b><small data-en="12/17 (Thu) 3 PM">12/17 (목) 오후 3시</small></span></div>
     </div>
   </div>
@@ -580,7 +665,7 @@
     <p class="eyebrow rise" data-en="Features">기능</p>
     <h2 class="rise"><span data-en="From one note to ">적기만 하면 </span><span class="hl" data-en="your calendar and reports">일정과 보고까지</span></h2>
     <div class="ruled rise" style="--i: 1">
-      <div class="feat"><div class="viz" aria-hidden="true"><span class="chip" data-en="next Friday">다음 주 금요일</span><span class="to">→</span><span class="chip on" data-en="12/25 (Fri)">12/25 (금)</span></div><h3 data-en="AI sorting">AI 정리</h3><p data-en="Groups the task, cleans up the title and reads dates like “next Friday”. Free every day without an API key.">그룹을 고르고, 제목을 다듬고, "다음 주 금요일" 같은 날짜를 읽습니다. 키 없이 매일 무료로 씁니다.</p></div>
+      <div class="feat"><div class="viz" aria-hidden="true"><span class="chip say" id="say-chip" data-en="next Friday">다음 주 금요일</span><span class="to">→</span><span class="chip on" id="say-date" data-en="12/25 (Fri)">12/25 (금)</span></div><h3 data-en="AI sorting">AI 정리</h3><p data-en="Groups the task, cleans up the title and reads dates even when you shorten them, like “next fri”. Free every day without an API key.">그룹을 고르고, 제목을 다듬고, "담주 금욜"처럼 줄여 적은 날짜도 읽습니다. 키 없이 매일 무료로 씁니다.</p></div>
       <div class="feat"><div class="viz v-week" aria-hidden="true"><span><em data-en="M" style="font-style: normal">월</em><b>14</b><i></i></span><span><em data-en="T" style="font-style: normal">화</em><b>15</b><i></i></span><span class="now"><em data-en="W" style="font-style: normal">수</em><b>16</b><i style="--c: #1f9d55"></i></span><span><em data-en="T" style="font-style: normal">목</em><b>17</b><i style="--c: #3355e0"></i></span><span><em data-en="F" style="font-style: normal">금</em><b>18</b><i style="--c: #7a4fd6"></i></span><span><em data-en="S" style="font-style: normal">토</em><b>19</b><i></i></span><span><em data-en="S" style="font-style: normal">일</em><b>20</b><i></i></span></div><h3 data-en="Board and calendar">보드와 달력</h3><p data-en="See tasks as group cards and on a calendar, with reminders when they are due.">그룹별 카드와 달력으로 할 일과 일정을 한눈에 보고, 때가 되면 알림을 받습니다.</p></div>
       <div class="feat"><div class="viz v-doc" aria-hidden="true"><span><em data-en="Done">완료</em><b>2</b></span><span><em data-en="In progress">진행 중</em><b>3</b></span><span><em data-en="Planned">예정</em><b>1</b></span></div><h3 data-en="Work report drafts">업무 보고 초안</h3><p data-en="Weekly and monthly report drafts split into done, in progress and planned, written from your history.">쌓인 기록으로 완료 · 진행 중 · 예정으로 나눈 주간·월간 보고 초안을 써 줍니다.</p></div>
       <div class="feat"><div class="viz" aria-hidden="true"><span class="av" style="--c: #3355e0" data-en="K">김</span><span class="av" style="--c: #7a4fd6" data-en="L">이</span><span class="av" style="--c: #1f9d55" data-en="P">박</span><span class="chip" data-en="Family card">가족 카드</span></div><h3 data-en="Shared cards">공유 카드</h3><p data-en="Share a card with family or teammates and keep notes and schedules together.">가족이나 동료와 카드를 나눠 메모와 일정을 함께 보고 고칩니다.</p></div>
@@ -609,20 +694,20 @@
   <div class="deck-box rise" style="--i: 1">
   <div class="deck" id="deck" tabindex="0">
     <div class="panel"><div class="wrap">
-      <div class="txt"><span class="num">01</span><h3 data-en="Write one line">한 줄로 적습니다</h3><p data-en="Type or dictate whatever comes to mind in the chat. There is no format to follow.">채팅창에 생각나는 대로 적거나 말로 입력합니다. 정해진 형식은 없습니다.</p><button type="button" class="onward"><small data-en="Next">다음</small><span class="long" data-en="AI organizes it">AI가 정리합니다</span><span class="short" data-en="Organize">정리</span><span aria-hidden="true">→</span></button></div>
+      <div class="txt"><span class="num">01</span><h3 data-en="Write one line">한 줄로 적습니다</h3><p data-en="Type or dictate whatever comes to mind. “Friday”, “fri” or “this fri”: it reads them all as the same day.">생각나는 대로 적거나 말로 입력합니다. "금요일"이라고 적어도, "금욜"이나 "금"이라고만 적어도 같은 날로 알아듣습니다.</p><button type="button" class="onward"><small data-en="Next">다음</small><span class="long" data-en="AI organizes it">AI가 정리합니다</span><span class="short" data-en="Organize">정리</span><span aria-hidden="true">→</span></button></div>
       <div class="stage" aria-hidden="true"><div class="win chat" id="how-chat"><div class="chat-h"><svg aria-hidden="true"><use href="#logo"/></svg><b data-en="ChuckChuck">척척</b><em data-en="ChuckChuck AI">척척 AI</em></div><div class="chat-log"></div><div class="chat-in"><span class="typed" data-ph="할 일을 한 줄로 적어 보세요" data-ph-en="Type a to-do in one line"></span><span class="send">↑</span></div></div></div>
     </div></div>
     <div class="panel"><div class="wrap">
       <div class="txt"><span class="num">02</span><h3 data-en="AI organizes it">AI가 정리합니다</h3><p data-en="It picks the right group and sets a clear title and date. One tap to undo.">알맞은 그룹을 고르고 제목과 날짜를 다듬습니다. 결과가 다르면 한 번에 되돌립니다.</p><button type="button" class="onward"><small data-en="Next">다음</small><span class="long" data-en="It goes on your calendar">일정에 반영됩니다</span><span class="short" data-en="Schedule">일정</span><span aria-hidden="true">→</span></button></div>
-      <div class="stage" aria-hidden="true"><div class="win sort" id="how-sort"><div class="msg me" data-en="weekly report mr kim fri 2pm">김팀장 주간보고 금욜 2시</div><dl class="fields"><div style="--i: 0"><dt data-en="Group">그룹</dt><dd><span data-en="New product launch">신제품 출시</span></dd></div><div style="--i: 1"><dt data-en="Title">제목</dt><dd data-en="Weekly report to Mr. Kim">김 팀장님께 주간 보고</dd></div><div style="--i: 2"><dt data-en="Date">날짜</dt><dd data-en="12/18 (Fri) 2 PM">12/18 (금) 오후 2시</dd></div></dl><div class="g"><div class="g-h"><i style="--c: #7a4fd6"></i><span data-en="New product launch">신제품 출시</span></div><div class="t"><i class="ck"></i><div><b data-en="Share the launch schedule">출시 일정표 공유</b><small data-en="12/18 (Fri)">12/18 (금)</small></div></div><div class="t hot"><i class="ck"></i><div><b data-en="Weekly report to Mr. Kim">김 팀장님께 주간 보고</b><small data-en="12/18 (Fri) 2 PM">12/18 (금) 오후 2시</small></div></div></div></div></div>
+      <div class="stage" aria-hidden="true"><div class="win sort" id="how-sort"><div class="msg me"><mark style="--i: 0" data-en="mr kim">김팀장</mark> <mark style="--i: 1" data-en="weekly report">주간보고</mark> <mark style="--i: 2" data-en="fri 2pm">금욜 2시</mark></div><dl class="fields"><div style="--i: 0"><dt data-en="Group">그룹</dt><dd><q data-en="mr kim">김팀장</q><span class="to">→</span><b class="pick" style="--c: #7a4fd6" data-en="New product launch">신제품 출시</b></dd></div><div style="--i: 1"><dt data-en="Title">제목</dt><dd><q data-en="weekly report">주간보고</q><span class="to">→</span><b data-en="Weekly report to Mr. Kim">김 팀장님께 주간 보고</b></dd></div><div style="--i: 2"><dt data-en="Date">날짜</dt><dd><q data-en="fri 2pm">금욜 2시</q><span class="to">→</span><b data-en="12/18 (Fri) 2 PM">12/18 (금) 오후 2시</b></dd></div></dl><div class="bins"><div class="g" style="--c: #3355e0"><div class="g-h"><i></i><span data-en="Sales · Daehan Corp">영업 · 대한상사</span><em class="n">3</em></div></div><div class="g is-hit" style="--c: #7a4fd6"><div class="g-h"><i></i><span data-en="New product launch">신제품 출시</span><em class="n">3</em></div><div class="t hot"><i class="ck"></i><div><b data-en="Weekly report to Mr. Kim">김 팀장님께 주간 보고</b><small data-en="12/18 (Fri) 2 PM">12/18 (금) 오후 2시</small></div></div></div><div class="g" style="--c: #1f9d55"><div class="g-h"><i></i><span data-en="Home">집</span><em class="n">1</em></div></div></div></div></div>
     </div></div>
     <div class="panel"><div class="wrap">
       <div class="txt"><span class="num">03</span><h3 data-en="It goes on your calendar">일정에 반영됩니다</h3><p data-en="Anything with a date goes on the calendar, and you get a reminder when it is due.">날짜가 있는 일은 달력에 들어가고, 때가 되면 알림을 받습니다.</p><button type="button" class="onward"><small data-en="Next">다음</small><span class="long" data-en="It becomes a report draft">보고서 초안이 됩니다</span><span class="short" data-en="Report">보고</span><span aria-hidden="true">→</span></button></div>
-      <div class="stage" aria-hidden="true"><div class="win cal" id="how-cal"><div class="cal-h"><span>2026. 12</span><small data-en="Today">오늘</small></div><div class="cal-g"><u data-en="S">일</u><u data-en="M">월</u><u data-en="T">화</u><u data-en="W">수</u><u data-en="T">목</u><u data-en="F">금</u><u data-en="S">토</u><span class="dim">29</span><span class="dim">30</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span class="now">16<i style="--c: #1f9d55; --i: 0"></i></span><span>17<i style="--c: #3355e0; --i: 1"></i><i style="--c: #1f9d55; --i: 2"></i></span><span>18<i style="--c: #3355e0; --i: 3"></i><i class="hot" style="--c: #7a4fd6"></i></span><span>19</span><span>20</span><span>21<i style="--c: #7a4fd6; --i: 4"></i></span><span>22<i style="--c: #3355e0; --i: 5"></i></span><span>23</span><span>24<i style="--c: #7a4fd6; --i: 6"></i></span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span><span class="dim">1</span><span class="dim">2</span></div></div><div class="toast"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 20a2 2 0 004 0"/></svg><div><b data-en="Weekly report to Mr. Kim">김 팀장님께 주간 보고</b><small data-en="12/18 (Fri) 2 PM · New product launch">12/18 (금) 오후 2시 · 신제품 출시</small></div></div></div>
+      <div class="stage" aria-hidden="true"><div class="win cal" id="how-cal"><div class="cal-h"><span>2026. 12</span><small data-en="Today">오늘</small></div><div class="cal-g"><u data-en="S">일</u><u data-en="M">월</u><u data-en="T">화</u><u data-en="W">수</u><u data-en="T">목</u><u data-en="F">금</u><u data-en="S">토</u><span class="dim">29</span><span class="dim">30</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span class="now">16<i style="--c: #3355e0; --i: 0"></i></span><span>17<i style="--c: #3355e0; --i: 1"></i><i style="--c: #1f9d55; --i: 2"></i></span><span>18<i style="--c: #3355e0; --i: 3"></i><i class="hot" style="--c: #7a4fd6"></i><i style="--c: #1f9d55; --i: 4"></i></span><span>19</span><span>20</span><span>21<i style="--c: #7a4fd6; --i: 5"></i></span><span>22<i style="--c: #3355e0; --i: 6"></i></span><span>23</span><span>24<i style="--c: #7a4fd6; --i: 7"></i></span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span><span class="dim">1</span><span class="dim">2</span></div></div><div class="toast"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 20a2 2 0 004 0"/></svg><div><b data-en="Weekly report to Mr. Kim">김 팀장님께 주간 보고</b><small data-en="12/18 (Fri) 2 PM · New product launch">12/18 (금) 오후 2시 · 신제품 출시</small></div></div></div>
     </div></div>
     <div class="panel"><div class="wrap">
       <div class="txt"><span class="num">04</span><h3 data-en="It becomes a report draft">보고서 초안이 됩니다</h3><p data-en="Type “sent the samples” and the task is marked done. Finished work stays in history and becomes your weekly or monthly report draft.">"샘플 보냈음"이라고 적으면 완료로 바뀝니다. 끝낸 일은 이력에 남아 주간·월간 보고 초안이 됩니다.</p><a class="onward is-go" href="./" id="how-open"><span data-en="Start for free">무료로 시작하기</span><span aria-hidden="true">→</span></a></div>
-      <div class="stage" aria-hidden="true"><div class="win report" id="how-report"><div class="rep-h"><span data-en="Work report draft">업무 보고 초안</span><span class="seg"><span class="on" data-en="This week">이번 주</span><span data-en="Last week">지난주</span><span data-en="This month">이번 달</span></span></div><div class="rep-b"><span class="ttl" style="--i: 0" data-en="Weekly work report (12/14 – 12/20)">주간 업무 보고 (12/14 ~ 12/20)</span><span class="sec" style="--i: 1" data-en="■ Sales · Daehan Corp">■ 영업 · 대한상사</span><span class="tag" style="--i: 2" data-en="[Done]">[완료]</span><span style="--i: 3" data-en="- 12/16 Shipped samples to Daehan Corp">- 12/16 대한상사 샘플 발송</span><span class="tag" style="--i: 4" data-en="[In progress]">[진행 중]</span><span style="--i: 5" data-en="- Send the quote to Daehan Corp (by 12/18)">- 대한상사 견적서 송부 (~12/18)</span><span class="sec" style="--i: 6" data-en="■ New product launch">■ 신제품 출시</span><span class="tag" style="--i: 7" data-en="[In progress]">[진행 중]</span><span style="--i: 8" data-en="- Weekly report to Mr. Kim (by 12/18)">- 김 팀장님께 주간 보고 (~12/18)</span></div></div></div>
+      <div class="stage" aria-hidden="true"><div class="win report" id="how-report"><div class="rep-h"><span data-en="Work report draft">업무 보고 초안</span><span class="seg"><span class="on" data-en="This week">이번 주</span><span data-en="Last week">지난주</span><span data-en="This month">이번 달</span></span></div><div class="rep-b"><span class="ttl" style="--i: 0" data-en="Weekly work report (12/14 – 12/20)">주간 업무 보고 (12/14 ~ 12/20)</span><span class="sec" style="--i: 1" data-en="■ Sales · Daehan Corp">■ 영업 · 대한상사</span><span class="tag" style="--i: 2" data-en="[Done]">[완료]</span><span class="hot" style="--i: 3" data-en="- 12/16 Shipped samples to Daehan Corp">- 12/16 대한상사 샘플 발송</span><span class="tag" style="--i: 4" data-en="[In progress]">[진행 중]</span><span style="--i: 5" data-en="- Send the quote to Daehan Corp (by 12/18)">- 대한상사 견적서 송부 (~12/18)</span><span class="sec" style="--i: 6" data-en="■ New product launch">■ 신제품 출시</span><span class="tag" style="--i: 7" data-en="[In progress]">[진행 중]</span><span style="--i: 8" data-en="- Weekly report to Mr. Kim (by 12/18)">- 김 팀장님께 주간 보고 (~12/18)</span></div></div></div>
     </div></div>
   </div>
   <div class="lanes"><div class="wrap"><div class="lane">
@@ -641,7 +726,7 @@
       <div class="vs-row vs-head" style="--i: 1"><div class="lab"></div><div class="old"><b class="who" data-en="A typical app">보통의 할 일 앱</b><p class="count"><span data-en="Done by hand">직접 하는 일</span><strong>5</strong><span data-en="things">가지</span></p></div><div class="new"><b class="who"><svg aria-hidden="true"><use href="#logo"/></svg><span data-en="ChuckChuck">척척</span></b><p class="count"><span data-en="Done by hand">직접 하는 일</span><strong>1</strong><span data-en="thing">가지</span></p></div></div>
       <div class="vs-row" style="--i: 2"><div class="lab" data-en="Write">적기</div><div class="old"><i class="tag" data-en="By hand">직접</i><span data-en="Write a clear title">제목을 직접 씁니다</span></div><div class="new"><i class="tag" data-en="By hand">직접</i><span data-en="Write one line, your way">생각나는 대로 한 줄 적습니다</span></div></div>
       <div class="vs-row" style="--i: 3"><div class="lab" data-en="Sort">분류</div><div class="old"><i class="tag" data-en="By hand">직접</i><span data-en="Pick the list yourself">그룹을 직접 고릅니다</span></div><div class="new"><i class="tag auto" data-en="Auto">자동</i><span data-en="Filed in the right group">알맞은 그룹에 넣어 줍니다</span></div></div>
-      <div class="vs-row" style="--i: 4"><div class="lab" data-en="Date">날짜</div><div class="old"><i class="tag" data-en="By hand">직접</i><span data-en="Pick the date and time">날짜와 시간을 직접 고릅니다</span></div><div class="new"><i class="tag auto" data-en="Auto">자동</i><span data-en="Reads “fri 2pm” as a date">&quot;금욜 2시&quot;를 일정으로 읽습니다</span></div></div>
+      <div class="vs-row" style="--i: 4"><div class="lab" data-en="Date">날짜</div><div class="old"><i class="tag" data-en="By hand">직접</i><span data-en="Pick the date and time">날짜와 시간을 직접 고릅니다</span></div><div class="new"><i class="tag auto" data-en="Auto">자동</i><span data-en="Reads “Friday” or just “fri” as a date">&quot;금요일&quot;도 &quot;금욜&quot;도 날짜로 읽습니다</span></div></div>
       <div class="vs-row" style="--i: 5"><div class="lab" data-en="Done">완료</div><div class="old"><i class="tag" data-en="By hand">직접</i><span data-en="Find the task and tick it">목록에서 찾아 체크합니다</span></div><div class="new"><i class="tag auto" data-en="Auto">자동</i><span data-en="“sent the samples” ticks it">&quot;샘플 보냈음&quot; 한 줄로 완료됩니다</span></div></div>
       <div class="vs-row" style="--i: 6"><div class="lab" data-en="Report">보고</div><div class="old"><i class="tag" data-en="By hand">직접</i><span data-en="Write the report yourself">한 일을 모아 보고서를 따로 씁니다</span></div><div class="new"><i class="tag auto" data-en="Auto">자동</i><span data-en="Drafts the report for you">보고 초안을 대신 써 줍니다</span></div></div>
     </div>
@@ -702,29 +787,44 @@
   let lang = 'ko';
 
   // 움직이는 앱 화면에 적히는 줄. 적은 그대로(say)와, 척척이 정리한 결과(그룹·제목·날짜)다.
+  // read는 적은 말 가운데 날짜로 읽힌 부분이다. 같은 금요일을 "금요일까지", "금욜", "금"으로 다르게 적어도 모두 12/18 (금)이 된다는 것을 보여 준다.
+  // reply는 쓰는 법 01의 짧은 답으로, [앞말, 뒷말] 사이에 날짜가 굵게 들어간다.
   const SAY = {
     ko: [
-      { say: '대한상사 견적서 금욜', kind: '추가', g: 'sales', group: '영업 · 대한상사', title: '대한상사 견적서 송부', due: '12/18 (금)', reply: '대한상사 건으로 넣었어요.' },
-      { say: '김팀장 주간보고 금욜 2시', kind: '추가', g: 'launch', group: '신제품 출시', title: '김 팀장님께 주간 보고', due: '12/18 (금) 오후 2시', reply: '금요일 오후 2시로 잡았어요.' },
-      { say: '샘플 보냈음', kind: '완료', g: 'sales', group: '영업 · 대한상사', title: '대한상사 샘플 발송', due: '이력에 남겼어요', reply: '완료로 바꿨어요.', done: true },
+      { say: '대한상사 견적서 금요일까지', read: '금요일까지', kind: '추가', g: 'sales', group: '영업 · 대한상사', title: '대한상사 견적서 송부', due: '12/18 (금)', reply: ['', '까지로 넣었어요.'] },
+      { say: '김팀장 주간보고 금욜 2시', read: '금욜 2시', kind: '추가', g: 'launch', group: '신제품 출시', title: '김 팀장님께 주간 보고', due: '12/18 (금) 오후 2시', reply: ['', '로 잡았어요.'] },
+      { say: '가족 저녁 금 7시', read: '금 7시', kind: '추가', g: 'home', group: '집', title: '가족 저녁 식사', due: '12/18 (금) 오후 7시', reply: ['', '로 넣었어요.'] },
+      { say: '샘플 보냈음', kind: '완료', g: 'sales', group: '영업 · 대한상사', title: '대한상사 샘플 발송', due: '이력에 남겼어요', done: true },
     ],
     en: [
-      { say: 'daehan quote fri', kind: 'Added', g: 'sales', group: 'Sales · Daehan Corp', title: 'Send the quote to Daehan Corp', due: '12/18 (Fri)', reply: 'Filed under Daehan Corp.' },
-      { say: 'weekly report mr kim fri 2pm', kind: 'Added', g: 'launch', group: 'New product launch', title: 'Weekly report to Mr. Kim', due: '12/18 (Fri) 2 PM', reply: 'Set for Friday, 2 PM.' },
-      { say: 'sent the samples', kind: 'Done', g: 'sales', group: 'Sales · Daehan Corp', title: 'Ship samples to Daehan Corp', due: 'Kept in history', reply: 'Marked as done.', done: true },
+      { say: 'daehan quote by Friday', read: 'by Friday', kind: 'Added', g: 'sales', group: 'Sales · Daehan Corp', title: 'Send the quote to Daehan Corp', due: '12/18 (Fri)', reply: ['Added, due ', '.'] },
+      { say: 'mr kim weekly report fri 2pm', read: 'fri 2pm', kind: 'Added', g: 'launch', group: 'New product launch', title: 'Weekly report to Mr. Kim', due: '12/18 (Fri) 2 PM', reply: ['Set for ', '.'] },
+      { say: 'family dinner this fri 7', read: 'this fri 7', kind: 'Added', g: 'home', group: 'Home', title: 'Family dinner', due: '12/18 (Fri) 7 PM', reply: ['Added for ', '.'] },
+      { say: 'sent the samples', kind: 'Done', g: 'sales', group: 'Sales · Daehan Corp', title: 'Ship samples to Daehan Corp', due: 'Kept in history', done: true },
     ],
   };
+  const COLOR = { sales: '#3355e0', launch: '#7a4fd6', home: '#1f9d55' };
   const el = (tag, cls, text) => {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
     if (text) node.textContent = text;
     return node;
   };
-  // 채팅창: 한 글자씩 적히고 → 보내지고 → 척척이 답한다. withResult면 정리된 결과 카드가 나오고 왼쪽 그룹 카드에도 들어간다.
-  function chatScene(box, withResult) {
+  // 채팅창: 한 줄이 빠르게 적히고 → 보내지고 → 읽어 낸 날짜에 표시가 켜지고 → 척척이 답한다.
+  // full(첫 화면)이면 정리된 결과 카드가 한 줄씩 나오고, 그 결과가 알맞은 그룹으로 날아가 들어간다. 이 대목을 가장 오래 보여 준다.
+  // full이 아니면(쓰는 법 01) 날짜를 어떻게 읽었는지 짧게 답한다.
+  const STOP = {};
+  function chatScene(box, full) {
     const log = box.querySelector('.chat-log');
     const typed = box.querySelector('.typed');
     const input = box.querySelector('.chat-in');
+    const counts = [...box.querySelectorAll('.n')].map((node) => ({ node, n: node.textContent }));
+    const cap = full ? $('hero-cap') : null; // 앱 화면 아래의 한 줄 ("금요일까지" "금욜" "금")
+    const said = cap ? [...cap.querySelectorAll('.said')] : [];
+    const light = (i) => {
+      said[i]?.classList.add('is-on');
+      cap?.classList.toggle('is-all', said.every((node) => node.classList.contains('is-on')));
+    };
     let run = 0;
     const put = (node) => {
       log.append(node);
@@ -735,67 +835,154 @@
       log.textContent = '';
       typed.textContent = '';
       input.classList.remove('has-text');
-      box.classList.remove('is-out');
-      box.querySelectorAll('.t.is-new').forEach((node) => node.remove());
-      box.querySelectorAll('.t.is-done').forEach((node) => node.classList.remove('is-done'));
+      box.classList.remove('is-out', 'is-sorting');
+      box.querySelectorAll('.t.is-new, .fly').forEach((node) => node.remove());
+      box.querySelectorAll('.is-done, .is-hit').forEach((node) => node.classList.remove('is-done', 'is-hit'));
+      for (const c of counts) { c.node.textContent = c.n; c.node.classList.remove('is-tick'); }
+      for (const node of said) node.classList.remove('is-on');
+      cap?.classList.remove('is-all');
     };
-    const answer = (s) => {
-      if (!withResult) return put(el('div', 'msg ai', s.reply));
+    // 보낸 말풍선. 날짜로 읽힌 부분은 <mark>로 감싼다 (잠깐 뒤에 표시가 켜진다)
+    const bubble = (s) => {
+      const node = el('div', 'msg me');
+      const i = s.read ? s.say.indexOf(s.read) : -1;
+      if (i < 0) node.textContent = s.say;
+      else node.append(s.say.slice(0, i), el('mark', '', s.read), s.say.slice(i + s.read.length));
+      return put(node);
+    };
+    const reply = (s) => {
+      const node = el('div', 'msg ai');
+      if (s.done) node.textContent = lang === 'en' ? 'Marked as done.' : '완료로 바꿨어요.';
+      else node.append(s.reply[0], el('b', '', s.due), s.reply[1]);
+      return put(node);
+    };
+    // 정리된 결과 카드: 그룹 → 제목 → 날짜. 날짜 줄에는 적은 말과 읽힌 날짜를 나란히 적는다 ("금욜 2시" → 12/18 (금) 오후 2시)
+    const card = (s) => {
       const res = el('div', 'res');
       const tags = el('div', 'tags');
-      tags.append(el('span', `kind${s.done ? ' done' : ''}`, s.kind), el('span', 'grp', s.group));
-      res.append(tags, el('b', '', s.title), el('small', '', s.due));
-      put(res);
-      const card = box.querySelector(`.g[data-g="${s.g}"]`);
-      if (!card) return;
-      if (s.done) return card.querySelector('.t[data-id="sample"]')?.classList.add('is-done');
-      const task = el('div', 't is-new');
+      const grp = el('span', 'grp');
+      grp.append(el('span', '', s.group));
+      tags.append(el('span', `kind${s.done ? ' done' : ''}`, s.kind), grp);
+      const when = el('small', s.read ? 'when' : '');
+      if (s.read) when.append(el('q', '', s.read), el('span', 'to', '→'), el('b', '', s.due));
+      else when.textContent = s.due;
+      res.style.setProperty('--c', COLOR[s.g]);
+      res.append(tags, el('b', 'ttl', s.title), when);
+      return put(res);
+    };
+    // 그룹 카드에서 이 결과가 들어갈 줄. 새 할 일이면 카드 맨 아래에 빈 자리를 먼저 열고, 끝낸 일이면 이미 있는 그 줄이다.
+    const slot = (s) => {
+      const group = box.querySelector(`.g[data-g="${s.g}"]`);
+      if (!group) return null;
+      if (s.done) return group.querySelector('.t[data-id="sample"]');
+      const task = el('div', 't is-new is-slot');
       const body = el('div');
       body.append(el('b', '', s.title), el('small', '', s.due));
       task.append(el('i', 'ck'), body);
-      card.append(task);
+      group.append(task);
+      return task;
+    };
+    // 그 줄에 닿았다: 새 할 일은 글이 나타나며 빛나고, 끝낸 일은 체크가 된다. 그룹의 숫자도 바뀐다.
+    const land = (s, row) => {
+      if (s.done) row?.classList.add('is-done');
+      else { row?.classList.remove('is-slot'); row?.classList.add('is-lit'); }
+      for (const c of counts) {
+        if (c.node.closest('[data-g]')?.dataset.g !== s.g) continue;
+        c.node.textContent = Number(c.node.textContent) + (s.done ? -1 : 1);
+        c.node.classList.remove('is-tick');
+        void c.node.offsetWidth;
+        c.node.classList.add('is-tick');
+      }
+    };
+    // 결과 카드의 제목이 알맞은 그룹으로 날아간다. 그 그룹만 또렷하게 두고 나머지는 흐리게 한다.
+    // 갈 곳은 지금 보이는 쪽이다 (넓은 화면은 보드의 그 줄, 휴대폰은 채팅창 위의 그룹 이름)
+    const fly = async (s, res, row) => {
+      const target = [...box.querySelectorAll(`[data-g="${s.g}"]`)].find((node) => node.offsetParent);
+      if (!target || !res.isConnected) return;
+      box.classList.add('is-sorting');
+      target.classList.add('is-hit');
+      const onBoard = !!row?.offsetParent;
+      const [frame, from, to] = [box, res.querySelector('.ttl'), onBoard ? row.querySelector('b') : target].map((node) => node.getBoundingClientRect());
+      const ghost = el('div', 'fly', s.title);
+      ghost.style.setProperty('--c', COLOR[s.g]);
+      ghost.style.left = `${from.left - frame.left - box.clientLeft}px`;
+      ghost.style.top = `${from.top - frame.top - box.clientTop}px`;
+      box.append(ghost);
+      const end = `translate(${to.left - from.left + (onBoard ? 0 : from.height * .6)}px, ${to.top - from.top}px) scale(${onBoard ? 1 : .7})`;
+      await ghost.animate([
+        { transform: 'none', opacity: 0, offset: 0 },
+        { transform: 'none', opacity: 1, offset: .14 },
+        { transform: end, opacity: 1, offset: .86 },
+        { transform: end, opacity: 0, offset: 1 },
+      ], { duration: 780, easing: 'cubic-bezier(.6, 0, .2, 1)' }).finished.catch(() => {});
+      ghost.remove();
+    };
+    const calm = () => {
+      box.classList.remove('is-sorting');
+      box.querySelectorAll('.is-hit').forEach((node) => node.classList.remove('is-hit'));
     };
     async function start() {
       const me = ++run;
-      const live = () => me === run;
-      const steps = SAY[lang];
+      const nap = async (ms) => { // 쉬는 동안 장면이 멈췄거나 다시 시작됐으면 여기서 그만둔다
+        await wait(ms);
+        if (me !== run) throw STOP;
+      };
+      const steps = full ? SAY[lang] : SAY[lang].filter((s) => !s.done);
       reset();
       if (still) { // 움직임을 줄인 기기: 다 정리된 모습만 보여 준다
-        for (const s of steps.slice(0, 2)) { put(el('div', 'msg me', s.say)); answer(s); }
+        steps.slice(0, 2).forEach((s, i) => {
+          bubble(s);
+          if (full) { card(s); land(s, slot(s)); light(i); } else reply(s);
+        });
         return;
       }
-      await wait(700);
-      while (live()) {
-        for (const s of steps) {
-          for (let n = 1; n <= s.say.length; n += 1) {
-            typed.textContent = s.say.slice(0, n);
-            input.classList.add('has-text');
-            await wait(lang === 'en' ? 42 : 78);
-            if (!live()) return;
+      try {
+        await nap(700);
+        for (;;) {
+          for (const [i, s] of steps.entries()) {
+            // 1. 적는다: 빠르게
+            for (let n = 1; n <= s.say.length; n += 1) {
+              typed.textContent = s.say.slice(0, n);
+              input.classList.add('has-text');
+              await nap(lang === 'en' ? 22 : 34);
+            }
+            await nap(280);
+            typed.textContent = '';
+            input.classList.remove('has-text');
+            calm(); // 앞 줄이 들어간 그룹의 강조는 다음 줄을 보낼 때 푼다
+            bubble(s);
+            // 2. 읽는다: 날짜로 읽은 부분에 표시가 켜지고, 잠깐 생각한다
+            await nap(620);
+            const dots = put(el('div', 'msg ai dots'));
+            dots.append(el('i'), el('i'), el('i'));
+            await nap(520);
+            dots.remove();
+            if (!full) {
+              reply(s);
+              await nap(1500);
+              continue;
+            }
+            // 3. 정리한다: 결과 카드가 한 줄씩 나온 다음, 알맞은 그룹으로 들어간다.
+            // 들어간 뒤에는 오래 기다리지 않고 다음 줄을 적기 시작한다. 그 그룹의 강조는 다음 줄을 적는 동안에도 남아 있어서, 기다리는 시간 없이도 넉넉히 보인다
+            const res = card(s);
+            if (s.read) light(i);
+            await nap(1150);
+            const row = slot(s);
+            await fly(s, res, row);
+            if (me !== run) throw STOP;
+            land(s, row);
+            await nap(750);
           }
-          await wait(450);
-          if (!live()) return;
-          typed.textContent = '';
-          input.classList.remove('has-text');
-          put(el('div', 'msg me', s.say));
-          await wait(400);
-          if (!live()) return;
-          const dots = put(el('div', 'msg ai dots'));
-          dots.append(el('i'), el('i'), el('i'));
-          await wait(900);
-          if (!live()) return;
-          dots.remove();
-          answer(s);
-          await wait(1900);
-          if (!live()) return;
+          await nap(1500);
+          calm();
+          await nap(350);
+          box.classList.add('is-out');
+          await nap(420);
+          reset();
+          await nap(500);
         }
-        await wait(2600);
-        if (!live()) return;
-        box.classList.add('is-out');
-        await wait(420);
-        if (!live()) return;
-        reset();
-        await wait(500);
+      } catch (e) {
+        if (e !== STOP) throw e;
       }
     }
     return { start, stop: () => { run += 1; reset(); } };
@@ -818,6 +1005,30 @@
         clearTimeout(timer);
         if (!still) box.classList.remove(cls);
       },
+    };
+  }
+  // 기능 화면의 날짜 예시: 같은 날을 다르게 적은 말이 차례로 바뀌고, 읽힌 날짜는 그대로다
+  const SAID = { ko: ['다음 주 금요일', '담주 금욜', '차주 금'], en: ['next Friday', 'next fri', 'fri next week'] };
+  function cycleScene(said, date, everyMs) {
+    let timer = 0;
+    let i = 0;
+    const swap = () => {
+      i = (i + 1) % SAID[lang].length;
+      said.textContent = SAID[lang][i];
+      for (const chip of [said, date]) {
+        chip.classList.remove('is-swap');
+        void chip.offsetWidth;
+        chip.classList.add('is-swap');
+      }
+    };
+    return {
+      start() {
+        clearInterval(timer);
+        i = 0;
+        said.textContent = SAID[lang][0];
+        if (!still) timer = setInterval(swap, everyMs);
+      },
+      stop() { clearInterval(timer); },
     };
   }
   // CSS로 만든 움직임(.is-live 안)을 처음부터 다시 돌린다
@@ -845,8 +1056,9 @@
   const scenes = [
     { slide: 'top', it: chatScene($('app-demo'), true) },
     { slide: 'overview', it: flipScene($('mess'), 'is-tidy', 5600, 2600) },
+    { slide: 'features', it: cycleScene($('say-chip'), $('say-date'), 2100) },
     { slide: 'how', panel: 0, it: chatScene($('how-chat'), false) },
-    { slide: 'how', panel: 1, it: replayScene($('how-sort').closest('.stage'), 7000) },
+    { slide: 'how', panel: 1, it: replayScene($('how-sort').closest('.stage'), 9500) },
     { slide: 'how', panel: 2, it: replayScene($('how-cal').closest('.stage'), 7500) },
     { slide: 'how', panel: 3, it: replayScene($('how-report').closest('.stage'), 8000) },
   ];
@@ -854,7 +1066,7 @@
   let at = 0;
   // 쓰는 법은 보고 있는 동안 저절로 다음 장으로 넘어간다. 장마다 앱 화면의 움직임이 한 번 끝날 만큼 머문다.
   // 직접 넘기면(단추·화살표·밀기·방향키) 그때부터는 넘기지 않고, 마지막 장에서 멈춘다. 움직임을 줄인 기기에서는 하지 않는다.
-  const DWELL = [9500, 7000, 7500, 8000];
+  const DWELL = [11000, 9500, 7500, 8000];
   const howTabs = $('how-tabs');
   let auto = !still;
   const sync = (restart) => {
