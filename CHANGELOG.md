@@ -3,6 +3,12 @@
 판마다 바뀐 점을 새 판부터 적습니다. 이 파일은 `changelog.json`에서 자동으로 만들어집니다(직접 고치지 않습니다).
 홈페이지에서 보기: https://chucknote.org/changelog.html
 
+## 3.8.6 — 2026-12-22
+
+가입할 때 비밀번호가 규칙(영문 대문자·숫자·특수문자)에 맞지 않으면 "진행하지 못했어요"라고만 나오던 문제를 고쳤어요. 이제 가입 화면에 비밀번호 규칙이 미리 보이고, 맞지 않으면 무엇이 빠졌는지 알려 줘요.
+
+*Fixed sign-up showing only "That didn't work" when the password didn't meet the rules (uppercase letter, number, symbol). The sign-up screen now shows the password rules up front and tells you what is missing.*
+
 ## 3.8.5 — 2026-12-21
 
 이용권 코드로 켠 요금제가 이제 기한 없이 이어져요(요금제 화면에 끝나는 날짜가 보이지 않아요). 공지 게시판의 글에 굵은 글씨·색·목록·링크 같은 서식을 넣을 수 있게 됐어요.
