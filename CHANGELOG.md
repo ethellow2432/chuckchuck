@@ -3,6 +3,12 @@
 판마다 바뀐 점을 새 판부터 적습니다. 이 파일은 `changelog.json`에서 자동으로 만들어집니다(직접 고치지 않습니다).
 홈페이지에서 보기: https://chucknote.org/changelog.html
 
+## 3.9.2 — 2026-12-23
+
+요금제를 다듬었어요. Max 요금제는 한 번에 붙이는 양이 두 배예요(파일 10개, PDF 10쪽. 다른 요금제는 5개, 5쪽). Plus 요금제의 가격은 월 2,900원으로 정했어요. 유료 요금제는 아직 시작 전이라, 지금은 요금이 청구되지 않아요.
+
+*Plan updates. Max now lets you attach twice as much at a time (10 files and 10-page PDFs; other plans stay at 5 and 5). The Plus plan will be KRW 2,900 a month. Paid plans have not started yet, so nothing is charged for now.*
+
 ## 3.9.1 — 2026-12-22
 
 가입할 때 비밀번호 칸 아래에 갖춰야 할 것(8자 이상, 영문 대문자, 숫자, 특수문자)이 체크 목록으로 보이고, 적는 대로 체크돼요. 쓸 수 있는 특수문자도 함께 보여 줘요.
