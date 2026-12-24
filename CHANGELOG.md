@@ -3,6 +3,12 @@
 판마다 바뀐 점을 새 판부터 적습니다. 이 파일은 `changelog.json`에서 자동으로 만들어집니다(직접 고치지 않습니다).
 홈페이지에서 보기: https://chucknote.org/changelog.html
 
+## 4.0.3 — 2026-12-24
+
+그룹을 영구 삭제할 때 이력까지 지울지, 그룹만 지우고 이력은 기타로 옮길지 고를 수 있어요.
+
+*When you delete a group permanently, you can choose to delete its history too or to keep the history under Other.*
+
 ## 4.0.2 — 2026-12-24
 
 어두운 화면에서 카드와 칸의 테두리가 더 잘 보여요.

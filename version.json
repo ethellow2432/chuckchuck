@@ -1,1 +1,1 @@
-{"version":1798099288255,"name":"4.0.2","notes":"어두운 화면에서 카드와 칸의 테두리가 더 잘 보여요.","notes_en":"Card and field borders are easier to see in the dark theme."}
+{"version":1798100549561,"name":"4.0.3","notes":"그룹을 영구 삭제할 때 이력까지 지울지, 그룹만 지우고 이력은 기타로 옮길지 고를 수 있어요.","notes_en":"When you delete a group permanently, you can choose to delete its history too or to keep the history under Other."}
