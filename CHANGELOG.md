@@ -3,17 +3,23 @@
 판마다 바뀐 점을 새 판부터 적습니다. 이 파일은 `changelog.json`에서 자동으로 만들어집니다(직접 고치지 않습니다).
 홈페이지에서 보기: https://chucknote.org/changelog.html
 
+## 3.9.5 — 2026-12-24
+
+앱 시작 화면의 문구를 홈페이지와 같은 "한 줄만 적으면, 척척 정리됩니다"로 바꿨어요. 업데이트 내역을 판마다 짧게 줄였어요.
+
+*The app's start screen now shows the same line as the homepage: "Write one line. It gets organized." The release notes are now shorter for each version.*
+
 ## 3.9.4 — 2026-12-23
 
-공유 메모의 상세 창이 내 할 일의 것과 같아졌어요. 공유 메모에도 체크리스트와 진행 상황을 넣을 수 있고, 함께 보는 사람에게도 보여요. 공유 카드의 메모 줄에 진행 상황과 체크리스트가 보이고 줄에서 바로 체크할 수 있어요. 상세 창의 그룹 칸에서 내 그룹이나 공유 카드를 골라 서로 옮길 수 있고, 옮길 때 진행 상황·진행 기록·체크리스트가 함께 가요.
+공유 메모에도 체크리스트와 진행 상황을 넣을 수 있어요. 상세 창이 내 할 일과 같아졌고, 그룹 칸에서 내 그룹과 공유 카드 사이를 옮길 수 있어요.
 
-*The shared memo window now matches the task window. Shared memos can have a checklist and a progress note, visible to everyone on the card. Memo rows on a shared card show the progress note and checklist, and you can tick items right there. In the detail window you can pick one of your groups or a shared card to move an item between them; its progress note, progress log and checklist move with it.*
+*Shared notes can now have a checklist and a status. Their detail window matches the one for your own tasks, and you can move an item between your groups and shared cards from the group field.*
 
 ## 3.9.3 — 2026-12-23
 
-휴대폰 앱을 쓰기 편하게 다듬었어요. ① 위젯: 앱이 꺼져 있을 때 위젯을 누르면 앱만 열리고 아무 일도 하지 않던 문제를 고쳤어요. 이제 +를 누르면 바로 적는 창이, 할 일을 누르면 그 할 일이 열려요. 시작 화면도 건너뛰어요. ② 위젯에 할 일 제목이 처음부터 보여요. 개수만 보이게 하려면 설정 → 잠금과 보안에서 "제목 보이기"를 끄세요. ③ 잠금을 한 번 풀면 자동 잠금 시간(기본 30분) 동안은 앱을 닫았다 열거나 위젯을 눌러도 다시 묻지 않아요. 바로 잠그려면 더보기의 잠그기를 누르세요. ④ 장소가 있는 할 일은 장소를 누르면 지도가 열려요(앱에서는 지도 앱, 웹에서는 네이버 지도). 할 일 상세 창에도 "지도에서 보기"가 있어요. ⑤ 화면이 좁은 휴대폰에서 바로 적기 창의 보내기 버튼이 오른쪽으로 잘리던 문제를 고쳤어요.
+위젯을 누르면 바로 적는 창이나 그 할 일이 열려요. 잠금을 한 번 풀면 자동 잠금 시간 동안 다시 묻지 않아요. 장소를 누르면 지도가 열려요.
 
-*Polish for the phone app. (1) Widgets: tapping a widget while the app was closed only opened the app and did nothing else. Now + opens the quick-add box right away and tapping a task opens that task, skipping the splash screen. (2) Widgets now show task titles from the start. To show counts only, turn off "Show titles" under Settings → Lock and security. (3) Once you unlock, the app stays unlocked for the auto-lock time (30 minutes by default) even if you close and reopen it or tap a widget. To lock right away, tap Lock under More. (4) Tap a task's place to open it in maps (your maps app on the phone, a maps site on the web). The task details also have "Open in maps". (5) On narrow phones the send button of the quick-add box no longer gets cut off on the right.*
+*Tapping a widget now opens the quick-add box or that task. After you unlock once, the app does not ask again until the auto-lock time passes. Tap a place to open it in a map.*
 
 ## 3.9.2 — 2026-12-23
 
@@ -29,15 +35,15 @@
 
 ## 3.9.0 — 2026-12-22
 
-새 기능 네 가지와 다듬은 것들이에요. ① 할 일 안의 체크리스트: 할 일 하나를 작은 항목으로 나눠 하나씩 체크해요(예: "출장 준비" 안에 항공권·숙소). 할 일 창에서 넣고, 보드에서 바로 체크할 수 있어요. ② 홈 화면 위젯(안드로이드 앱): 오늘 할 일, 빠른 입력, 요약, 할 일 목록 네 가지예요. 위젯은 앱이 잠겨 있어도 보이므로 처음에는 "오늘 3"처럼 개수만 보여 주고, 설정 → 잠금과 보안에서 "제목 보이기"를 켜면 제목도 보여요. 같은 곳에서 위젯을 홈 화면에 놓을 수 있어요. ③ 다른 앱에서 공유받기(안드로이드 앱): 카카오톡·문자·웹 페이지에서 "공유"를 누르고 척척을 고르면 그 글이 적는 창에 들어가요. ④ 오프라인 표시: 인터넷이 끊기면 알려 주고, 다시 이어지면 끊긴 동안 적은 것을 곧바로 맞춰요. ⑤ 그룹의 "앞으로/뒤로" 버튼이 카드를 끌어 옮긴 뒤에도 보이는 순서대로 움직여요. ⑥ 휴대폰에서 달력 아래 +를 누르면 채팅 탭으로 넘어가지 않고 그 자리에서 적는 창이 떠요. ⑦ 이력의 "글로 복사"를 "업무 보고 초안" 하나로 합쳤어요. 창 안의 "목록만 복사"로 AI 없이 완료·진행 중·예정을 복사할 수 있어요. ⑧ 공유 카드의 메모를 지우면 "되돌리기"가 떠요. ⑨ 날짜가 잡힌 일이 아직 없으면 달력이 접힌 채로 시작해요. 오늘 남은 일이 없으면 "오늘 0" 표시도 사라져요. ⑩ 휴대폰에서 "되돌리기" 알림이 + 버튼을 가리지 않고, 터치 화면에서는 Enter 안내를 숨겼어요. ⑪ 안드로이드 앱의 기기 자동 백업을 껐어요(내용은 계정에 암호화되어 저장돼 있어서 새 휴대폰에서는 로그인하면 돌아와요).
+할 일 안에 체크리스트를 넣을 수 있어요. 안드로이드 앱에 홈 화면 위젯과 다른 앱에서 공유받기가 생겼어요. 인터넷이 끊기면 알려 주고, 이어지면 적은 것을 바로 맞춰요.
 
-*Four new features, plus some polish. (1) Checklists inside a task: split one task into small items and check them off one by one (e.g. flight and hotel under "Trip prep"). Add them in the task window and check them right on the board. (2) Home screen widgets (Android app): Today's tasks, Quick add, Summary and Task list. Widgets stay visible while the app is locked, so at first they only show counts such as "Today 3". Turn on "Show titles" under Settings → Lock and security to show titles too. You can add widgets to your home screen from the same place. (3) Share from other apps (Android app): tap "Share" in a messenger or on a web page, pick ChuckChuck, and the text lands in the add box. (4) Offline notice: the app tells you when you're offline and syncs what you wrote as soon as you're back online. (5) A group's "Move forward/back" buttons now follow the order you see, even after you drag cards around. (6) On phones, the + under the calendar opens the add box right there instead of jumping to the Chat tab. (7) "Copy as text" in History was merged into "Work report draft". Use "Copy list only" in that window to copy done, in-progress and planned items without AI. (8) Deleting a memo on a shared card now offers "Undo". (9) Until a task has a date, the calendar starts folded. The "Today 0" marker is hidden when nothing is due today. (10) On phones, the "Undo" message no longer covers the + button, and the Enter hint is hidden on touch screens. (11) The Android app no longer uses the device's automatic backup (your data is stored encrypted with your account, so on a new phone you just sign in).*
+*Tasks can now have a checklist. The Android app gets home screen widgets and can receive text shared from other apps. The app tells you when you are offline and syncs what you wrote once you are back.*
 
 ## 3.8.7 — 2026-12-22
 
-겹치던 기능을 정리했어요. ① 카드를 끌어 옮긴 뒤에는 그룹 설정의 순서 버튼(앞으로·뒤로)이 듣지 않던 문제를 고쳤어요. 이제 보드에서 바로 옆에 있는 그룹과 자리를 바꿔요. ② 휴대폰에서 달력 아래의 + 를 누르면 채팅 탭으로 넘어가지 않고, 오른쪽 아래 + 버튼과 같은 '바로 적기' 창이 떠요. ③ 이력의 "글로 복사"를 "업무 보고 초안" 창으로 합쳤어요. 창 안의 "목록만 복사"를 누르면 AI 없이 완료·진행 중·예정 목록을 그대로 복사해요. ④ 오늘 남은 일이 없을 때는 위쪽의 "오늘 0" 표시가 자리를 차지하지 않아요. ⑤ 공유 카드의 메모를 지우면 내 할 일처럼 "되돌리기"가 떠요. 누르면 함께 보는 사람에게도 다시 보여요. ⑥ 날짜가 잡힌 일이 아직 없으면 달력이 접힌 채로 시작해서 그룹 카드가 먼저 보여요. 날짜 있는 일이 생기면 저절로 펼쳐지고, 직접 접거나 펼치면 그대로 기억해요. ⑦ 휴대폰에서 "되돌리기" 알림이 오른쪽 아래 + 버튼을 가리지 않게 위로 올렸어요. ⑧ 터치 화면에서는 입력창 아래의 "Enter로 입력 · Shift+Enter로 줄바꿈" 안내를 숨겼어요. ⑨ 안드로이드 앱: 기기 자동 백업을 껐어요. 내용은 계정에 암호화되어 저장되므로, 새 휴대폰에서는 로그인만 하면 그대로 돌아와요.
+그룹 순서 버튼이 카드를 끌어 옮긴 뒤에도 듣도록 고쳤어요. 이력의 "글로 복사"를 "업무 보고 초안" 창으로 합쳤어요. 공유 카드의 메모를 지우면 "되돌리기"가 떠요.
 
-*Tidied up overlapping features. (1) Fixed the order buttons (Earlier / Later) in group settings doing nothing once a card had been dragged. They now swap the group with the one next to it on the board. (2) On phones, the + under the calendar no longer jumps to the chat tab; it opens the same quick-add sheet as the + button at the bottom right. (3) "Copy as text" in History is now part of the "Work report draft" window. "Copy list only" there copies the done / in progress / planned list as it is, without AI. (4) The "Today 0" marker at the top no longer takes up space when nothing is left for today. (5) Deleting a memo on a shared card now offers "Undo", like your own tasks. Undoing brings it back for everyone on the card. (6) Until a task has a date, the calendar starts folded so your group cards show first. It opens by itself once a dated task appears, and remembers if you fold or open it yourself. (7) On phones, the "Undo" message now sits above the + button at the bottom right instead of covering it. (8) On touch screens, the "Enter to send · Shift+Enter for a new line" hint under the input box is hidden. (9) Android app: turned off the device's automatic backup. Your data is stored encrypted with your account, so on a new phone you just sign in and everything comes back.*
+*The group order buttons now work after you drag cards around. "Copy as text" in history moved into the work report draft window. Deleting a shared note now offers Undo.*
 
 ## 3.8.6 — 2026-12-22
 

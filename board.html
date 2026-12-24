@@ -89,8 +89,6 @@
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="home.html" aria-label="척척 ChuckChuck"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b7bff"/><stop offset="1" stop-color="#2742c8"/></linearGradient><linearGradient id="lg-shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="lg-clip"><rect width="512" height="512" rx="116"/></clipPath></defs><rect width="512" height="512" rx="116" fill="url(#lg)"/><ellipse cx="256" cy="-40" rx="420" ry="300" fill="url(#lg-shine)" clip-path="url(#lg-clip)"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="46"><path d="M212 282l66 66 138-164" stroke="#0b1a4d" stroke-opacity=".22"/><path d="M96 268l66 66 122-146" stroke="#c9d4ff" stroke-opacity=".75"/><path d="M212 268l66 66 138-164" stroke="#fff"/></g></svg><span>척척</span></a>
-    <a class="link sec" href="home.html#overview" id="t-overview">소개</a>
-    <a class="link sec" href="home.html#features" id="t-features">기능</a>
     <a class="link sec" href="home.html#how" id="t-how">쓰는 법</a>
     <a class="link sec" href="home.html#plans" id="t-plans">요금제</a>
     <a class="link sec" href="home.html#contact" id="t-contact">문의</a>
@@ -102,7 +100,6 @@
 </header>
 <main class="page">
 <div class="wrap">
-  <p class="eyebrow" id="t-kicker">소식</p>
   <div class="top">
     <h1 class="page-title"><span id="t-title">공지사항</span><small id="t-sub">척척의 새 소식과 안내</small></h1>
     <button type="button" class="btn primary" id="write" hidden>글쓰기</button>
@@ -148,7 +145,7 @@
   const LANGS = [['ko', '한국어'], ['en', 'English'], ['ja', '日本語'], ['zh', '简体中文'], ['zh-TW', '繁體中文'], ['vi', 'Tiếng Việt'], ['es', 'Español'], ['fr', 'Français'], ['de', 'Deutsch'], ['id', 'Bahasa Indonesia'], ['th', 'ไทย'], ['ru', 'Русский']];
   const UI = {
     ko: {
-      title: '공지사항', kicker: '소식', sub: '척척의 새 소식과 안내', open: '척척 열기', home: '홈', menu: { overview: '소개', features: '기능', how: '쓰는 법', plans: '요금제', contact: '문의' }, search: '검색', auto: '자동', empty: '아직 올라온 공지가 없어요.', none: '찾는 공지가 없어요.', fail: '공지를 불러오지 못했어요.', login: '지금은 척척에 로그인한 사람만 공지를 볼 수 있어요. 척척에 로그인한 뒤 다시 열어 주세요.', retry: '다시 시도', pin: '공지', copy: '주소 복사', copied: '복사했어요', original: '원문 보기', translated: '번역 보기', about: '척척 소개', account: '계정·데이터 삭제', privacy: '개인정보처리방침', terms: '이용약관', changes: '업데이트 내역',
+      title: '공지사항', sub: '척척의 새 소식과 안내', open: '척척 열기', home: '홈', menu: { how: '쓰는 법', plans: '요금제', contact: '문의' }, search: '검색', auto: '자동', empty: '아직 올라온 공지가 없어요.', none: '찾는 공지가 없어요.', fail: '공지를 불러오지 못했어요.', login: '지금은 척척에 로그인한 사람만 공지를 볼 수 있어요. 척척에 로그인한 뒤 다시 열어 주세요.', retry: '다시 시도', pin: '공지', copy: '주소 복사', copied: '복사했어요', original: '원문 보기', translated: '번역 보기', about: '척척 소개', account: '계정·데이터 삭제', privacy: '개인정보처리방침', terms: '이용약관', changes: '업데이트 내역',
       colNo: '번호', colTitle: '제목', colDate: '날짜', prev: '이전', next: '다음',
       write: '글쓰기', newPost: '새 글 쓰기', editPost: '글 고치기', fTitle: '제목', fBody: '내용', fBanner: '앱 화면 맨 위에 띄우기', save: '올리기', saveEdit: '고쳐서 올리기', cancel: '취소', saving: '올리는 중…',
       edit: '고치기', del: '지우기', pinOn: '맨 위에 띄우기', pinOff: '맨 위에서 내리기', askDel: '이 글을 지울까요? 지우면 되돌릴 수 없어요.',
@@ -160,7 +157,7 @@
       denied: '권한이 없어요. 관리자 계정으로 척척에 로그인했는지 확인해 주세요.', conflict: '방금 다른 곳에서 게시판이 바뀌었어요. 다시 불러왔으니 한 번 더 해 주세요.', saveFail: '하지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.', needTitle: '제목을 적어 주세요.',
     },
     en: {
-      title: 'Announcements', kicker: 'News', sub: 'News and notices from ChuckChuck', open: 'Open 척척', home: 'Home', menu: { overview: 'Overview', features: 'Features', how: 'How it works', plans: 'Plans', contact: 'Contact' }, search: 'Search', auto: 'Auto', empty: 'No announcements yet.', none: 'No matching announcements.', fail: 'Could not load announcements.', login: 'Announcements are currently visible to signed-in users only. Please sign in to 척척 and open this page again.', retry: 'Try again', pin: 'Pinned', copy: 'Copy link', copied: 'Copied', original: 'Show original', translated: 'Show translation', about: 'About', account: 'Delete account', privacy: 'Privacy Policy', terms: 'Terms', changes: 'Updates',
+      title: 'Announcements', sub: 'News and notices from ChuckChuck', open: 'Open 척척', home: 'Home', menu: { how: 'How it works', plans: 'Plans', contact: 'Contact' }, search: 'Search', auto: 'Auto', empty: 'No announcements yet.', none: 'No matching announcements.', fail: 'Could not load announcements.', login: 'Announcements are currently visible to signed-in users only. Please sign in to 척척 and open this page again.', retry: 'Try again', pin: 'Pinned', copy: 'Copy link', copied: 'Copied', original: 'Show original', translated: 'Show translation', about: 'About', account: 'Delete account', privacy: 'Privacy Policy', terms: 'Terms', changes: 'Updates',
       colNo: 'No.', colTitle: 'Title', colDate: 'Date', prev: 'Prev', next: 'Next',
       write: 'New post', newPost: 'New post', editPost: 'Edit post', fTitle: 'Title', fBody: 'Body', fBanner: 'Show at the top of the app', save: 'Publish', saveEdit: 'Save changes', cancel: 'Cancel', saving: 'Publishing…',
       edit: 'Edit', del: 'Delete', pinOn: 'Pin to the top of the app', pinOff: 'Unpin', askDel: 'Delete this post? This cannot be undone.',
@@ -458,7 +455,6 @@
     $('t-delete').textContent = t.account;
     $('t-open').textContent = t.open;
     $('t-about').textContent = t.about;
-    $('t-kicker').textContent = t.kicker;
     for (const [id, text] of Object.entries(t.menu)) $(`t-${id}`).textContent = text;
     $('t-home2').textContent = t.home;
     $('t-changes').textContent = t.changes;
