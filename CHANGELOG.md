@@ -3,6 +3,12 @@
 판마다 바뀐 점을 새 판부터 적습니다. 이 파일은 `changelog.json`에서 자동으로 만들어집니다(직접 고치지 않습니다).
 홈페이지에서 보기: https://chucknote.org/changelog.html
 
+## 4.0.2 — 2026-12-24
+
+어두운 화면에서 카드와 칸의 테두리가 더 잘 보여요.
+
+*Card and field borders are easier to see in the dark theme.*
+
 ## 4.0.1 — 2026-12-24
 
 오늘 챙겨 볼 일이 보드 위가 아니라 채팅창에 하루에 한 번 떠요. 그룹을 지울 때 보드에서만 지우고 이력은 그 그룹 이름으로 남길 수 있어요. 내 보고서 양식을 파일(txt·md·docx)로 넣을 수 있어요.

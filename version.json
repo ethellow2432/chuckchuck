@@ -1,1 +1,1 @@
-{"version":1798098062010,"name":"4.0.1","notes":"오늘 챙겨 볼 일이 보드 위가 아니라 채팅창에 하루에 한 번 떠요. 그룹을 지울 때 보드에서만 지우고 이력은 그 그룹 이름으로 남길 수 있어요. 내 보고서 양식을 파일(txt·md·docx)로 넣을 수 있어요.","notes_en":"Today's follow-ups now appear in the chat once a day instead of above the board. When you delete a group you can take it off the board only and keep its history under its name. You can load your report format from a file (txt, md, docx)."}
+{"version":1798099288255,"name":"4.0.2","notes":"어두운 화면에서 카드와 칸의 테두리가 더 잘 보여요.","notes_en":"Card and field borders are easier to see in the dark theme."}
