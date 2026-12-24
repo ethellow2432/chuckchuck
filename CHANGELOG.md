@@ -3,6 +3,12 @@
 판마다 바뀐 점을 새 판부터 적습니다. 이 파일은 `changelog.json`에서 자동으로 만들어집니다(직접 고치지 않습니다).
 홈페이지에서 보기: https://chucknote.org/changelog.html
 
+## 4.0.0 — 2026-12-24
+
+Max 요금제에 '오늘 챙겨 볼 일'이 생겼어요. 하루에 한 번 AI가 오래 멈춘 일과 꼭 챙길 일을 골라 알려 줘요. 내 보고서 양식, 분기·연간 실적 정리, 전체 이력에서 답하기, 저장 공간 20MB도 Max에 더했어요.
+
+*Max now has Today's follow-ups: once a day the AI points out what has stalled and what needs a follow-up. Max also gets your own report format, quarterly and yearly summaries, answers from your whole history, and 20 MB of storage.*
+
 ## 3.9.5 — 2026-12-24
 
 앱 시작 화면의 문구를 홈페이지와 같은 "한 줄만 적으면, 척척 정리됩니다"로 바꿨어요. 업데이트 내역을 판마다 짧게 줄였어요.
