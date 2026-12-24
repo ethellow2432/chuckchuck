@@ -3,6 +3,12 @@
 판마다 바뀐 점을 새 판부터 적습니다. 이 파일은 `changelog.json`에서 자동으로 만들어집니다(직접 고치지 않습니다).
 홈페이지에서 보기: https://chucknote.org/changelog.html
 
+## 4.0.1 — 2026-12-24
+
+오늘 챙겨 볼 일이 보드 위가 아니라 채팅창에 하루에 한 번 떠요. 그룹을 지울 때 보드에서만 지우고 이력은 그 그룹 이름으로 남길 수 있어요. 내 보고서 양식을 파일(txt·md·docx)로 넣을 수 있어요.
+
+*Today's follow-ups now appear in the chat once a day instead of above the board. When you delete a group you can take it off the board only and keep its history under its name. You can load your report format from a file (txt, md, docx).*
+
 ## 4.0.0 — 2026-12-24
 
 Max 요금제에 '오늘 챙겨 볼 일'이 생겼어요. 하루에 한 번 AI가 오래 멈춘 일과 꼭 챙길 일을 골라 알려 줘요. 내 보고서 양식, 분기·연간 실적 정리, 전체 이력에서 답하기, 저장 공간 20MB도 Max에 더했어요.
